@@ -11,6 +11,9 @@
   --color-brand: #bef349;        /* logo yeşili (vurgu) */
   --color-brand-ink: #1f3a0c;    /* yeşil zemin üstündeki metin */
   --color-link: #2f6b12;         /* okunabilir yeşil link rengi */
+
+  /* Ana kapsayıcı genişliği (max-w-6xl): geniş ekranlarda kenarlar boş kalmasın */
+  --container-6xl: 85rem;
 }
 
 html,

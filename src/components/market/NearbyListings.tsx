@@ -3,84 +3,111 @@
 import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
 import ListingCard, { type CardListing } from "./ListingCard";
-import { nearestProvinces } from "@/lib/geo";
+import { nearestProvinces, PROVINCE_CENTERS } from "@/lib/geo";
 import { slugify } from "@/lib/taxonomy";
 
 type State =
   | { kind: "idle" }
   | { kind: "locating" }
+  | { kind: "loading"; city: string }
   | { kind: "denied" }
   | { kind: "error" }
   | { kind: "done"; city: string; citySlug: string; items: CardListing[]; usedCities: string[] };
 
-const STORE_KEY = "takasla_konum_izni";
+const PERMISSION_KEY = "takasla_konum_izni";
+/** Son bulunan il: bir sonraki ziyarette konum sormadan doğrudan kullanılır. */
+const CITY_KEY = "takasla_konum_sehir";
+const CITY_TTL = 30 * 24 * 60 * 60 * 1000;
+
+function readCachedCity(): string | null {
+  try {
+    const raw = localStorage.getItem(CITY_KEY);
+    if (!raw) return null;
+    const { name, ts } = JSON.parse(raw) as { name?: string; ts?: number };
+    if (!name || !ts || Date.now() - ts > CITY_TTL || !PROVINCE_CENTERS[name]) return null;
+    return name;
+  } catch {
+    return null;
+  }
+}
+
+function saveCity(name: string) {
+  try {
+    localStorage.setItem(CITY_KEY, JSON.stringify({ name, ts: Date.now() }));
+    localStorage.setItem(PERMISSION_KEY, "1");
+  } catch {}
+}
+
+async function fetchCity(name: string): Promise<CardListing[]> {
+  try {
+    const res = await fetch(`/api/ilanlar?sehir=${slugify(name)}&limit=12`);
+    if (!res.ok) return [];
+    const data: { items: CardListing[] } = await res.json();
+    return data.items;
+  } catch {
+    return [];
+  }
+}
 
 /**
- * Tarayıcı konumuna göre en yakın il(ler)deki ilanlar.
- * Koordinatlar cihazda kalır; sunucuya yalnızca il adı gider.
+ * Yakınındaki ilanlar. İlk seferde konum izni istenir; bulunan il cihazda saklanır ve
+ * sonraki ziyaretlerde konum sorulmadan anında kullanılır. Koordinatlar sunucuya gitmez.
  */
 export default function NearbyListings() {
   const [state, setState] = useState<State>({ kind: "idle" });
 
-  const load = useCallback((lat: number, lon: number) => {
-    (async () => {
-      try {
-        const near = nearestProvinces(lat, lon, 6).filter((p, i) => i === 0 || p.km < 250);
-        const collected: CardListing[] = [];
-        const used: string[] = [];
-        for (const p of near) {
-          const res = await fetch(`/api/ilanlar?sehir=${slugify(p.name)}&limit=12`);
-          if (!res.ok) continue;
-          const data: { items: CardListing[] } = await res.json();
-          if (data.items.length) used.push(p.name);
-          collected.push(...data.items);
-          if (collected.length >= 10) break;
-        }
-        setState({
-          kind: "done",
-          city: near[0].name,
-          citySlug: slugify(near[0].name),
-          items: collected.slice(0, 10),
-          usedCities: used,
-        });
-      } catch {
-        setState({ kind: "error" });
-      }
-    })();
+  /** Verilen ilden başlayarak yakın illerin ilanlarını paralel çeker. */
+  const loadFrom = useCallback(async (city: string) => {
+    setState({ kind: "loading", city });
+    const [lat, lon] = PROVINCE_CENTERS[city];
+    const near = nearestProvinces(lat, lon, 5).filter((p, i) => i === 0 || p.km < 250);
+    const results = await Promise.all(near.map((p) => fetchCity(p.name)));
+    const used = near.filter((_, i) => results[i].length > 0).map((p) => p.name);
+    setState({
+      kind: "done",
+      city,
+      citySlug: slugify(city),
+      items: results.flat().slice(0, 12),
+      usedCities: used,
+    });
   }, []);
 
   const locate = useCallback(() => {
-    if (!("geolocation" in navigator)) {
-      setState({ kind: "error" });
-      return;
-    }
+    if (!("geolocation" in navigator)) return setState({ kind: "error" });
     setState({ kind: "locating" });
     navigator.geolocation.getCurrentPosition(
       (pos) => {
-        try {
-          localStorage.setItem(STORE_KEY, "1");
-        } catch {}
-        load(pos.coords.latitude, pos.coords.longitude);
+        const [nearest] = nearestProvinces(pos.coords.latitude, pos.coords.longitude, 1);
+        if (!nearest) return setState({ kind: "error" });
+        saveCity(nearest.name);
+        void loadFrom(nearest.name);
       },
       (err) => setState({ kind: err.code === err.PERMISSION_DENIED ? "denied" : "error" }),
-      { enableHighAccuracy: false, timeout: 10000, maximumAge: 30 * 60 * 1000 }
+      // Düşük doğruluk + önbellekteki konum: il bulmak için yeterli ve çok daha hızlı.
+      { enableHighAccuracy: false, timeout: 8000, maximumAge: 24 * 60 * 60 * 1000 }
     );
-  }, [load]);
+  }, [loadFrom]);
 
-  // Daha önce izin verildiyse sormadan otomatik göster.
   useEffect(() => {
+    const cached = readCachedCity();
+    if (cached) {
+      // Konum sormadan, hatırlanan ilden yükle.
+      const t = setTimeout(() => void loadFrom(cached), 0);
+      return () => clearTimeout(t);
+    }
     let cancelled = false;
     (async () => {
       try {
-        const remembered = localStorage.getItem(STORE_KEY) === "1";
         const perm = await navigator.permissions?.query({ name: "geolocation" as PermissionName });
-        if (!cancelled && perm?.state === "granted" && remembered) locate();
+        if (!cancelled && perm?.state === "granted") locate();
       } catch {}
     })();
     return () => {
       cancelled = true;
     };
-  }, [locate]);
+  }, [loadFrom, locate]);
+
+  const placeholder = (text: string) => <p className="rounded-xl bg-surface p-4 text-sm text-muted">{text}</p>;
 
   return (
     <section className="mx-auto max-w-6xl px-4 pt-8">
@@ -90,6 +117,10 @@ export default function NearbyListings() {
           {state.kind === "done" && (
             <p className="text-sm text-muted">
               {state.usedCities.length > 0 ? state.usedCities.join(", ") : state.city} çevresindeki takas ilanları
+              {" · "}
+              <button type="button" onClick={locate} className="underline hover:text-ink">
+                Konumu güncelle
+              </button>
             </p>
           )}
         </div>
@@ -102,7 +133,9 @@ export default function NearbyListings() {
 
       {state.kind === "idle" && (
         <div className="flex flex-col items-start gap-3 rounded-xl bg-surface p-4 sm:flex-row sm:items-center sm:justify-between">
-          <p className="text-sm text-muted">Konumunu paylaşırsan sana en yakın ildeki ilanları gösteririz. Konum bilgin cihazında kalır.</p>
+          <p className="text-sm text-muted">
+            Konumunu bir kez paylaş, sana en yakın ildeki ilanları gösterelim. Bir dahaki girişinde tekrar sormayız.
+          </p>
           <button
             type="button"
             onClick={locate}
@@ -112,13 +145,24 @@ export default function NearbyListings() {
           </button>
         </div>
       )}
-      {state.kind === "locating" && <p className="rounded-xl bg-surface p-4 text-sm text-muted">Konumun alınıyor…</p>}
+      {state.kind === "locating" && placeholder("Konumun alınıyor…")}
+      {state.kind === "loading" && (
+        <ul className="relative flex gap-3 overflow-hidden pb-2" aria-busy="true" aria-label={`${state.city} ilanları yükleniyor`}>
+          {Array.from({ length: 6 }).map((_, i) => (
+            <li key={i} className="w-[44%] shrink-0 sm:w-[30%] lg:w-[18.5%] xl:w-[15.6%]">
+              <div className="aspect-square animate-pulse rounded-xl bg-surface" />
+              <div className="mt-2 h-4 w-3/4 animate-pulse rounded bg-surface" />
+            </li>
+          ))}
+        </ul>
+      )}
       {state.kind === "denied" && (
         <p className="rounded-xl bg-surface p-4 text-sm text-muted">
-          Konum izni verilmedi. Şehir seçerek de bakabilirsin:{" "}
+          Konum izni verilmedi. Üstteki konum menüsünden şehir seçebilir ya da{" "}
           <Link href="/ilanlar" className="text-link underline">
-            tüm ilanlar
-          </Link>
+            tüm ilanlara
+          </Link>{" "}
+          göz atabilirsin.
         </p>
       )}
       {state.kind === "error" && (
@@ -133,7 +177,7 @@ export default function NearbyListings() {
         (state.items.length > 0 ? (
           <ul className="relative flex snap-x gap-3 overflow-x-auto pb-2 [scrollbar-width:thin]">
             {state.items.map((l) => (
-              <li key={l.listingNo} className="flex w-[44%] shrink-0 snap-start sm:w-[30%] lg:w-[18.5%]">
+              <li key={l.listingNo} className="flex w-[44%] shrink-0 snap-start sm:w-[30%] lg:w-[18.5%] xl:w-[15.6%]">
                 <ListingCard listing={l} />
               </li>
             ))}

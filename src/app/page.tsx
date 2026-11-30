@@ -1,13 +1,16 @@
+import Link from "next/link";
 import type { Metadata } from "next";
 import SiteHeader from "@/components/market/SiteHeader";
 import CategoryBar from "@/components/market/CategoryBar";
 import BannerStrip from "@/components/market/BannerStrip";
-import ListingRow from "@/components/market/ListingRow";
 import NearbyListings from "@/components/market/NearbyListings";
-import InfiniteListings from "@/components/market/InfiniteListings";
+import ListingGrid from "@/components/market/ListingGrid";
+import ShuffledRow from "@/components/market/ShuffledRow";
+import CategoryTiles from "@/components/market/CategoryTiles";
 import Footer from "@/components/Footer";
 import HomeSeoText from "@/components/market/HomeSeoText";
-import { getBanners, getFacets, getListings, getMostViewed, serializeCursor, toSummary } from "@/lib/listings";
+import { getAllListings, getBanners, getFacets, toSummary } from "@/lib/listings";
+import { categorySlug } from "@/lib/taxonomy";
 import { getAllPostsAsync } from "@/data/blog-posts";
 
 export const revalidate = 60;
@@ -29,18 +32,44 @@ export const metadata: Metadata = {
 };
 
 export default async function Home() {
-  const [banners, mostViewed, firstPage, facets, posts] = await Promise.all([
+  const [banners, all, facets, posts] = await Promise.all([
     getBanners(),
-    getMostViewed(12),
-    getListings({ limit: 20 }),
+    getAllListings(),
     getFacets(),
     getAllPostsAsync(),
   ]);
 
-  const topCategory = facets.categories[0];
-  const topCategoryItems = topCategory
-    ? (await getListings({ category: topCategory.name, limit: 12 })).items
-    : [];
+  const withImage = all.filter((l) => l.imageUrl);
+  const byViews = [...withImage].sort((a, b) => (b.viewCount ?? 0) - (a.viewCount ?? 0));
+  const newest = all.slice(0, 12);
+
+  // Kategori vitrini: her kategoriden en çok görüntülenen ilanın görseli
+  const tiles = facets.categories.map((c) => ({
+    name: c.name,
+    slug: c.slug,
+    count: c.count,
+    imageUrl: byViews.find((l) => l.category && categorySlug(l.category) === c.slug)?.imageUrl ?? null,
+  }));
+
+  // Ana sayfada elektronik baskın kalmasın: sana özel seçim, kategorilerden dengeli bir havuz
+  const perCategory = new Map<string, typeof withImage>();
+  for (const l of withImage) {
+    const k = l.category || "diger";
+    const list = perCategory.get(k) ?? [];
+    if (list.length < 6) list.push(l);
+    perCategory.set(k, list);
+  }
+  const balancedPool = [...perCategory.values()].flat().map(toSummary);
+
+  const openToAnyOffer = withImage
+    .filter((l) => /her teklif|fark etmez|her şey|herşey|her türlü/i.test(l.wantedItem ?? ""))
+    .map(toSummary);
+
+  // İlanı olan, elektronik dışındaki iki kategori için ayrı şerit
+  const categoryRows = facets.categories
+    .filter((c) => c.count >= 4)
+    .slice(1, 3)
+    .map((c) => ({ ...c, items: withImage.filter((l) => l.category && categorySlug(l.category) === c.slug).map(toSummary) }));
 
   return (
     <div className="flex min-h-screen flex-col">
@@ -54,27 +83,57 @@ export default async function Home() {
 
         <NearbyListings />
 
-        <ListingRow title="En çok görüntülenenler" listings={mostViewed.map(toSummary)} moreHref="/ilanlar" />
+        <ShuffledRow
+          title="Sana özel seçtiklerimiz"
+          subtitle="Her girişinde farklı kategorilerden yeni öneriler"
+          pool={balancedPool}
+          moreHref="/ilanlar"
+          moreLabel="Tüm ilanlar"
+        />
 
-        {topCategory && (
-          <ListingRow
-            title={`${topCategory.name} kategorisinde yeni`}
-            listings={topCategoryItems.map(toSummary)}
-            moreHref={`/kategori/${topCategory.slug}`}
-          />
-        )}
+        <CategoryTiles tiles={tiles} />
 
         <section className="mx-auto max-w-6xl px-4 pt-10">
-          <div className="mb-4 flex items-end justify-between">
+          <div className="mb-4 flex items-end justify-between gap-4">
             <h2 className="text-lg font-semibold">Son eklenen ilanlar</h2>
             <span className="text-sm text-muted">{facets.total} ilan yayında</span>
           </div>
-          <InfiniteListings
-            initial={firstPage.items.map(toSummary)}
-            initialNext={firstPage.nextCursor ? serializeCursor(firstPage.nextCursor) : null}
-            fallbackPath="/ilanlar"
-          />
+          <ListingGrid listings={newest} nextCursor={null} basePath="/ilanlar" />
+          <div className="mt-6 text-center">
+            <Link
+              href="/ilanlar"
+              className="inline-flex h-11 items-center rounded-lg border border-ink px-6 text-sm font-medium hover:bg-ink hover:text-white"
+            >
+              Tüm ilanları gör ({facets.total})
+            </Link>
+          </div>
         </section>
+
+        {openToAnyOffer.length >= 4 && (
+          <ShuffledRow
+            title="Her teklife açık ilanlar"
+            subtitle="Elindeki herhangi bir ürünle teklif verebilirsin"
+            pool={openToAnyOffer}
+            salt={7}
+          />
+        )}
+
+        <ShuffledRow
+          title="Çok görüntülenenler"
+          pool={byViews.slice(0, 24).map(toSummary)}
+          moreHref="/ilanlar"
+          salt={13}
+        />
+
+        {categoryRows.map((c, i) => (
+          <ShuffledRow
+            key={c.slug}
+            title={`${c.name} ilanları`}
+            pool={c.items}
+            moreHref={`/kategori/${c.slug}`}
+            salt={21 + i}
+          />
+        ))}
 
         <HomeSeoText cities={facets.cities} posts={posts} />
       </main>

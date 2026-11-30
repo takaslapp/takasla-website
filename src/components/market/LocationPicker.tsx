@@ -3,7 +3,7 @@
 import { useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { nearestProvinces } from "@/lib/geo";
+import { nearestProvinces, PROVINCE_CENTERS } from "@/lib/geo";
 import { slugify } from "@/lib/taxonomy";
 
 export interface PickerCity {
@@ -29,6 +29,11 @@ const norm = (s: string) =>
     .replace(/ı/g, "i")
     .normalize("NFD")
     .replace(/[̀-ͯ]/g, "");
+
+/** Ana sayfadaki "Yakınındaki ilanlar" bu ili kullansın. */
+function rememberNearbyCity(name: string) {
+  localStorage.setItem("takasla_konum_sehir", JSON.stringify({ name, ts: Date.now() }));
+}
 
 function readRecent(): Recent[] {
   try {
@@ -122,6 +127,10 @@ export default function LocationPicker({ cities, districts }: { cities: PickerCi
     try {
       const next = [r, ...readRecent().filter((x) => x.href !== r.href)].slice(0, 5);
       localStorage.setItem(RECENT_KEY, JSON.stringify(next));
+      // Seçilen il, ana sayfadaki "Yakınındaki ilanlar" için de hatırlanır.
+      if (PROVINCE_CENTERS[r.label]) {
+        rememberNearbyCity(r.label);
+      }
     } catch {}
     close();
   };

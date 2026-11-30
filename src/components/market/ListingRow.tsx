@@ -23,7 +23,7 @@ export default function ListingRow({ title, listings, moreHref, moreLabel = "Tü
       </div>
       <ul className="relative flex snap-x gap-3 overflow-x-auto pb-2 [scrollbar-width:thin]">
         {listings.map((l) => (
-          <li key={l.listingNo} className="flex w-[44%] shrink-0 snap-start sm:w-[30%] lg:w-[18.5%]">
+          <li key={l.listingNo} className="flex w-[44%] shrink-0 snap-start sm:w-[30%] lg:w-[18.5%] xl:w-[15.6%]">
             <ListingCard listing={l} />
           </li>
         ))}
