@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import ListingsPage from "@/components/market/ListingsPage";
-import { getAllListings, getFacets, getListings, parseCursor } from "@/lib/listings";
+import { getAllListings, getFacets, getListings, MIN_LISTINGS_TO_INDEX, parseCursor } from "@/lib/listings";
 import { cityBySlug, parseLocation, slugify } from "@/lib/taxonomy";
 
 export const revalidate = 60;
@@ -14,12 +14,12 @@ export async function generateMetadata({ params, searchParams }: { params: Param
   const city = cityBySlug(sehir);
   if (!city) return {};
   const sp = await searchParams;
-  const { items } = await getListings({ city: city.name, limit: 1 });
+  const { items } = await getListings({ city: city.name, limit: MIN_LISTINGS_TO_INDEX });
   return {
     title: `${city.name} takas ilanları`,
     description: `${city.name} ilindeki eşya takası ilanları. Elektronik, giyim, ev eşyası ve daha fazlasını ${city.name}'da takasla.`,
     alternates: { canonical: `/sehir/${city.slug}` },
-    robots: items.length === 0 || sp.sonraki ? { index: false, follow: true } : undefined,
+    robots: items.length < MIN_LISTINGS_TO_INDEX || sp.sonraki ? { index: false, follow: true } : undefined,
   };
 }
 

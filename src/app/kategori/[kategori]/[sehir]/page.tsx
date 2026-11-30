@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import ListingsPage from "@/components/market/ListingsPage";
-import { getListings, parseCursor } from "@/lib/listings";
+import { getListings, MIN_LISTINGS_TO_INDEX, parseCursor } from "@/lib/listings";
 import { categoryBySlug, cityBySlug } from "@/lib/taxonomy";
 import { CATEGORY_SEO } from "@/lib/category-seo";
 
@@ -16,13 +16,13 @@ export async function generateMetadata({ params, searchParams }: { params: Param
   const city = cityBySlug(sehir);
   if (!cat || !city) return {};
   const sp = await searchParams;
-  const { items } = await getListings({ category: cat.name, city: city.name, limit: 1 });
+  const { items } = await getListings({ category: cat.name, city: city.name, limit: MIN_LISTINGS_TO_INDEX });
   return {
     title: `${city.name} ${(CATEGORY_SEO[cat.slug]?.h1 ?? `${cat.name} takas ilanları`).replace(/^./, (c) => c.toLocaleLowerCase("tr"))}`,
     description: `${city.name} ilindeki ${cat.name} takas ilanları. Takasla ile ${city.name}'da kullanmadığın eşyayı takas et.`,
     alternates: { canonical: `/kategori/${cat.slug}/${city.slug}` },
     // İlan olmayan kombinasyonlar dizine eklenmez (ince içerik oluşmasın).
-    robots: items.length === 0 || sp.sonraki ? { index: false, follow: true } : undefined,
+    robots: items.length < MIN_LISTINGS_TO_INDEX || sp.sonraki ? { index: false, follow: true } : undefined,
   };
 }
 

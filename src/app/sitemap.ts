@@ -2,7 +2,7 @@ import type { MetadataRoute } from "next";
 import { getAllPostsAsync } from "@/data/blog-posts";
 import { BLOG_REDIRECTS } from "@/data/blog-redirects";
 import { AUTHORS, authorPath } from "@/data/authors";
-import { getAllListings, getFacets, isIndexable } from "@/lib/listings";
+import { getAllListings, getFacets, isIndexable, MIN_LISTINGS_TO_INDEX } from "@/lib/listings";
 import { listingPath, parseLocation, slugify } from "@/lib/taxonomy";
 
 // 60 saniyede bir sitemap'i Sanity'deki yeni yazılarla otomatik güncelle (ISR)
@@ -110,13 +110,13 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       changeFrequency: "daily" as const,
       priority: 0.8,
     })),
-    ...facets.cities.map((c) => ({
+    ...facets.cities.filter((c) => c.count >= MIN_LISTINGS_TO_INDEX).map((c) => ({
       url: `${baseUrl}/sehir/${c.slug}`,
       lastModified: newest,
       changeFrequency: "daily" as const,
       priority: 0.7,
     })),
-    ...facets.districts.map((d) => ({
+    ...facets.districts.filter((d) => d.count >= MIN_LISTINGS_TO_INDEX).map((d) => ({
       url: `${baseUrl}/sehir/${d.citySlug}/${d.slug}`,
       lastModified: newest,
       changeFrequency: "daily" as const,
@@ -125,12 +125,15 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   ];
 
   // Kategori + şehir kombinasyonları (yalnızca ilan olanlar)
-  const combos = new Set<string>();
+  const comboCounts = new Map<string, number>();
   for (const l of listings) {
     const city = parseLocation(l.location).city;
-    if (l.category && city) combos.add(`${slugify(l.category)}/${slugify(city)}`);
+    if (!l.category || !city) continue;
+    const key = `${slugify(l.category)}/${slugify(city)}`;
+    comboCounts.set(key, (comboCounts.get(key) ?? 0) + 1);
   }
-  const comboEntries: MetadataRoute.Sitemap = [...combos].map((c) => ({
+  const combos = [...comboCounts].filter(([, n]) => n >= MIN_LISTINGS_TO_INDEX).map(([k]) => k);
+  const comboEntries: MetadataRoute.Sitemap = combos.map((c) => ({
     url: `${baseUrl}/kategori/${c}`,
     lastModified: newest,
     changeFrequency: "daily",

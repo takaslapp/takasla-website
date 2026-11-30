@@ -218,6 +218,13 @@ export function isIndexable(l: Listing): boolean {
   return l.images.length > 0 && l.description.length >= 30;
 }
 
+/**
+ * Şehir, ilçe ve kategori+şehir sayfalarının dizine eklenmesi için gereken en az ilan sayısı.
+ * 1-2 ilanlı liste sayfaları Google'a "ince içerik" sinyali verir ve sitenin taranma
+ * önceliğini düşürür; bu sayfalar noindex,follow olur ve sitemap'e girmez.
+ */
+export const MIN_LISTINGS_TO_INDEX = 3;
+
 export interface Facet {
   name: string;
   slug: string;

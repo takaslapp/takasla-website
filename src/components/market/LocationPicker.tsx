@@ -60,6 +60,9 @@ export default function LocationPicker({ cities, districts }: { cities: PickerCi
   const [query, setQuery] = useState("");
   const [recent, setRecent] = useState<Recent[]>([]);
   const [geo, setGeo] = useState<"idle" | "locating" | "denied" | "error">("idle");
+  // Pencere içeriği yalnızca açılınca oluşturulur: sayfa HTML'ine girmez,
+  // Google bu metni arama sonucu özeti olarak kullanmaz.
+  const [mounted, setMounted] = useState(false);
 
   // Bulunulan sayfadan bağlam: kategori sayfasındaysak şehir seçimi kategoriyi korur.
   const seg = pathname.split("/").filter(Boolean);
@@ -105,6 +108,7 @@ export default function LocationPicker({ cities, districts }: { cities: PickerCi
     setRecent(readRecent());
     setQuery("");
     setGeo("idle");
+    setMounted(true);
     dialogRef.current?.showModal();
     document.documentElement.style.overflow = "hidden";
     // Masaüstünde aramaya odaklan; mobilde klavye ekranı kapatmasın.
@@ -171,7 +175,8 @@ export default function LocationPicker({ cities, districts }: { cities: PickerCi
         onClick={(e) => e.target === dialogRef.current && close()}
         className="m-0 h-[100dvh] max-h-none w-full max-w-none bg-white p-0 text-ink backdrop:bg-black/40 sm:m-auto sm:h-[min(580px,85vh)] sm:max-w-lg sm:rounded-xl"
       >
-        <div className="flex h-full max-h-[inherit] flex-col">
+        {mounted && (
+        <div className="flex h-full max-h-[inherit] flex-col" data-nosnippet>
           <div className="flex items-center justify-between border-b border-line px-4 py-3 sm:px-5">
             <p id="konum-baslik" className="text-lg font-semibold">
               Konum seç
@@ -311,6 +316,7 @@ export default function LocationPicker({ cities, districts }: { cities: PickerCi
             )}
           </div>
         </div>
+        )}
       </dialog>
     </>
   );

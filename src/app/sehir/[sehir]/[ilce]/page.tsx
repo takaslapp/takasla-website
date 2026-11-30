@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import ListingsPage from "@/components/market/ListingsPage";
-import { getAllListings, getFacets, type Listing } from "@/lib/listings";
+import { getAllListings, getFacets, MIN_LISTINGS_TO_INDEX, type Listing } from "@/lib/listings";
 import { cityBySlug, parseLocation, slugify } from "@/lib/taxonomy";
 
 export const revalidate = 300;
@@ -27,8 +27,9 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
   const { sehir, ilce } = await params;
   const data = await load(sehir, ilce);
   if (!data?.districtName) return { title: "İlçe bulunamadı", robots: { index: false, follow: true } };
-  const { city, districtName } = data;
+  const { city, districtName, items } = data;
   return {
+    robots: items.length < MIN_LISTINGS_TO_INDEX ? { index: false, follow: true } : undefined,
     title: `${districtName}, ${city.name} takas ilanları`,
     description: `${city.name} ${districtName} ilçesindeki eşya takası ilanları. Yakınındaki kullanıcılarla yüz yüze takas et.`,
     alternates: { canonical: `/sehir/${city.slug}/${ilce}` },
