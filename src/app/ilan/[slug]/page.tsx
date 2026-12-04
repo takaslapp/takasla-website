@@ -5,7 +5,7 @@ import { notFound, permanentRedirect } from "next/navigation";
 import SiteHeader from "@/components/market/SiteHeader";
 import Breadcrumbs from "@/components/market/Breadcrumbs";
 import ListingRow from "@/components/market/ListingRow";
-import { AppStoreBadge } from "@/components/market/StoreBadges";
+import { StoreBadges } from "@/components/market/StoreBadges";
 import ListingSlider from "@/components/listing/ListingSlider";
 import ListingShareActions from "@/components/listing/ListingShareActions";
 import CopyListingNo from "@/components/listing/CopyListingNo";
@@ -151,7 +151,7 @@ export default async function IlanPage({ params }: { params: Params }) {
                 Teklif göndermek ve takasçıyla yazışmak için ilanı Takasla uygulamasında aç.
               </p>
               <div className="mt-3">
-                <AppStoreBadge height={44} />
+                <StoreBadges height={44} />
               </div>
             </div>
 

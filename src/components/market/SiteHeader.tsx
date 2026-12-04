@@ -1,6 +1,5 @@
 import Link from "next/link";
 import Image from "next/image";
-import { APP_STORE_URL } from "@/lib/site";
 import { getFacets } from "@/lib/listings";
 import { CITY_LIST } from "@/lib/taxonomy";
 import LocationPicker from "./LocationPicker";
@@ -77,9 +76,7 @@ export default async function SiteHeader({ query }: SiteHeaderProps) {
         </nav>
 
         <a
-          href={APP_STORE_URL}
-          target="_blank"
-          rel="noopener noreferrer"
+          href="/indir"
           className="inline-flex h-10 shrink-0 items-center rounded-lg bg-brand px-4 text-sm font-semibold text-brand-ink hover:brightness-95"
         >
           İlan ver
@@ -103,9 +100,7 @@ export default async function SiteHeader({ query }: SiteHeaderProps) {
               </Link>
             ))}
             <a
-              href={APP_STORE_URL}
-              target="_blank"
-              rel="noopener noreferrer"
+              href="/indir"
               className="mt-1 block rounded-md bg-brand px-3 py-2 font-semibold text-brand-ink"
             >
               İlan ver

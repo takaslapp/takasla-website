@@ -3,7 +3,7 @@ import DownloadClient from "./DownloadClient";
 
 export const metadata: Metadata = {
   title: "Takasla uygulamasını indir",
-  description: "Takasla iOS uygulamasını App Store'dan ücretsiz indir. Kullanmadığın eşyayı ilan ver, para ödemeden takas et.",
+  description: "Takasla uygulamasını App Store veya Google Play'den ücretsiz indir. Kullanmadığın eşyayı ilan ver, para ödemeden takas et.",
   alternates: { canonical: "/indir" },
   // Yönlendirme sayfası: arama sonuçlarında ana sayfa ve "Nasıl çalışır" öne çıksın.
   robots: { index: false, follow: true },

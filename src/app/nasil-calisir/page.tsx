@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import InfoLayout from "@/components/info/InfoLayout";
-import { AppStoreBadge } from "@/components/market/StoreBadges";
+import { StoreBadges } from "@/components/market/StoreBadges";
 import { absoluteUrl } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -149,10 +149,10 @@ export default function NasilCalisirPage() {
 
       <div className="mt-10 flex max-w-4xl flex-col gap-4 rounded-xl bg-surface p-5 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <p className="font-medium">Takasla iOS&apos;ta yayında</p>
-          <p className="mt-0.5 text-sm text-muted">Android sürümü test aşamasında, yakında Google Play&apos;de.</p>
+          <p className="font-medium">Takasla iOS ve Android&apos;de yayında</p>
+          <p className="mt-0.5 text-sm text-muted">App Store ve Google Play&apos;den ücretsiz indir.</p>
         </div>
-        <AppStoreBadge height={42} />
+        <StoreBadges height={42} />
       </div>
     </InfoLayout>
   );

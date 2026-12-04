@@ -2,7 +2,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { CONTACT_EMAIL } from "@/lib/site";
 import { CATEGORY_LIST } from "@/lib/taxonomy";
-import { AppStoreBadge, GooglePlayBadgeSoon, InstagramIcon, XIcon } from "@/components/market/StoreBadges";
+import { AppStoreBadge, GooglePlayBadge, InstagramIcon, XIcon } from "@/components/market/StoreBadges";
 
 interface FooterProps {
   className?: string;
@@ -63,7 +63,7 @@ export default function Footer({ className = "" }: FooterProps = {}) {
           </p>
           <div className="mt-5 flex flex-col items-start gap-2.5">
             <AppStoreBadge height={40} />
-            <GooglePlayBadgeSoon height={40} />
+            <GooglePlayBadge height={40} />
           </div>
           <div className="mt-5 flex items-center gap-4 text-muted">
             <a href="https://instagram.com/takaslapp" target="_blank" rel="noopener noreferrer" aria-label="Takasla Instagram" className="hover:text-ink">

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import InfoLayout from "@/components/info/InfoLayout";
-import { AppStoreBadge } from "@/components/market/StoreBadges";
+import { StoreBadges } from "@/components/market/StoreBadges";
 import { absoluteUrl, CONTACT_EMAIL } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -127,8 +127,8 @@ export default function HakkimizdaPage() {
       <section className="doc mt-12">
         <h2 id="bugun">Bugün neredeyiz?</h2>
         <p>
-          Takasla Konya&apos;da geliştirilen bağımsız bir girişim. iOS uygulamamız App Store&apos;da yayında, Android
-          sürümü test aşamasında. Bu sitede uygulamada yayınlanan ilanları herkes görüntüleyebilir; teklif göndermek
+          Takasla Konya&apos;da geliştirilen bağımsız bir girişim. Uygulamamız App Store ve Google Play&apos;de
+          yayında. Bu sitede uygulamada yayınlanan ilanları herkes görüntüleyebilir; teklif göndermek
           ve mesajlaşmak için uygulamayı kullanman gerekir.
         </p>
         <p>
@@ -154,7 +154,7 @@ export default function HakkimizdaPage() {
             </Link>
           </p>
         </div>
-        <AppStoreBadge height={42} />
+        <StoreBadges height={42} />
       </div>
     </InfoLayout>
   );

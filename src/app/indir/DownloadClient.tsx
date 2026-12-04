@@ -3,8 +3,8 @@
 import { useEffect, useSyncExternalStore } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { AppStoreBadge, GooglePlayBadgeSoon } from "@/components/market/StoreBadges";
-import { APP_STORE_URL } from "@/lib/site";
+import { AppStoreBadge, GooglePlayBadge } from "@/components/market/StoreBadges";
+import { APP_STORE_URL, PLAY_STORE_URL } from "@/lib/site";
 
 type Device = "ios" | "android" | "other" | "unknown";
 
@@ -17,15 +17,16 @@ function detect(): Device {
 const noop = () => () => {};
 
 /**
- * Kısa indirme bağlantısı (/indir). iPhone'da App Store'a otomatik yönlendirir;
- * Android ve masaüstünde bilgi ve mağaza bağlantılarını gösterir.
+ * Kısa indirme bağlantısı (/indir). iPhone'da App Store'a, Android'de Google Play'e otomatik yönlendirir;
+ * masaüstünde mağaza bağlantılarını gösterir.
  */
 export default function DownloadClient() {
   const device = useSyncExternalStore(noop, detect, () => "unknown" as Device);
 
   useEffect(() => {
-    if (device !== "ios") return;
-    const t = setTimeout(() => window.location.replace(APP_STORE_URL), 150);
+    if (device !== "ios" && device !== "android") return;
+    const url = device === "ios" ? APP_STORE_URL : PLAY_STORE_URL;
+    const t = setTimeout(() => window.location.replace(url), 150);
     return () => clearTimeout(t);
   }, [device]);
 
@@ -57,19 +58,14 @@ export default function DownloadClient() {
         </p>
 
         <div className="mt-7 flex w-full flex-col items-center gap-3">
-          {device === "ios" && (
+          {(device === "ios" || device === "android") && (
             <p className="flex items-center gap-2 text-sm text-muted" role="status">
               <span className="h-2 w-2 animate-pulse rounded-full bg-link" aria-hidden="true" />
-              App Store açılıyor…
+              {device === "ios" ? "App Store" : "Google Play"} açılıyor…
             </p>
           )}
           <AppStoreBadge height={48} />
-          <GooglePlayBadgeSoon height={48} />
-          {device === "android" && (
-            <p className="mt-1 text-sm text-muted">
-              Android sürümü test aşamasında. Yayınlandığında bu sayfadan Google Play&apos;e yönlendireceğiz.
-            </p>
-          )}
+          <GooglePlayBadge height={48} />
         </div>
 
         <ul className="mt-10 w-full divide-y divide-line border-y border-line text-left text-sm">
@@ -83,7 +79,7 @@ export default function DownloadClient() {
           </li>
           <li className="flex justify-between gap-4 py-3">
             <span className="text-muted">Platform</span>
-            <span className="font-medium">iOS · Android yakında</span>
+            <span className="font-medium">iOS · Android</span>
           </li>
         </ul>
       </main>

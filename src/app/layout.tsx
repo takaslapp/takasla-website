@@ -123,9 +123,12 @@ export default function RootLayout({
       {
         "@type": "SoftwareApplication",
         name: "Takasla - Yeni Nesil Takas",
-        operatingSystem: "iOS",
+        operatingSystem: "iOS, Android",
         applicationCategory: "ShoppingApplication",
-        installUrl: "https://apps.apple.com/tr/app/takasla-yeni-nesil-takas/id6812309534?l=tr",
+        installUrl: [
+          "https://apps.apple.com/tr/app/takasla-yeni-nesil-takas/id6812309534?l=tr",
+          "https://play.google.com/store/apps/details?id=com.takaslapp.app",
+        ],
         offers: {
           "@type": "Offer",
           price: "0",

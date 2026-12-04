@@ -1,4 +1,4 @@
-import { AppStoreBadge } from "./StoreBadges";
+import { StoreBadges } from "./StoreBadges";
 
 /** Sade uygulama çağrısı: teklif ve mesajlaşma yalnızca uygulamada. */
 export default function AppCta({ text }: { text?: string }) {
@@ -7,7 +7,7 @@ export default function AppCta({ text }: { text?: string }) {
       <p className="text-sm">
         {text || "Takas teklifi göndermek ve ilan sahibiyle yazışmak için Takasla uygulamasını kullan."}
       </p>
-      <AppStoreBadge height={40} />
+      <StoreBadges height={40} />
     </div>
   );
 }

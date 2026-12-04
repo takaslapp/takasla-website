@@ -3,7 +3,7 @@ import { notFound, permanentRedirect } from "next/navigation";
 import SiteHeader from "@/components/market/SiteHeader";
 import Breadcrumbs from "@/components/market/Breadcrumbs";
 import ListingGrid from "@/components/market/ListingGrid";
-import { AppStoreBadge } from "@/components/market/StoreBadges";
+import { StoreBadges } from "@/components/market/StoreBadges";
 import Footer from "@/components/Footer";
 import { getProfileByUsername } from "@/lib/listings";
 import { profilePath } from "@/lib/taxonomy";
@@ -137,7 +137,7 @@ export default async function ProfilPage({ params }: { params: Params }) {
               Teklif gönderme ve mesajlaşma yalnızca Takasla uygulamasında yapılır.
             </p>
           </div>
-          <AppStoreBadge height={42} />
+          <StoreBadges height={42} />
         </div>
       </main>
       <Footer />

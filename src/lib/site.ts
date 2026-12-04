@@ -4,11 +4,9 @@ export const IOS_APP_ID = "6812309534";
 /** Android uygulaması (Play Console > Android geliştirici doğrulaması). */
 export const ANDROID_PACKAGE = process.env.NEXT_PUBLIC_ANDROID_PACKAGE || "com.takaslapp.app";
 /**
- * Uygulama Play Store'da herkese açık yayınlanınca true yapılır (veya NEXT_PUBLIC_ANDROID_RELEASED=1).
- * O zamana kadar Android'de "uygulamada aç" bandı gösterilmez; kapalı testteki kullanıcılar
- * dışındakiler Play Store'da uygulamayı bulamaz.
+ * Android uygulaması Google Play'de yayında. Geçici olarak kapatmak için NEXT_PUBLIC_ANDROID_RELEASED=0.
  */
-export const ANDROID_RELEASED = process.env.NEXT_PUBLIC_ANDROID_RELEASED === "1";
+export const ANDROID_RELEASED = process.env.NEXT_PUBLIC_ANDROID_RELEASED !== "0";
 /** Play Console'daki imza sertifikası SHA-256 parmak izleri (App Links doğrulaması için, herkese açık bilgidir). */
 export const ANDROID_SHA256_FINGERPRINTS = [
   "16:8B:6D:B8:F6:B7:58:B6:FA:84:AC:5D:9D:10:01:13:31:A2:78:07:01:70:17:E5:A1:B4:2C:78:DE:B6:0E:1A",
