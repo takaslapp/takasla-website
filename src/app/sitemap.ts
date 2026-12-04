@@ -3,7 +3,7 @@ import { getAllPostsAsync } from "@/data/blog-posts";
 import { BLOG_REDIRECTS } from "@/data/blog-redirects";
 import { AUTHORS, authorPath } from "@/data/authors";
 import { getAllListings, getFacets, isIndexable, MIN_LISTINGS_TO_INDEX } from "@/lib/listings";
-import { listingPath, parseLocation, slugify } from "@/lib/taxonomy";
+import { categoryBySlug, listingPath, parseLocation, slugify } from "@/lib/taxonomy";
 
 // 60 saniyede bir sitemap'i Sanity'deki yeni yazılarla otomatik güncelle (ISR)
 export const revalidate = 60;
@@ -104,7 +104,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const marketEntries: MetadataRoute.Sitemap = [
     { url: `${baseUrl}/ilanlar`, lastModified: newest, changeFrequency: "hourly", priority: 0.9 },
     { url: `${baseUrl}/nasil-calisir`, lastModified: staticLastModified, changeFrequency: "monthly", priority: 0.7 },
-    ...facets.categories.map((c) => ({
+    // Yalnızca sitede sayfası olan kategoriler (bilinmeyen kategori 404 verir).
+    ...facets.categories.filter((c) => categoryBySlug(c.slug)).map((c) => ({
       url: `${baseUrl}/kategori/${c.slug}`,
       lastModified: newest,
       changeFrequency: "daily" as const,
@@ -132,7 +133,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     const key = `${slugify(l.category)}/${slugify(city)}`;
     comboCounts.set(key, (comboCounts.get(key) ?? 0) + 1);
   }
-  const combos = [...comboCounts].filter(([, n]) => n >= MIN_LISTINGS_TO_INDEX).map(([k]) => k);
+  const combos = [...comboCounts]
+    .filter(([k, n]) => n >= MIN_LISTINGS_TO_INDEX && categoryBySlug(k.split("/")[0]))
+    .map(([k]) => k);
   const comboEntries: MetadataRoute.Sitemap = combos.map((c) => ({
     url: `${baseUrl}/kategori/${c}`,
     lastModified: newest,

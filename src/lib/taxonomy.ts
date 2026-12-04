@@ -29,6 +29,7 @@ export const CATEGORIES = [
   "Spor, Doğa & Outdoor",
   "Oyun & Konsol",
   "Hobi, Müzik & Koleksiyon",
+  "Yapı Market & Bahçe",
   // TODO: Uygulamadaki tam kategori listesiyle eşitlenecek (şu an canlı ilanlarda görülenler).
 ] as const;
 

@@ -17,12 +17,12 @@ export interface CategorySeo {
 
 export const CATEGORY_SEO: Record<string, CategorySeo> = {
   "elektronik-teknoloji": {
-    title: "Telefon ve Elektronik Takas İlanları",
+    title: "Telefon, Laptop ve Elektronik Takas İlanları",
     h1: "Telefon ve elektronik takas ilanları",
     description:
-      "iPhone, Samsung ve diğer telefonlar, laptop, tablet, kulaklık ve kamera takas ilanları. Kullanmadığın elektronik ürünü para ödemeden takas et.",
+      "Takaslı telefon, iPhone, Samsung, laptop, bilgisayar, tablet, kulaklık ve kamera ilanları. Kullanmadığın elektronik ürünü para ödemeden takas et.",
     intro:
-      "Telefon, bilgisayar, tablet, kulaklık ve kamera gibi elektronik ürünlerde takasa açık ilanlar. Beğendiğin ilana uygulamadan kendi ürününle teklif gönder.",
+      "Takaslı telefonlar, bilgisayar ve laptop, tablet, kulaklık ve kamera gibi elektronik ürünlerde takasa açık ilanlar. Beğendiğin ilana uygulamadan kendi ürününle teklif gönder.",
     sections: [
       {
         heading: "Telefon takası nasıl yapılır?",
@@ -35,12 +35,12 @@ export const CATEGORY_SEO: Record<string, CategorySeo> = {
     ],
   },
   "oyun-konsol": {
-    title: "PS5, PS4 ve Oyun Konsolu Takas İlanları",
-    h1: "Oyun konsolu takas ilanları",
+    title: "Oyun ve Konsol Takas İlanları: PS5, PS4, Xbox",
+    h1: "Oyun ve konsol takas ilanları",
     description:
       "PS5, PS4, Xbox, Nintendo Switch, oyun kolu ve oyun takas ilanları. Konsolunu ya da oyunlarını para ödemeden başka bir ürünle takas et.",
     intro:
-      "PlayStation, Xbox ve Nintendo konsolları, kollar, oyunlar ve oyuncu ekipmanlarında takasa açık ilanlar.",
+      "PlayStation, Xbox ve Nintendo konsolları, kollar, fiziksel oyunlar ve oyuncu ekipmanlarında takasa açık ilanlar. Bitirdiğin oyunu yenisiyle takas et.",
     sections: [
       {
         heading: "Konsol takasında neyi kontrol etmeli?",
@@ -121,6 +121,24 @@ export const CATEGORY_SEO: Record<string, CategorySeo> = {
       {
         heading: "Kamp ve fitness ekipmanı",
         text: "Sezonluk kullanılan çadır, uyku tulumu ya da evde kullanılmayan dambıl ve pilates seti, başka bir hobiye geçmek isteyenler için ideal takas ürünleridir.",
+      },
+    ],
+  },
+  "yapi-market-bahce": {
+    title: "Elektrikli El Aleti, Hırdavat ve Bahçe Ürünleri Takas İlanları",
+    h1: "Yapı market ve bahçe takas ilanları",
+    description:
+      "Matkap, şarjlı vidalama, el aletleri, hırdavat, bahçe makinesi ve bahçe mobilyası takas ilanları. Kullanmadığın aleti para ödemeden takas et.",
+    intro:
+      "Elektrikli el aletleri, hırdavat, boya ve tadilat malzemeleri, bahçe makineleri ve bahçe ürünlerinde takasa açık ilanlar.",
+    sections: [
+      {
+        heading: "El aleti takasında neyi kontrol etmeli?",
+        text: "Matkap, taşlama ya da şarjlı vidalama gibi aletlerde motorun sesini, mandren ve tetik mekanizmasını çalıştırarak dene. Şarjlı aletlerde batarya sayısı, kapasitesi ve şarj cihazının ilana dahil olup olmadığını netleştir.",
+      },
+      {
+        heading: "Tadilattan artan malzemeler",
+        text: "Tadilat sonrası elde kalan seramik, boya, kablo ya da vida gibi malzemeleri atmak yerine ihtiyacı olan biriyle takas edebilirsin. Miktarı, rengi ve son kullanma tarihini ilanda belirtmek takası kolaylaştırır.",
       },
     ],
   },

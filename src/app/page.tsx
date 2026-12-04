@@ -18,7 +18,7 @@ export const revalidate = 60;
 export const metadata: Metadata = {
   title: { absolute: "Eşya Takası Sitesi ve Takas Uygulaması | Takasla" },
   description:
-    "Kullanmadığın eşyayı ücretsiz ilan ver, telefon, elektronik, giyim ve ev eşyalarını para ödemeden takas et. Türkiye genelinde güncel takas ilanları Takasla'da.",
+    "Kullanmadığın ikinci el eşyayı ücretsiz ilan ver; telefon, elektronik, giyim ve ev eşyalarını para ödemeden takas et. Türkiye genelinde güncel takas ilanları Takasla'da.",
   openGraph: {
     title: "Eşya Takası Sitesi ve Takas Uygulaması | Takasla",
     description: "Kullanmadığın eşyayı ücretsiz ilan ver, ihtiyacın olan ürünle para ödemeden takas et.",
