@@ -272,7 +272,7 @@ export default function KullanimKosullariPage() {
       </section>
 
       <p>
-        TakasPara paketleri, Apple App Store uygulama içi satın alma sistemi (StoreKit) üzerinden satın alınabilir.<br />Ödeme ve faturalandırma işlemleri Apple tarafından gerçekleştirilir.<br />Takasla;
+        TakasPara paketleri, iOS cihazlarda Apple App Store uygulama içi satın alma sistemi (StoreKit), Android cihazlarda Google Play Faturalandırma Sistemi (Google Play Billing) üzerinden satın alınabilir.<br />Ödeme ve faturalandırma işlemleri, satın almanın yapıldığı platforma göre Apple veya Google tarafından gerçekleştirilir.<br />Takasla;
       </p>
 
       <ul>

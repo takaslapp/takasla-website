@@ -150,17 +150,17 @@ export default function GizlilikPolitikasiPage() {
       </section>
 
       <p>
-        TakasPara paketlerinin satın alınması, Apple App Store uygulama içi satın alma sistemi (StoreKit) üzerinden gerçekleştirilir.<br />Satın alım işlemlerinin doğrulanması ve TakasPara bakiyesinin hesaba tanımlanabilmesi amacıyla aşağıdaki sınırlı işlem bilgileri işlenebilir:
+        TakasPara paketlerinin satın alınması, iOS cihazlarda Apple App Store uygulama içi satın alma sistemi (StoreKit), Android cihazlarda ise Google Play Faturalandırma Sistemi (Google Play Billing) üzerinden gerçekleştirilir.<br />Satın alım işlemlerinin doğrulanması ve TakasPara bakiyesinin hesaba tanımlanabilmesi amacıyla aşağıdaki sınırlı işlem bilgileri işlenebilir:
       </p>
 
       <ul>
         <li>Satın alınan paket kimliği</li>
         <li>İşlem (transaction) kimliği</li>
-        <li>Satın alma tarihi ve işlem makbuzu doğrulama bilgileri</li>
+        <li>Satın alma tarihi ve işlem makbuzu / satın alma jetonu (purchase token) doğrulama bilgileri</li>
       </ul>
 
       <p>
-        Takasla kredi kartı numarası, son kullanma tarihi, CVV veya banka hesap bilgilerinizi görmez veya saklamaz. Tüm ödeme ve faturalandırma işlemleri doğrudan Apple tarafından yürütülür.<br />Satın alma işlemlerinin teknik doğrulanmasında uygulama içi satın alma doğrulama hizmeti sağlayıcılarından yararlanılır.
+        Takasla kredi kartı numarası, son kullanma tarihi, CVV veya banka hesap bilgilerinizi görmez veya saklamaz. Tüm ödeme ve faturalandırma işlemleri, satın almanın yapıldığı platforma göre doğrudan Apple veya Google tarafından yürütülür.<br />Satın alma işlemlerinin teknik doğrulanmasında uygulama içi satın alma doğrulama hizmeti sağlayıcılarından yararlanılır.
       </p>
 
       <section>
