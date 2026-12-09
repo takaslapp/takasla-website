@@ -11,6 +11,8 @@ import { absoluteUrl } from "@/lib/site";
 import { listingPath, slugify } from "@/lib/taxonomy";
 import { TAKAS_TOPICS, topicBySlug } from "@/lib/takas-topics";
 import { getTopicCounts, getTopicListings } from "@/lib/takas-data";
+import { getAllPostsAsync } from "@/data/blog-posts";
+import { postsForTopic } from "@/lib/post-topic";
 
 export const revalidate = 60;
 
@@ -40,7 +42,9 @@ export default async function TakasKonuPage({ params }: { params: Params }) {
   const t = topicBySlug(konu);
   if (!t) notFound();
 
-  const [{ own, wanting }, counts] = await Promise.all([getTopicListings(t), getTopicCounts()]);
+  const [{ own, wanting }, counts, posts] = await Promise.all([getTopicListings(t), getTopicCounts(), getAllPostsAsync()]);
+  // Bu ürünle ilgili rehberler (yazıdan bu sayfaya bağlantı var; buradan da yazıya dönülsün)
+  const guides = postsForTopic(posts, t);
   const catSlug = slugify(t.category);
 
   // Az ilan varsa aynı kategoriden yenilerini göster
@@ -135,6 +139,32 @@ export default async function TakasKonuPage({ params }: { params: Params }) {
             <Link href={`/kategori/${catSlug}`} className="mt-4 inline-block text-sm font-medium text-link underline">
               Tüm {t.category} ilanları
             </Link>
+          </section>
+        )}
+
+        {guides.length > 0 && (
+          <section className="mt-12" aria-labelledby="rehberler">
+            <h2 id="rehberler" className="text-lg font-semibold">
+              {t.name} takası rehberleri
+            </h2>
+            <ul className="mt-3 space-y-2">
+              {guides.map((g) => (
+                <li key={g.slug}>
+                  <Link
+                    href={`/blog/${g.slug}`}
+                    className="flex items-center justify-between gap-4 rounded-xl border border-line p-4 hover:border-ink"
+                  >
+                    <span className="text-sm">
+                      <span className="block font-medium">{g.title}</span>
+                      <span className="mt-0.5 line-clamp-2 block text-muted">{g.excerpt}</span>
+                    </span>
+                    <span aria-hidden="true" className="shrink-0 text-lg">
+                      →
+                    </span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
           </section>
         )}
 

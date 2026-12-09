@@ -29,6 +29,11 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority: 0.8,
   }));
 
+  const postTimes = blogPosts
+    .map((p) => Date.parse(p.updatedAt || p.publishedAt))
+    .filter((t) => !Number.isNaN(t));
+  const latestPostDate = postTimes.length ? new Date(Math.max(...postTimes)) : staticLastModified;
+
   const newestHome = listings[0]?.publishedAt ? new Date(listings[0].publishedAt) : staticLastModified;
 
   const staticEntries: MetadataRoute.Sitemap = [
@@ -40,7 +45,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     },
     {
       url: `${baseUrl}/blog`,
-      lastModified: staticLastModified,
+      // Blog listesi, en son eklenen ya da güncellenen yazıyla değişir.
+      lastModified: latestPostDate,
       changeFrequency: "daily",
       priority: 0.9,
     },

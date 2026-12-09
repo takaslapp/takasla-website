@@ -16,8 +16,8 @@ import CopyLinkButton from "@/components/blog/CopyLinkButton";
 import AiSummaryLinks from "@/components/blog/AiSummaryLinks";
 import { authorPath } from "@/data/authors";
 import { absoluteUrl, formatDateTR } from "@/lib/site";
-import { getAllPostsAsync, getPostBySlugAsync, type BlogPost } from "@/data/blog-posts";
-import { TAKAS_TOPICS, matchesTopic, topicBySlug, type TakasTopic } from "@/lib/takas-topics";
+import { getAllPostsAsync, getPostBySlugAsync } from "@/data/blog-posts";
+import { postTopic } from "@/lib/post-topic";
 
 export const revalidate = 60;
 
@@ -33,22 +33,6 @@ function slugifyHeading(text: string): string {
     .replace(/[^a-z0-9ğüşıöç\s-]/gi, "")
     .trim()
     .replace(/\s+/g, "-");
-}
-
-/**
- * Yazının yönlendirdiği ürün sayfası: önce metindeki ilk /takas/<konu> bağlantısı,
- * yoksa başlıkla eşleşen konu. Okur aradığı ürünün ilanlarına tek tıkla gitsin.
- */
-function postTopic(post: BlogPost): TakasTopic | undefined {
-  for (const sec of post.sections) {
-    const spans = [...(sec.spans ?? []), ...(sec.richItems ?? []).flat()];
-    for (const sp of spans) {
-      const m = sp?.href && /(?:^|takaslapp\.com)\/takas\/([a-z0-9-]+)/.exec(sp.href);
-      const t = m ? topicBySlug(m[1]) : undefined;
-      if (t) return t;
-    }
-  }
-  return TAKAS_TOPICS.find((t) => matchesTopic(post.title, t));
 }
 
 export async function generateStaticParams() {
