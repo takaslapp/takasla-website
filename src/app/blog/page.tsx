@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import SiteHeader from "@/components/market/SiteHeader";
 import Breadcrumbs from "@/components/market/Breadcrumbs";
 import Footer from "@/components/Footer";
@@ -8,6 +7,7 @@ import BlogFilter from "@/components/blog/BlogFilter";
 import { getAllPostsAsync } from "@/data/blog-posts";
 import { authorPath } from "@/data/authors";
 import { absoluteUrl } from "@/lib/site";
+import { BLOG_TOPICS, postTopics } from "@/lib/blog-topics";
 
 export const revalidate = 60;
 
@@ -37,7 +37,9 @@ export default async function BlogIndexPage() {
   const posts = await getAllPostsAsync();
   const featured = posts.find((p) => p.featured) ?? posts[0];
   const rest = posts.filter((p) => p !== featured);
-  const categories = [...new Set(posts.map((p) => p.category))];
+  // Yalnızca yazısı olan konular filtrede görünür.
+  const used = new Set(posts.flatMap((p) => postTopics(p).map((t) => t.slug)));
+  const topics = BLOG_TOPICS.filter((t) => used.has(t.slug)).map(({ slug, name }) => ({ slug, name }));
 
   const jsonLd = {
     "@context": "https://schema.org",
@@ -69,7 +71,7 @@ export default async function BlogIndexPage() {
         </header>
 
         <div className="mx-auto mt-8 max-w-3xl">
-          <BlogFilter targetId="blog-yazilari" categories={categories} />
+          <BlogFilter targetId="blog-yazilari" topics={topics} />
         </div>
 
         <div id="blog-yazilari" className="mt-8">
@@ -89,18 +91,6 @@ export default async function BlogIndexPage() {
           )}
         </div>
 
-        <div className="mt-14 flex flex-col gap-4 rounded-2xl border border-line bg-white p-6 sm:flex-row sm:items-center sm:justify-between">
-          <div>
-            <p className="font-medium">Okuduklarını uygulamaya hazır mısın?</p>
-            <p className="mt-0.5 text-sm text-muted">Yayındaki takas ilanlarına göz at, kullanmadığın eşyanı değerlendir.</p>
-          </div>
-          <Link
-            href="/ilanlar"
-            className="inline-flex h-10 shrink-0 items-center justify-center rounded-lg bg-ink px-4 text-sm font-medium text-white hover:bg-black"
-          >
-            İlanlara göz at
-          </Link>
-        </div>
       </main>
       <Footer />
     </div>

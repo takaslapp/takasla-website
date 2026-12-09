@@ -19,21 +19,28 @@ export const metadata: Metadata = {
   },
 };
 
-const FACTS: [string, string][] = [
-  ["Para el değiştirmez", "Ürün karşılığında ürün verilir. Takasla satış, ödeme aracılığı veya kargo hizmeti sunmaz."],
-  ["İlan vermek ücretsiz", "Fotoğrafını çek, açıklamanı yaz, karşılığında ne aradığını belirt. İlanlar yayından önce kurallara uygunluk açısından kontrol edilir."],
-  ["İlk başarılı teklif ücretsiz", "Sonraki tekliflerde iki taraftan 10'ar TakasPara işlem bedeli alınır. Reddedilen veya süresi dolan teklifte bedel iade edilir."],
-  ["Teslimatı taraflar belirler", "Teklif kabul edilince uygulama içinden yazışırsın; buluşma yerini ve zamanını karşı tarafla birlikte seçersin."],
+/** Neden Takasla: güven veren üç somut bilgi. */
+const FACTS: { title: string; text: string; link?: { href: string; label: string } }[] = [
+  {
+    title: "İlanlar inceleniyor",
+    text: "Her ilan yayına girmeden önce Topluluk Kuralları'na göre kontrol edilir. Yasaklı ürünler, yanıltıcı ilanlar ve sahte hesaplar yayından kaldırılır.",
+    link: { href: "/topluluk-kurallari", label: "Topluluk kuralları" },
+  },
+  {
+    title: "İlk başarılı teklif ücretsiz",
+    text: "İlan vermek her zaman ücretsiz. Sonraki tekliflerde iki taraftan 10'ar TakasPara işlem bedeli alınır; reddedilen veya süresi dolan teklifte bedel iade edilir.",
+    link: { href: "/sss", label: "Ücretler hakkında sorular" },
+  },
+  {
+    title: "Teslimi taraflar belirler",
+    text: "Teklif kabul edilince uygulamada yazışırsın; buluşma yerini ve saatini karşı tarafla birlikte seçersin. Takasla ödeme almaz, kargo yapmaz.",
+  },
 ];
 
 const PRINCIPLES = [
   {
     title: "Sade kurallar",
     text: "Teklif ve iade koşullarını tek cümleyle anlatabileceğimiz kadar basit tutuyoruz. Kuralların tamamı Kullanım Koşulları'nda ve Sıkça Sorulan Sorular'da açıkça yazılı.",
-  },
-  {
-    title: "Kontrollü ilanlar",
-    text: "Her ilan yayına girmeden önce Topluluk Kuralları'na göre incelenir. Yasaklı ürünler, yanıltıcı ilanlar ve sahte hesaplar yayından kaldırılır.",
   },
   {
     title: "Karşılıklı güven",
@@ -58,27 +65,32 @@ export default function HakkimizdaPage() {
     <InfoLayout
       path="/hakkimizda"
       title="Hakkımızda"
-      lead="Takasla, kullanmadığın eşyayı başka bir kullanıcının eşyasıyla takas etmen için kurulmuş bir ilan platformu. Para el değiştirmez; ürün karşılığında ürün verilir."
+      lead="Takasla'yı Konya'da geliştirdik. Amacımız basit: Kullanmadığın eşyayı satmakla uğraşmadan, ihtiyacın olan bir şeyle değiştirmeni kolaylaştırmak."
     >
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
 
-      <section className="grid items-start gap-8 md:grid-cols-[minmax(0,1fr)_220px] md:gap-12">
-        <div className="doc">
-          <h2 id="neden">Neden takas?</h2>
-          <p>
-            Hemen her evde bir dolap dolusu “bir gün lazım olur” eşyası var: bir kez giyilip kenara kaldırılan mont,
-            çocuk büyüdüğü için kullanılmayan bebek arabası, yenisi alınınca çekmeceye giren telefon. Bunları satmak
-            uğraştırıyor; atmak ise hem israf hem de vicdani bir yük.
+      <section className="grid items-start gap-8 md:grid-cols-[minmax(0,1fr)_220px] md:gap-12" aria-labelledby="neden-takasla">
+        <div>
+          <h2 id="neden-takasla" className="text-lg font-semibold">
+            Neden Takasla?
+          </h2>
+          <p className="mt-2 max-w-3xl text-[15px] leading-relaxed text-muted">
+            Bağımsız ve küçük bir ekibiz; uygulamamız App Store ve Google Play&apos;de yayında. Bu sitede ilanları
+            herkes görebilir, teklif göndermek ve mesajlaşmak için uygulamayı kullanırsın.
           </p>
-          <p>
-            Takas bu iki seçeneğin arasında kalan boşluğu dolduruyor. Senin işine yaramayan eşya başkasının ihtiyacı
-            olabilir, onun elindeki de senin. Takasla bu iki kişiyi aynı ekranda buluşturmak için var.
-          </p>
-          <p>
-            Pazarlık, fiyat etiketi veya ödeme yok. İlanını verirken karşılığında ne aradığını yazıyorsun; teklifler
-            buna göre geliyor. Uygun bir teklif gördüğünde kabul ediyor, karşı tarafla yazışıp takası
-            tamamlıyorsun.
-          </p>
+          <ul className="mt-5 border-t border-line">
+            {FACTS.map((f) => (
+              <li key={f.title} className="border-b border-line py-4">
+                <h3 className="font-medium">{f.title}</h3>
+                <p className="mt-1 text-[15px] leading-relaxed text-muted">{f.text}</p>
+                {f.link && (
+                  <Link href={f.link.href} className="mt-1.5 inline-block text-sm text-link underline underline-offset-2">
+                    {f.link.label}
+                  </Link>
+                )}
+              </li>
+            ))}
+          </ul>
         </div>
         <img
           src="/images/app/takasla-app-kesfet.webp"
@@ -90,21 +102,14 @@ export default function HakkimizdaPage() {
         />
       </section>
 
-      <section className="mt-12" aria-labelledby="temel-bilgiler">
-        <h2 id="temel-bilgiler" className="text-lg font-semibold">
-          Kısaca Takasla
-        </h2>
-        <dl className="mt-4 grid border-t border-line sm:grid-cols-2">
-          {FACTS.map(([t, d], i) => (
-            <div
-              key={t}
-              className={`border-b border-line py-5 sm:pr-8 ${i % 2 === 1 ? "sm:border-l sm:pl-8 sm:pr-0" : ""}`}
-            >
-              <dt className="font-medium">{t}</dt>
-              <dd className="mt-1.5 text-[15px] leading-relaxed text-muted">{d}</dd>
-            </div>
-          ))}
-        </dl>
+      <section className="doc mt-12">
+        <h2 id="neden">Neden takas?</h2>
+        <p>
+          Hemen her evde bir “bir gün lazım olur” dolabı var: bir kez giyilip kaldırılan mont, çocuk büyüdüğü için
+          kullanılmayan bebek arabası, yenisi alınınca çekmeceye giren telefon. Satmak uğraştırıyor, atmak israf.
+          Senin işine yaramayan eşya başkasının ihtiyacı olabilir, onun elindeki de senin. Pazarlık ve fiyat
+          etiketi yok: ilanında karşılığında ne aradığını yazarsın, teklifler buna göre gelir.
+        </p>
       </section>
 
       <section className="mt-12" aria-labelledby="ilkeler">
@@ -124,22 +129,12 @@ export default function HakkimizdaPage() {
         </ol>
       </section>
 
-      <section className="doc mt-12">
-        <h2 id="bugun">Bugün neredeyiz?</h2>
-        <p>
-          Takasla Konya&apos;da geliştirilen bağımsız bir girişim. Uygulamamız App Store ve Google Play&apos;de
-          yayında. Bu sitede uygulamada yayınlanan ilanları herkes görüntüleyebilir; teklif göndermek
-          ve mesajlaşmak için uygulamayı kullanman gerekir.
-        </p>
-        <p>
-          Ürünü geliştirirken en çok kullanıcılarımızdan gelen geri bildirimlerden yararlanıyoruz. Bir öneri,
-          şikâyet veya iş birliği teklifin varsa <Link href="/iletisim">iletişim sayfasından</Link> bize ulaşabilirsin.
-        </p>
-      </section>
-
       <div className="mt-10 flex max-w-3xl flex-col gap-4 border-t border-line pt-6 sm:flex-row sm:items-center sm:justify-between">
         <div className="text-sm">
           <p className="font-medium">Takasla&apos;yı uygulamada dene</p>
+          <p className="mt-0.5 text-muted">
+            Öneri, şikâyet veya iş birliği için <Link href="/iletisim" className="underline">iletişim sayfası</Link>.
+          </p>
           <p className="mt-0.5 text-muted">
             <Link href="/nasil-calisir" className="underline">
               Nasıl çalışır

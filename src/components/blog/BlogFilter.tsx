@@ -6,10 +6,10 @@ const norm = (s: string) =>
   s.toLocaleLowerCase("tr-TR").replace(/ı/g, "i").normalize("NFD").replace(/[̀-ͯ]/g, "");
 
 /**
- * Blog listesinde arama ve kategori filtresi. Yazıların tamamı sunucuda HTML olarak gelir
+ * Blog listesinde arama ve konu filtresi. Yazıların tamamı sunucuda HTML olarak gelir
  * (arama motorları hepsini görür); bu bileşen yalnızca eşleşmeyen kartları gizler.
  */
-export default function BlogFilter({ targetId, categories }: { targetId: string; categories: string[] }) {
+export default function BlogFilter({ targetId, topics }: { targetId: string; topics: { slug: string; name: string }[] }) {
   const [q, setQ] = useState("");
   const [cat, setCat] = useState<string | null>(null);
   const [empty, setEmpty] = useState(false);
@@ -20,7 +20,8 @@ export default function BlogFilter({ targetId, categories }: { targetId: string;
     const nq = norm(query.trim());
     let shown = 0;
     root.querySelectorAll<HTMLElement>("[data-post]").forEach((el) => {
-      const ok = (!category || el.dataset.category === category) && (!nq || norm(el.textContent || "").includes(nq));
+      const inTopic = !category || (el.dataset.topics || "").split(" ").includes(category);
+      const ok = inTopic && (!nq || norm(el.textContent || "").includes(nq));
       el.hidden = !ok;
       if (ok) shown++;
     });
@@ -46,7 +47,8 @@ export default function BlogFilter({ targetId, categories }: { targetId: string;
 
   return (
     <div>
-      <label htmlFor="blog-ara" className="sr-only">
+      {/* Görünür etiket: sayfanın üstündeki ilan aramasıyla karışmasın */}
+      <label htmlFor="blog-ara" className="mb-1.5 block text-sm font-medium">
         Yazılarda ara
       </label>
       <div className="relative">
@@ -71,14 +73,14 @@ export default function BlogFilter({ targetId, categories }: { targetId: string;
             setQ(e.target.value);
             apply(e.target.value, cat);
           }}
-          placeholder="Yazılarda ara"
+          placeholder="Ör. telefon, PS5, değer belirleme"
           className="h-11 w-full rounded-lg border border-line bg-white pl-10 pr-3 text-base outline-none placeholder:text-muted focus:border-ink sm:text-[15px]"
         />
       </div>
-      {categories.length > 1 && (
-        <div className="relative mt-4 flex gap-2 overflow-x-auto pb-1 [scrollbar-width:none]" role="group" aria-label="Kategoriler">
+      {topics.length > 1 && (
+        <div className="relative mt-4 flex gap-2 overflow-x-auto pb-1 [scrollbar-width:none]" role="group" aria-label="Konular">
           {tab(null, "Hepsi")}
-          {categories.map((c) => tab(c, c))}
+          {topics.map((t) => tab(t.slug, t.name))}
         </div>
       )}
       {empty && (

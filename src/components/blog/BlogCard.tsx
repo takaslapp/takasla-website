@@ -2,6 +2,7 @@ import Link from "next/link";
 import Image from "next/image";
 import type { BlogPost } from "@/data/blog-posts";
 import { formatDateTR } from "@/lib/site";
+import { postTopics } from "@/lib/blog-topics";
 
 interface BlogCardProps {
   post: BlogPost;
@@ -38,9 +39,14 @@ function Category({ name }: { name: string }) {
 }
 
 export default function BlogCard({ post, featured = false, priority = false }: BlogCardProps) {
+  // Kartta yazının türü ("Rehber") yerine konusu ("Telefon") gösterilir.
+  const topics = postTopics(post);
+  const label = topics[0]?.name ?? post.category;
+  const topicSlugs = topics.map((t) => t.slug).join(" ");
+
   if (featured) {
     return (
-      <article data-post data-category={post.category}>
+      <article data-post data-topics={topicSlugs}>
         <Link
           href={`/blog/${post.slug}`}
           className="group grid overflow-hidden rounded-2xl border border-line bg-white transition-shadow hover:shadow-[0_6px_24px_rgba(0,0,0,0.07)] md:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)]"
@@ -57,7 +63,7 @@ export default function BlogCard({ post, featured = false, priority = false }: B
           </div>
           <div className="flex flex-col justify-center p-5 sm:p-8">
             <div>
-              <Category name={post.category} />
+              <Category name={label} />
             </div>
             <h2 className="mt-3 text-2xl font-semibold leading-tight group-hover:underline sm:text-[28px]">{post.title}</h2>
             <p className="mt-3 line-clamp-3 text-[15px] leading-relaxed text-muted">{post.excerpt}</p>
@@ -80,13 +86,14 @@ export default function BlogCard({ post, featured = false, priority = false }: B
     );
   }
 
+  // Liste kartı sade: konu, başlık, okuma süresi. Uzun açıklama yalnızca öne çıkan yazıda.
   return (
-    <article className="h-full" data-post data-category={post.category}>
+    <article className="h-full" data-post data-topics={topicSlugs}>
       <Link
         href={`/blog/${post.slug}`}
         className="group flex h-full flex-col rounded-2xl border border-line bg-white p-3 transition-shadow hover:shadow-[0_6px_24px_rgba(0,0,0,0.07)]"
       >
-        <div className="relative aspect-[16/10] overflow-hidden rounded-xl bg-surface">
+        <div className="relative aspect-[16/10] overflow-hidden rounded-lg bg-surface">
           <Image
             src={post.coverImage}
             alt={post.title}
@@ -98,13 +105,16 @@ export default function BlogCard({ post, featured = false, priority = false }: B
         </div>
         <div className="flex flex-1 flex-col px-1.5 pb-1.5 pt-4">
           <div>
-            <Category name={post.category} />
+            <Category name={label} />
           </div>
           <h3 className="mt-2.5 line-clamp-2 text-[17px] font-semibold leading-snug group-hover:underline">{post.title}</h3>
-          <p className="mt-2 line-clamp-2 text-[14px] leading-relaxed text-muted">{post.excerpt}</p>
-          <div className="mt-auto pt-4">
-            <Meta post={post} />
-          </div>
+          <p className="mt-auto flex items-center gap-1.5 pt-3 text-[13px] text-muted">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+              <circle cx="12" cy="12" r="8.5" />
+              <path d="M12 7.5V12l3 2" />
+            </svg>
+            {post.readTime}
+          </p>
         </div>
       </Link>
     </article>
