@@ -77,6 +77,10 @@ export const metadata: Metadata = {
   itunes: {
     appId: "6812309534",
   },
+  // Yandex Webmaster site sahipliği doğrulaması
+  verification: {
+    yandex: "214a7e2c4939eb68",
+  },
 };
 
 const GA_MEASUREMENT_ID = process.env.NEXT_PUBLIC_GA_ID || "G-WGPBVYF545";
