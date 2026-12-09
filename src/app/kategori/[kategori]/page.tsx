@@ -4,6 +4,8 @@ import ListingsPage from "@/components/market/ListingsPage";
 import { getAllListings, getListings, parseCursor } from "@/lib/listings";
 import { CATEGORY_SEO } from "@/lib/category-seo";
 import { CATEGORY_LIST, categoryBySlug, parseLocation, slugify } from "@/lib/taxonomy";
+import { topicsForCategory } from "@/lib/takas-topics";
+import { getTopicCounts } from "@/lib/takas-data";
 
 export const revalidate = 60;
 
@@ -36,10 +38,17 @@ export default async function KategoriPage({ params, searchParams }: { params: P
   if (!cat) notFound();
   const sp = await searchParams;
 
-  const [{ items, nextCursor }, all] = await Promise.all([
+  const [{ items, nextCursor }, all, topicCounts] = await Promise.all([
     getListings({ category: cat.name, cursor: parseCursor(sp.sonraki), limit: 24 }),
     getAllListings(),
+    getTopicCounts(),
   ]);
+  const topics = topicsForCategory(cat.name).map((t) => ({
+    name: `${t.name} takas`,
+    slug: t.slug,
+    count: topicCounts.get(t.slug) ?? 0,
+    href: `/takas/${t.slug}`,
+  }));
 
   // Bu kategoride ilan bulunan şehirler
   const counts = new Map<string, { name: string; slug: string; count: number }>();
@@ -71,10 +80,13 @@ export default async function KategoriPage({ params, searchParams }: { params: P
       nextCursor={nextCursor}
       basePath={`/kategori/${cat.slug}`}
       activeCategory={cat.slug}
-      related={{
-        title: "Şehre göre",
-        links: cities.map((c) => ({ ...c, href: `/kategori/${cat.slug}/${c.slug}` })),
-      }}
+      related={[
+        { title: "Ürüne göre", links: topics },
+        {
+          title: "Şehre göre",
+          links: cities.map((c) => ({ ...c, href: `/kategori/${cat.slug}/${c.slug}` })),
+        },
+      ]}
       emptyText="Bu kategoride şu an yayında ilan yok."
     />
   );

@@ -16,6 +16,7 @@ const COLUMNS: { title: string; links: { href: string; label: string }[] }[] = [
     title: "Keşfet",
     links: [
       { href: "/ilanlar", label: "Tüm ilanlar" },
+      { href: "/takas", label: "Ürüne göre takas" },
       { href: "/sehir/istanbul", label: "İstanbul ilanları" },
       { href: "/sehir/konya", label: "Konya ilanları" },
       { href: "/blog", label: "Takas rehberleri" },

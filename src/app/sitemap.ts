@@ -4,6 +4,8 @@ import { BLOG_REDIRECTS } from "@/data/blog-redirects";
 import { AUTHORS, authorPath } from "@/data/authors";
 import { getAllListings, getFacets, isIndexable, MIN_LISTINGS_TO_INDEX } from "@/lib/listings";
 import { categoryBySlug, listingPath, parseLocation, slugify } from "@/lib/taxonomy";
+import { TAKAS_TOPICS } from "@/lib/takas-topics";
+import { getTopicCounts } from "@/lib/takas-data";
 
 // 60 saniyede bir sitemap'i yeni ilan ve blog yazılarıyla otomatik güncelle (ISR)
 export const revalidate = 60;
@@ -13,7 +15,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   // Statik sayfaların içeriği değiştiğinde bu tarihi güncelleyin.
   // Her istekte "şimdi" göstermek Google'ın lastmod'a güvenini azaltır.
   const staticLastModified = new Date("2026-11-20");
-  const [blogPosts, listings, facets] = await Promise.all([getAllPostsAsync(), getAllListings(), getFacets()]);
+  const [blogPosts, listings, facets, topicCounts] = await Promise.all([
+    getAllPostsAsync(),
+    getAllListings(),
+    getFacets(),
+    getTopicCounts(),
+  ]);
 
   const blogPostEntries: MetadataRoute.Sitemap = blogPosts.filter((p) => !BLOG_REDIRECTS[p.slug]).map((post) => ({
     url: `${baseUrl}/blog/${post.slug}`,
@@ -103,6 +110,14 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
   const marketEntries: MetadataRoute.Sitemap = [
     { url: `${baseUrl}/ilanlar`, lastModified: newest, changeFrequency: "hourly", priority: 0.9 },
+    { url: `${baseUrl}/takas`, lastModified: newest, changeFrequency: "daily", priority: 0.8 },
+    // Ürün takas sayfaları: yalnızca yayında ilanı olanlar (diğerleri noindex)
+    ...TAKAS_TOPICS.filter((t) => (topicCounts.get(t.slug) ?? 0) > 0).map((t) => ({
+      url: `${baseUrl}/takas/${t.slug}`,
+      lastModified: newest,
+      changeFrequency: "daily" as const,
+      priority: 0.8,
+    })),
     { url: `${baseUrl}/nasil-calisir`, lastModified: staticLastModified, changeFrequency: "monthly", priority: 0.7 },
     // Yalnızca sitede sayfası olan kategoriler (bilinmeyen kategori 404 verir).
     ...facets.categories.filter((c) => categoryBySlug(c.slug)).map((c) => ({

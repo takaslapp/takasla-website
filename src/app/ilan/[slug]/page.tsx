@@ -10,6 +10,7 @@ import ListingSlider from "@/components/listing/ListingSlider";
 import ListingShareActions from "@/components/listing/ListingShareActions";
 import CopyListingNo from "@/components/listing/CopyListingNo";
 import Footer from "@/components/Footer";
+import { TAKAS_TOPICS, matchesTopic } from "@/lib/takas-topics";
 import {
   getListingByNo,
   getListings,
@@ -104,6 +105,17 @@ export default async function IlanPage({ params }: { params: Params }) {
     ...(l.location ? ([["Konum", [district, city].filter(Boolean).join(", ")]] as [string, string][]) : []),
     ...Object.entries(l.specs),
   ];
+  // Ürün sayfalarına iç bağlantı: ilanın kendisi ve karşılığında istenen ürün
+  const topicLinks = [
+    ...TAKAS_TOPICS.filter((t) => matchesTopic(l.title, t)).map((t) => ({
+      href: `/takas/${t.slug}`,
+      label: `${t.name} takas ilanları`,
+    })),
+    ...TAKAS_TOPICS.filter((t) => !matchesTopic(l.title, t) && matchesTopic(l.wantedItem, t)).map((t) => ({
+      href: `/takas/${t.slug}`,
+      label: `${t.name} ile takas`,
+    })),
+  ].slice(0, 4);
   const published = formatDateTR(l.publishedAt || l.createdAt);
   const ago = relativeDateTR(l.publishedAt || l.createdAt);
 
@@ -223,6 +235,21 @@ export default async function IlanPage({ params }: { params: Params }) {
                 <h2 className="mb-3 text-base font-semibold">Açıklama</h2>
                 <p className="whitespace-pre-line text-[15px] leading-relaxed">{l.description}</p>
               </section>
+            )}
+
+            {topicLinks.length > 0 && (
+              <nav className="mt-8" aria-label="İlgili takaslar">
+                <h2 className="mb-3 text-base font-semibold">İlgili takaslar</h2>
+                <ul className="flex flex-wrap gap-2 text-sm">
+                  {topicLinks.map((t) => (
+                    <li key={t.href + t.label}>
+                      <Link href={t.href} className="inline-block rounded-md border border-line px-2.5 py-1 hover:border-ink">
+                        {t.label}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </nav>
             )}
           </div>
         </div>
