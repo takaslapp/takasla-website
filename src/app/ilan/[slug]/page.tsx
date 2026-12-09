@@ -10,10 +10,11 @@ import ListingSlider from "@/components/listing/ListingSlider";
 import ListingShareActions from "@/components/listing/ListingShareActions";
 import CopyListingNo from "@/components/listing/CopyListingNo";
 import Footer from "@/components/Footer";
-import { TAKAS_TOPICS, matchesTopic } from "@/lib/takas-topics";
+import { TAKAS_TOPICS, matchesTopic, topicBySlug } from "@/lib/takas-topics";
+import { PROVINCE_CENTERS } from "@/lib/geo";
 import {
+  getAllListings,
   getListingByNo,
-  getListings,
   getListingsBySeller,
   isIndexable,
   toSummary,
@@ -69,6 +70,41 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
   };
 }
 
+/** İki ilan konumu arasındaki yaklaşık uzaklık (km); aynı ilçe en yakın sayılır. */
+function placeDistance(a: string, b: string): number {
+  const pa = parseLocation(a);
+  const pb = parseLocation(b);
+  if (!pa.city || !pb.city) return Number.MAX_SAFE_INTEGER;
+  if (pa.city === pb.city) return pa.district && pa.district === pb.district ? -1 : 0;
+  const ca = PROVINCE_CENTERS[pa.city];
+  const cb = PROVINCE_CENTERS[pb.city];
+  if (!ca || !cb) return Number.MAX_SAFE_INTEGER;
+  const toRad = (d: number) => (d * Math.PI) / 180;
+  const h =
+    Math.sin(toRad(cb[0] - ca[0]) / 2) ** 2 +
+    Math.cos(toRad(ca[0])) * Math.cos(toRad(cb[0])) * Math.sin(toRad(cb[1] - ca[1]) / 2) ** 2;
+  return 2 * 6371 * Math.asin(Math.sqrt(h));
+}
+
+/** Pil sağlığı yalnızca pilli cihazlarda anlamlı. */
+const BATTERY_TOPICS = ["telefon", "iphone", "tablet", "laptop", "macbook", "bilgisayar", "akilli-saat", "kulaklik"]
+  .map((s) => topicBySlug(s))
+  .filter((t): t is NonNullable<typeof t> => Boolean(t));
+
+/**
+ * Uygulamadaki ortak alanlar bazı ilanlarda ürünle ilgisiz kalabiliyor (ör. projeksiyon
+ * ilanında "Pil Sağlığı"). Veri değiştirilmez; yalnızca gösterimde gizlenir ve
+ * "(Telefon / Tablet / Laptop)" gibi açıklama ekleri başlıktan kaldırılır.
+ */
+function visibleSpecs(l: Listing): [string, string][] {
+  const out: [string, string][] = [];
+  for (const [key, value] of Object.entries(l.specs)) {
+    if (key.toLocaleLowerCase("tr-TR").startsWith("pil sağlığı") && !BATTERY_TOPICS.some((t) => matchesTopic(l.title, t))) continue;
+    out.push([key.replace(/\s*\([^)]*\)\s*$/, "") || key, value]);
+  }
+  return out;
+}
+
 function memberSince(iso: string | null): string | null {
   if (!iso) return null;
   const d = new Date(iso);
@@ -91,19 +127,25 @@ export default async function IlanPage({ params }: { params: Params }) {
   const expired = isExpired(l);
   const seller = l.seller;
 
-  const [sellerOthers, similarPage] = await Promise.all([
+  const [sellerOthers, all] = await Promise.all([
     seller?.id ? getListingsBySeller(seller.id, l.listingNo, 10) : Promise.resolve([]),
-    l.category ? getListings({ category: l.category, limit: 14 }) : Promise.resolve({ items: [], nextCursor: null }),
+    l.category ? getAllListings() : Promise.resolve([] as Listing[]),
   ]);
   const shown = new Set([l.listingNo, ...sellerOthers.map((x) => x.listingNo)]);
-  const similar = similarPage.items.filter((x) => !shown.has(x.listingNo)).slice(0, 10);
+  // Benzer ilanlar: aynı kategoride; önce aynı ilçe/il, sonra yakın iller (takas yüz yüze).
+  const similar = all
+    .filter((x) => x.category === l.category && !shown.has(x.listingNo))
+    .map((x, i) => ({ x, i, d: placeDistance(l.location, x.location) }))
+    .sort((a, b) => a.d - b.d || a.i - b.i)
+    .slice(0, 10)
+    .map((s) => s.x);
 
   const details: [string, ReactNode][] = [
     ["İlan no", <CopyListingNo key="no" value={String(l.listingNo)} />],
     ...(l.conditionName ? ([["Durumu", l.conditionName]] as [string, string][]) : []),
     ...(l.category ? ([["Kategori", l.category]] as [string, string][]) : []),
     ...(l.location ? ([["Konum", [district, city].filter(Boolean).join(", ")]] as [string, string][]) : []),
-    ...Object.entries(l.specs),
+    ...visibleSpecs(l),
   ];
   // Ürün sayfalarına iç bağlantı: ilanın kendisi ve karşılığında istenen ürün
   const topicLinks = [

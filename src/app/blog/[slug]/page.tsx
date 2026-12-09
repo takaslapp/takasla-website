@@ -16,7 +16,8 @@ import CopyLinkButton from "@/components/blog/CopyLinkButton";
 import AiSummaryLinks from "@/components/blog/AiSummaryLinks";
 import { authorPath } from "@/data/authors";
 import { absoluteUrl, formatDateTR } from "@/lib/site";
-import { getAllPostsAsync, getPostBySlugAsync } from "@/data/blog-posts";
+import { getAllPostsAsync, getPostBySlugAsync, type BlogPost } from "@/data/blog-posts";
+import { TAKAS_TOPICS, matchesTopic, topicBySlug, type TakasTopic } from "@/lib/takas-topics";
 
 export const revalidate = 60;
 
@@ -32,6 +33,22 @@ function slugifyHeading(text: string): string {
     .replace(/[^a-z0-9ğüşıöç\s-]/gi, "")
     .trim()
     .replace(/\s+/g, "-");
+}
+
+/**
+ * Yazının yönlendirdiği ürün sayfası: önce metindeki ilk /takas/<konu> bağlantısı,
+ * yoksa başlıkla eşleşen konu. Okur aradığı ürünün ilanlarına tek tıkla gitsin.
+ */
+function postTopic(post: BlogPost): TakasTopic | undefined {
+  for (const sec of post.sections) {
+    const spans = [...(sec.spans ?? []), ...(sec.richItems ?? []).flat()];
+    for (const sp of spans) {
+      const m = sp?.href && /(?:^|takaslapp\.com)\/takas\/([a-z0-9-]+)/.exec(sp.href);
+      const t = m ? topicBySlug(m[1]) : undefined;
+      if (t) return t;
+    }
+  }
+  return TAKAS_TOPICS.find((t) => matchesTopic(post.title, t));
 }
 
 export async function generateStaticParams() {
@@ -109,6 +126,9 @@ export default async function BlogPostDetailPage({ params }: PageProps) {
   const updated = formatDateTR(post.updatedAt || post.publishedAt);
   const published = formatDateTR(post.publishedAt);
   const authorUrl = authorPath(post.author);
+  const topic = postTopic(post);
+  const ctaHref = topic ? `/takas/${topic.slug}` : "/ilanlar";
+  const ctaLabel = topic ? `${topic.name} takas ilanlarını gör` : "İlanlara göz at";
 
   const toc: TocEntry[] = post.sections
     .filter((s) => s.type === "heading" && s.text && s.level !== 3)
@@ -315,17 +335,30 @@ export default async function BlogPostDetailPage({ params }: PageProps) {
                   <p className="font-medium">Takasa açık ilanlar</p>
                   <p className="mt-1 text-muted">Kullanmadığın eşyayı ihtiyacın olan bir ürünle takas et.</p>
                   <Link
-                    href="/ilanlar"
-                    className="mt-3 inline-flex h-9 items-center rounded-lg bg-ink px-3 font-medium text-white hover:bg-black"
+                    href={ctaHref}
+                    className="mt-3 inline-flex min-h-9 items-center rounded-lg bg-ink px-3 py-1.5 font-medium text-white hover:bg-black"
                   >
-                    İlanlara göz at
+                    {ctaLabel}
                   </Link>
                 </div>
               </div>
             </aside>
 
             <div className="min-w-0 max-w-[720px]" id="yazi-govdesi">
-              <AiSummaryLinks url={canonicalUrl} title={post.title} />
+              {topic && (
+                <Link
+                  href={ctaHref}
+                  className="flex items-center justify-between gap-4 rounded-xl border border-line bg-surface p-4 hover:border-ink"
+                >
+                  <span className="text-sm">
+                    <span className="block font-medium">{ctaLabel}</span>
+                    <span className="block text-muted">Takasa açık güncel {topic.name} ilanları ve {topic.name} isteyenler</span>
+                  </span>
+                  <span aria-hidden="true" className="shrink-0 text-lg">
+                    →
+                  </span>
+                </Link>
+              )}
 
               {toc.length > 1 && (
                 <details className="mt-6 rounded-xl border border-line lg:hidden">
@@ -345,6 +378,10 @@ export default async function BlogPostDetailPage({ params }: PageProps) {
               <div className="article mt-8">{post.sections.map(renderSection)}</div>
 
               <BlogShareBar title={post.title} url={canonicalUrl} />
+
+              <div className="mt-8">
+                <AiSummaryLinks url={canonicalUrl} title={post.title} />
+              </div>
 
               <section aria-label="Yazar hakkında" className="mt-10 flex gap-4 rounded-2xl bg-surface p-5">
                 <Image

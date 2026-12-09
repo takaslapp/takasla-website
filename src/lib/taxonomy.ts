@@ -80,6 +80,20 @@ export function parseLocation(location: string | null | undefined): { city: stri
   return { city: city || null, district: district || null };
 }
 
+/** "Karşılığında ne istiyor?" alanı her teklife açık olduğunu söylüyor mu? */
+export function isOpenToAnyOffer(wanted: string | null | undefined): boolean {
+  return /her teklif|fark etmez|her şey|herşey|her türlü/i.test(wanted ?? "");
+}
+
+/** Bulunma eki: Konya'da, İzmir'de, Muş'ta, Bitlis'te */
+export function locative(name: string): string {
+  const lower = name.toLocaleLowerCase("tr-TR");
+  const vowel = [...lower].reverse().find((c) => "aıoueiöü".includes(c)) ?? "a";
+  const v = "aıou".includes(vowel) ? "a" : "e";
+  const d = /[fstkçşhp]$/.test(lower) ? "t" : "d";
+  return `${name}'${d}${v}`;
+}
+
 /** İlan detay URL'si: /ilan/macbook-pro-m4-16-50081134 */
 export function listingPath(listing: { listingNo: number; title: string }): string {
   const base = slugify(listing.title).slice(0, 60).replace(/-+$/g, "");

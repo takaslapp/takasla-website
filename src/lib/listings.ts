@@ -149,25 +149,58 @@ export interface ListingPage {
   nextCursor: ListingCursor | null;
 }
 
-/** Onaylı ve aktif ilanlar; en yeni önce, cursor ile sayfalı. */
+const trLower = (s: string) => s.toLocaleLowerCase("tr-TR");
+
+/** İlanın ili, verilen il adıyla birebir aynı mı? ("Antalya, Konyaaltı" Konya sayılmaz.) */
+export function isInCity(l: Pick<Listing, "location">, city: string): boolean {
+  const c = parseLocation(l.location).city;
+  return Boolean(c && trLower(c) === trLower(city));
+}
+
+const cursorOf = (l: Listing | undefined): ListingCursor | null =>
+  l?.publishedAt && l.id ? { publishedAt: l.publishedAt, id: l.id } : null;
+
+/**
+ * Onaylı ve aktif ilanlar; en yeni önce, cursor ile sayfalı.
+ *
+ * Veritabanındaki şehir filtresi konum metninde parça araması yapar ("Konya" araması
+ * "Antalya, Konyaaltı" ilanını da getirir). Bu yüzden şehir verildiğinde sonuçlar burada
+ * il adına göre birebir süzülür; eksik kalan sayfa sonraki sayfalarla tamamlanır.
+ */
 export const getListings = cache(async (q: ListingQuery = {}): Promise<ListingPage> => {
   const limit = Math.min(Math.max(q.limit ?? 24, 1), 100);
-  const data = await rpc<unknown[]>(
-    "get_public_listings_v2",
-    {
-      p_category: q.category || null,
-      p_city: q.city || null,
-      p_search: q.search?.trim() || null,
-      p_limit: limit,
-      p_cursor_published_at: q.cursor?.publishedAt ?? null,
-      p_cursor_id: q.cursor?.id ?? null,
-    },
-    60
-  );
-  const items = (Array.isArray(data) ? data : []).map(normalizeListing).filter((l): l is Listing => l !== null);
-  const last = items[items.length - 1];
-  const nextCursor =
-    items.length === limit && last?.publishedAt && last.id ? { publishedAt: last.publishedAt, id: last.id } : null;
+  const city = q.city?.trim() || null;
+  const out: Listing[] = [];
+  let cursor = q.cursor ?? null;
+  let exhausted = false;
+
+  for (let round = 0; round < (city ? 5 : 1); round++) {
+    const data = await rpc<unknown[]>(
+      "get_public_listings_v2",
+      {
+        p_category: q.category || null,
+        p_city: city,
+        p_search: q.search?.trim() || null,
+        p_limit: limit,
+        p_cursor_published_at: cursor?.publishedAt ?? null,
+        p_cursor_id: cursor?.id ?? null,
+      },
+      60
+    );
+    const raw = (Array.isArray(data) ? data : []).map(normalizeListing).filter((l): l is Listing => l !== null);
+    out.push(...(city ? raw.filter((l) => isInCity(l, city)) : raw));
+    const next = raw.length === limit ? cursorOf(raw[raw.length - 1]) : null;
+    if (!next) {
+      exhausted = true;
+      break;
+    }
+    cursor = next;
+    if (out.length >= limit) break;
+  }
+
+  const items = out.slice(0, limit);
+  // Fazla eşleşme varsa son gösterilenden, yoksa taranan son ham kayıttan devam edilir.
+  const nextCursor = out.length > limit ? cursorOf(items[items.length - 1]) : exhausted ? null : cursor;
   return { items, nextCursor };
 });
 

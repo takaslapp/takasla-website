@@ -10,7 +10,7 @@ import CategoryTiles from "@/components/market/CategoryTiles";
 import Footer from "@/components/Footer";
 import HomeSeoText from "@/components/market/HomeSeoText";
 import { getAllListings, getBanners, getFacets, toSummary } from "@/lib/listings";
-import { categorySlug } from "@/lib/taxonomy";
+import { categorySlug, isOpenToAnyOffer } from "@/lib/taxonomy";
 import { getAllPostsAsync } from "@/data/blog-posts";
 
 export const revalidate = 60;
@@ -41,7 +41,6 @@ export default async function Home() {
 
   const withImage = all.filter((l) => l.imageUrl);
   const byViews = [...withImage].sort((a, b) => (b.viewCount ?? 0) - (a.viewCount ?? 0));
-  const newest = all.slice(0, 12);
 
   // Kategori vitrini: her kategoriden en çok görüntülenen ilanın görseli
   const tiles = facets.categories.map((c) => ({
@@ -51,25 +50,44 @@ export default async function Home() {
     imageUrl: byViews.find((l) => l.category && categorySlug(l.category) === c.slug)?.imageUrl ?? null,
   }));
 
+  // Aynı ilan ana sayfada birden fazla bölümde görünmesin: her ilan yalnızca ilk uygun bölüme girer.
+  const used = new Set<number>();
+  const take = <T extends { listingNo: number }>(items: T[], max = Infinity): T[] => {
+    const out: T[] = [];
+    for (const l of items) {
+      if (out.length >= max) break;
+      if (used.has(l.listingNo)) continue;
+      used.add(l.listingNo);
+      out.push(l);
+    }
+    return out;
+  };
+
+  const newest = take(all, 12);
+
+  const openCandidates = withImage.filter((l) => !used.has(l.listingNo) && isOpenToAnyOffer(l.wantedItem));
+  // 4'ten az ilan varsa şerit gösterilmez; ilanlar diğer bölümlerde kalır.
+  const openToAnyOffer = openCandidates.length >= 4 ? take(openCandidates, 24).map(toSummary) : [];
+
   // Ana sayfada elektronik baskın kalmasın: sana özel seçim, kategorilerden dengeli bir havuz
   const perCategory = new Map<string, typeof withImage>();
   for (const l of withImage) {
+    if (used.has(l.listingNo)) continue;
     const k = l.category || "diger";
     const list = perCategory.get(k) ?? [];
     if (list.length < 6) list.push(l);
     perCategory.set(k, list);
   }
-  const balancedPool = [...perCategory.values()].flat().map(toSummary);
-
-  const openToAnyOffer = withImage
-    .filter((l) => /her teklif|fark etmez|her şey|herşey|her türlü/i.test(l.wantedItem ?? ""))
-    .map(toSummary);
+  const balancedPool = take([...perCategory.values()].flat()).map(toSummary);
 
   // İlanı olan, elektronik dışındaki iki kategori için ayrı şerit
   const categoryRows = facets.categories
     .filter((c) => c.count >= 4)
     .slice(1, 3)
-    .map((c) => ({ ...c, items: withImage.filter((l) => l.category && categorySlug(l.category) === c.slug).map(toSummary) }));
+    .map((c) => ({ ...c, items: take(withImage.filter((l) => l.category && categorySlug(l.category) === c.slug)).map(toSummary) }))
+    .filter((c) => c.items.length >= 4);
+
+  const cityCounts = Object.fromEntries(facets.cities.map((c) => [c.name, c.count]));
 
   return (
     <div className="flex min-h-screen flex-col">
@@ -81,17 +99,7 @@ export default async function Home() {
 
         <BannerStrip banners={banners} />
 
-        <NearbyListings />
-
-        <ShuffledRow
-          title="Sana özel seçtiklerimiz"
-          subtitle="Her girişinde farklı kategorilerden yeni öneriler"
-          pool={balancedPool}
-          moreHref="/ilanlar"
-          moreLabel="Tüm ilanlar"
-        />
-
-        <CategoryTiles tiles={tiles} />
+        <NearbyListings cityCounts={cityCounts} />
 
         <section className="mx-auto max-w-6xl px-4 pt-10">
           <div className="mb-4 flex items-end justify-between gap-4">
@@ -109,6 +117,8 @@ export default async function Home() {
           </div>
         </section>
 
+        <CategoryTiles tiles={tiles} />
+
         {openToAnyOffer.length >= 4 && (
           <ShuffledRow
             title="Her teklife açık ilanlar"
@@ -119,10 +129,11 @@ export default async function Home() {
         )}
 
         <ShuffledRow
-          title="Çok görüntülenenler"
-          pool={byViews.slice(0, 24).map(toSummary)}
+          title="Sana özel seçtiklerimiz"
+          subtitle="Her girişinde farklı kategorilerden yeni öneriler"
+          pool={balancedPool}
           moreHref="/ilanlar"
-          salt={13}
+          moreLabel="Tüm ilanlar"
         />
 
         {categoryRows.map((c, i) => (
