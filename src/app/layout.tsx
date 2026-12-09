@@ -153,7 +153,7 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
       </head>
-      <body className="bg-white text-ink antialiased overflow-x-hidden font-sans">
+      <body className="bg-white text-ink antialiased overflow-x-clip font-sans">
         {children}
         <CookieBanner gaId={GA_MEASUREMENT_ID} />
         <AppBanner />
