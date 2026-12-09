@@ -27,13 +27,13 @@ const FACTS: { title: string; text: string; link?: { href: string; label: string
     link: { href: "/topluluk-kurallari", label: "Topluluk kuralları" },
   },
   {
-    title: "İlk başarılı teklif ücretsiz",
-    text: "İlan vermek her zaman ücretsiz. Sonraki tekliflerde iki taraftan 10'ar TakasPara işlem bedeli alınır; reddedilen veya süresi dolan teklifte bedel iade edilir.",
-    link: { href: "/sss", label: "Ücretler hakkında sorular" },
+    title: "İlk teklifin ücretsiz",
+    text: "İlan vermek her zaman ücretsiz, hesabının gönderdiği ilk teklif de. Sonraki tekliflerde gönderenden, teklif kabul edilirse kabul edenden de 10 TakasPara işlem bedeli alınır; kabul edilmeyen teklifte gönderenin bedeli iade edilir.",
+    link: { href: "/nasil-calisir#takaspara", label: "Ücret tablosu" },
   },
   {
     title: "Teslimi taraflar belirler",
-    text: "Teklif kabul edilince uygulamada yazışırsın; buluşma yerini ve saatini karşı tarafla birlikte seçersin. Takasla ödeme almaz, kargo yapmaz.",
+    text: "Teklif kabul edilince uygulamada yazışırsın; buluşma yerini ve saatini karşı tarafla birlikte seçersin. Takasla ürün bedeli, kapora veya kargo ücreti toplamaz.",
   },
 ];
 

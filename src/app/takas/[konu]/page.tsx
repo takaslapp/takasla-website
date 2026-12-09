@@ -5,10 +5,12 @@ import SiteHeader from "@/components/market/SiteHeader";
 import CategoryBar from "@/components/market/CategoryBar";
 import Breadcrumbs from "@/components/market/Breadcrumbs";
 import ListingGrid from "@/components/market/ListingGrid";
+import TopicCityFilter from "@/components/market/TopicCityFilter";
+import { Suspense } from "react";
 import Footer from "@/components/Footer";
 import { getListings } from "@/lib/listings";
 import { absoluteUrl } from "@/lib/site";
-import { listingPath, slugify } from "@/lib/taxonomy";
+import { listingPath, parseLocation, slugify } from "@/lib/taxonomy";
 import { TAKAS_TOPICS, topicBySlug } from "@/lib/takas-topics";
 import { getTopicCounts, getTopicListings } from "@/lib/takas-data";
 import { getAllPostsAsync } from "@/data/blog-posts";
@@ -46,6 +48,11 @@ export default async function TakasKonuPage({ params }: { params: Params }) {
   // Bu ürünle ilgili rehberler (yazıdan bu sayfaya bağlantı var; buradan da yazıya dönülsün)
   const guides = postsForTopic(posts, t);
   const catSlug = slugify(t.category);
+  const cityCounts: Record<string, number> = {};
+  for (const l of own.slice(0, 48)) {
+    const c = parseLocation(l.location).city;
+    if (c) cityCounts[slugify(c)] = (cityCounts[slugify(c)] ?? 0) + 1;
+  }
 
   // Az ilan varsa aynı kategoriden yenilerini göster
   let fallback: typeof own = [];
@@ -108,7 +115,20 @@ export default async function TakasKonuPage({ params }: { params: Params }) {
         </div>
 
         {own.length > 0 ? (
-          <ListingGrid listings={own.slice(0, 48)} />
+          <>
+            {/* Üstteki konum seçiminden gelen ?sehir= filtresi: sayfa statik kalır, kartlar tarayıcıda süzülür */}
+            <Suspense fallback={null}>
+              <TopicCityFilter
+                targetId="konu-ilanlari"
+                topicName={t.name}
+                basePath={`/takas/${t.slug}`}
+                cityCounts={cityCounts}
+              />
+            </Suspense>
+            <div id="konu-ilanlari">
+              <ListingGrid listings={own.slice(0, 48)} />
+            </div>
+          </>
         ) : (
           <div className="rounded-lg border border-dashed border-line px-6 py-10 text-center">
             <p className="font-medium">Şu an yayında {t.name.toLocaleLowerCase("tr")} ilanı yok.</p>

@@ -1,6 +1,7 @@
 import Link from "next/link";
 import type { Metadata } from "next";
 import InfoLayout from "@/components/info/InfoLayout";
+import FaqQuickLinks from "@/components/info/FaqQuickLinks";
 import FaqSearch from "@/components/info/FaqSearch";
 import { absoluteUrl } from "@/lib/site";
 
@@ -124,7 +125,7 @@ const FAQ_DATA: FaqCategory[] = [
       },
       {
         q: "İlk takas teklifim ücretli mi?",
-        a: "Hayır. Hesabının ilk başarılı takas teklifi ücretsizdir. Bu ücretsiz teklif hakkı ilk başarılı teklif oluşturulduğunda kullanılmış sayılır ve tekrar kazanılmaz.",
+        a: "Hayır. Hesabının gönderdiği ilk takas teklifi ücretsizdir. Bu hak, teklif gönderildiği anda kullanılmış sayılır: teklif reddedilse, iptal edilse ya da süresi dolsa bile ücretsiz hak geri gelmez. Teklif kabul edilirse, kabul eden kişinin henüz kullanılmamış ilk ücretsiz hakkı varsa o kullanılır; yoksa kabul edenden 10 TP alınır.",
       },
       {
         q: "Normal bir takas teklifinde kaç TakasPara kullanılır?",
@@ -301,6 +302,17 @@ export default function SssPage() {
     >
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
 
+      <FaqQuickLinks
+        links={[
+          { id: anchor("İlk takas teklifim ücretli mi?"), label: "İlk teklif ücretli mi?" },
+          { id: anchor("Bekleyen teklif reddedilirse TakasPara geri gelir mi?"), label: "Teklif reddedildi, bakiyem ne olur?" },
+          {
+            id: anchor("Teklif kabul edildikten sonra takas iptal edilirse TakasPara geri gelir mi?"),
+            label: "Kabulden sonra iptal edebilir miyim?",
+          },
+        ]}
+      />
+
       <FaqSearch targetId="sss-listesi" />
 
       <nav aria-label="Soru başlıkları" className="mt-5 max-w-3xl">
@@ -326,7 +338,7 @@ export default function SssPage() {
             </h2>
             <div className="mt-3 border-t border-line">
               {cat.items.map((item) => (
-                <details key={item.q} data-faq className="group border-b border-line">
+                <details key={item.q} id={anchor(item.q)} data-faq className="group scroll-mt-24 border-b border-line">
                   <summary className="flex cursor-pointer list-none items-start justify-between gap-4 py-4 text-[15px] font-medium sm:text-base [&::-webkit-details-marker]:hidden">
                     <h3 className="font-medium">{item.q}</h3>
                     <svg

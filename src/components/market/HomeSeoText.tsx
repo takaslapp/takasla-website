@@ -63,10 +63,10 @@ export default function HomeSeoText({ cities, posts }: Props) {
         <div>
           <h3 className="font-semibold text-ink">Ücretsiz takas sitesi mi?</h3>
           <p className="mt-2">
-            İlan vermek ücretsizdir ve hesabının ilk başarılı takas teklifi de ücret almaz. Sonraki tekliflerde iki
-            taraftan 10&apos;ar TakasPara işlem bedeli alınır; reddedilen, iptal edilen ya da 24 saat içinde yanıt
-            almayan tekliflerde bedel iade edilir. Takasla ödeme veya kargo aracılığı yapmaz, para hiçbir aşamada el
-            değiştirmez.
+            İlan vermek ücretsizdir ve hesabının gönderdiği ilk takas teklifi de ücret almaz. Sonraki tekliflerde
+            gönderenden, teklif kabul edilirse kabul edenden de 10 TakasPara işlem bedeli alınır; reddedilen, iptal
+            edilen ya da 24 saat içinde yanıt almayan tekliflerde gönderenin bedeli iade edilir. Takasla ürün bedeli,
+            kapora veya kargo ücreti toplamaz; ürünler arasında para el değiştirmez.
           </p>
         </div>
 

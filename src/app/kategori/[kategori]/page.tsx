@@ -9,6 +9,18 @@ import { getTopicCounts } from "@/lib/takas-data";
 
 export const revalidate = 60;
 
+/** Boş kategoride önerilecek en yakın kategori */
+const NEIGHBOR: Record<string, { name: string; slug: string }> = {
+  "yapi-market-bahce": { name: "Ev, Yaşam & Dekorasyon", slug: "ev-yasam-dekorasyon" },
+  "ev-yasam-dekorasyon": { name: "Yapı Market & Bahçe", slug: "yapi-market-bahce" },
+  "oyun-konsol": { name: "Elektronik & Teknoloji", slug: "elektronik-teknoloji" },
+  "elektronik-teknoloji": { name: "Oyun & Konsol", slug: "oyun-konsol" },
+  "anne-bebek-cocuk": { name: "Giyim & Moda", slug: "giyim-moda" },
+  "giyim-moda": { name: "Anne, Bebek & Çocuk", slug: "anne-bebek-cocuk" },
+  "spor-doga-outdoor": { name: "Hobi, Müzik & Koleksiyon", slug: "hobi-muzik-koleksiyon" },
+  "hobi-muzik-koleksiyon": { name: "Spor, Doğa & Outdoor", slug: "spor-doga-outdoor" },
+};
+
 type Params = Promise<{ kategori: string }>;
 type SP = Promise<{ [key: string]: string | string[] | undefined }>;
 
@@ -88,6 +100,16 @@ export default async function KategoriPage({ params, searchParams }: { params: P
         },
       ]}
       emptyText="Bu kategoride şu an yayında ilan yok."
+      empty={{
+        hint: `Elinde ${cat.name} kategorisinde kullanmadığın bir şey varsa ilk ilanı sen ver; ya da yakın kategorideki ilanlara göz at.`,
+        actions: [
+          { label: "İlanını ver", href: "/indir", primary: true },
+          ...(NEIGHBOR[cat.slug]
+            ? [{ label: `${NEIGHBOR[cat.slug].name} ilanları`, href: `/kategori/${NEIGHBOR[cat.slug].slug}` }]
+            : []),
+          { label: "Tüm ilanlar", href: "/ilanlar" },
+        ],
+      }}
     />
   );
 }

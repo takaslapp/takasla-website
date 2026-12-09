@@ -26,6 +26,7 @@ interface ListingsPageProps {
   /** Yan bağlantılar: ör. bu kategorideki şehirler */
   related?: RelatedGroup | RelatedGroup[];
   emptyText?: string;
+  empty?: { hint: string; actions: { label: string; href: string; primary?: boolean }[] };
   /** Listeyi daraltan filtre düğmeleri (ör. "Her teklife açık") */
   filters?: { label: string; href: string; active: boolean; count?: number }[];
   /** Liste altındaki bilgilendirici SEO metni (yalnızca ilk sayfada) */
@@ -117,6 +118,7 @@ export default function ListingsPage(p: ListingsPageProps) {
           basePath={p.basePath}
           params={p.params}
           emptyText={p.emptyText}
+          empty={p.empty}
         />
         {p.seoSections && p.seoSections.length > 0 && (
           <section className="mt-14 grid gap-8 border-t border-line pt-8 text-[14px] leading-relaxed text-muted md:grid-cols-2">

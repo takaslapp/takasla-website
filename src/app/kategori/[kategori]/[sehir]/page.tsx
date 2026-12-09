@@ -60,6 +60,13 @@ export default async function KategoriSehirPage({ params, searchParams }: { para
         ],
       }}
       emptyText={`${city.name} için bu kategoride şu an ilan yok.`}
+      empty={{
+        hint: `${cat.name} kategorisinde diğer illerdeki ilanlara ya da ${city.name} ilindeki tüm ilanlara bakabilirsin.`,
+        actions: [
+          { label: `Tüm ${cat.name} ilanları`, href: `/kategori/${cat.slug}` },
+          { label: `${city.name} ilanları`, href: `/sehir/${city.slug}` },
+        ],
+      }}
     />
   );
 }

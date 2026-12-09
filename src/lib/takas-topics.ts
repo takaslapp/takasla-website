@@ -134,7 +134,7 @@ export const TAKAS_TOPICS: TakasTopic[] = [
     faq: [
       { q: "PS4'ümü PS5 ile takas edebilir miyim?", a: "Evet. PS4'ünün yanına oyun ya da ek kol koyarak aradaki farkı kapatabilirsin. 'ps4 takas ps5' en çok aranan takaslardan biri, ilanında karşılığında PS5 istediğini yaz." },
       { q: "PS5 karşılığında hangi ürünler takas ediliyor?", a: "En sık görülenler iPhone, oyun laptopu, masaüstü PC ve elektrikli scooter. Sayfadaki 'karşılığında PS5 isteyenler' bölümü, PS5'i olan kişinin kimle takas yapabileceğini gösterir." },
-      { q: "Dijital oyun ya da PSN hesabı takas edilebilir mi?", a: "Hayır. Takasla'da yalnızca fiziksel ürünler takas edilebilir; hesap ve dijital kod alışverişi kurallara aykırıdır." },
+      { q: "PSN hesabı takas edilebilir mi?", a: "Takasla kuralları oyun hesabı ilanlarını yasaklamaz. Ancak PlayStation kullanım koşulları hesap devrine izin vermez ve devredilen hesap sonradan geri alınabilir; bu riski bilerek karar ver. Takas edeceksen hesabın e-posta ve şifresini buluşmada birlikte değiştirin." },
     ],
     related: ["ps4", "xbox", "nintendo-switch", "iphone"],
   },
@@ -163,7 +163,7 @@ export const TAKAS_TOPICS: TakasTopic[] = [
     faq: [
       { q: "PS4'ü PS5 ile takas etmek mantıklı mı?", a: "PS5'in değeri daha yüksek olduğu için PS4'ün yanına oyun, kol ya da başka bir ürün eklemen gerekebilir. Takasla'da birden fazla ürünle tek teklif verebilirsin." },
       { q: "PS4 oyunlarımı takas edebilir miyim?", a: "Evet, fiziksel oyun diskleri takas edilebilir. Bitirdiğin oyunu başka bir oyunla değiştirmek en kolay takas türlerinden biri." },
-      { q: "PS4 hesabı takas edilebilir mi?", a: "Hayır. Hesap ve dijital içerik alışverişi Takasla'da yasaktır." },
+      { q: "PS4 hesabı takas edilebilir mi?", a: "Takasla kuralları hesap ilanlarını yasaklamaz, ama PlayStation hesap devrine izin vermez ve hesap sonradan geri alınabilir. Konsolu takas ediyorsan kendi hesabından çıkış yapıp cihazı sıfırla; hesabı ayrı tutmak en güvenlisi." },
     ],
     related: ["ps5", "xbox", "nintendo-switch", "bilgisayar"],
   },
@@ -219,7 +219,7 @@ export const TAKAS_TOPICS: TakasTopic[] = [
     ],
     faq: [
       { q: "Xbox'ı PS5 ile takas edebilir miyim?", a: "Evet. Series X ile PS5 değer olarak birbirine yakındır; Series S ya da One için yanına ek ürün koyman gerekebilir." },
-      { q: "Game Pass aboneliği takasa dahil olur mu?", a: "Hayır, abonelikler ve hesaplar takas edilemez. Yalnızca konsol, kol ve fiziksel oyunlar takas edilebilir." },
+      { q: "Game Pass aboneliği takasa dahil olur mu?", a: "Abonelik hesaba bağlıdır, konsolla birlikte geçmez. Konsolu takas etmeden önce kendi hesabından çıkış yap; ilanda abonelik varmış gibi yazma." },
       { q: "Xbox kolunu ayrı takas edebilir miyim?", a: "Evet, Elite ya da özel seri kollar ayrı ilan olarak takasa konabilir." },
     ],
     related: ["ps5", "nintendo-switch", "ps4", "bilgisayar"],

@@ -48,7 +48,7 @@ export const CATEGORY_SEO: Record<string, CategorySeo> = {
       },
       {
         heading: "Oyun ve aksesuar takası",
-        text: "Bitirdiğin oyunları yeni bir oyunla, kullanmadığın kolu ya da kulaklığı ihtiyacın olan bir aksesuarla takas edebilirsin. Dijital kodlar ve hesap satışları kurallara aykırıdır; yalnızca fiziksel ürünler takas edilebilir.",
+        text: "Bitirdiğin oyunları yeni bir oyunla, kullanmadığın kolu ya da kulaklığı ihtiyacın olan bir aksesuarla takas edebilirsin. Oyun hesabı takas edeceksen hesabın sana ait olduğundan emin ol; e-posta ve şifre değişikliğini buluşmada birlikte yapın.",
       },
     ],
   },

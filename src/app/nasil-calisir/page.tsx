@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { FEE_FLOWS } from "@/lib/fees";
 import InfoLayout from "@/components/info/InfoLayout";
 import { StoreBadges } from "@/components/market/StoreBadges";
 import { absoluteUrl } from "@/lib/site";
@@ -7,7 +8,7 @@ import { absoluteUrl } from "@/lib/site";
 export const metadata: Metadata = {
   title: "Takasla nasıl çalışır?",
   description:
-    "Takasla'da ilan verme, takas teklifi gönderme, TakasPara işlem bedeli ve takası tamamlama adımları. İlk başarılı teklif ücretsiz, teklifler 24 saat geçerli.",
+    "Takasla'da ilan verme, takas teklifi gönderme, TakasPara işlem bedeli ve takası tamamlama adımları. İlk teklif ücretsiz, teklifler 24 saat geçerli.",
   alternates: { canonical: "/nasil-calisir" },
   openGraph: {
     title: "Takasla nasıl çalışır?",
@@ -58,13 +59,7 @@ const STEPS = [
   },
 ];
 
-const FEES: [string, string][] = [
-  ["Hesabın ilk başarılı teklifi", "Ücretsiz"],
-  ["Teklif gönderdiğinde", "10 TP (gönderenden)"],
-  ["Teklif kabul edildiğinde", "10 TP (kabul edenden)"],
-  ["Teklif reddedilirse, iptal edilirse veya 24 saat dolarsa", "Gönderenin 10 TP'si iade edilir"],
-  ["Kabul edilen takas sonradan iptal edilirse", "İade edilmez"],
-];
+
 
 export default function NasilCalisirPage() {
   return (
@@ -112,25 +107,31 @@ export default function NasilCalisirPage() {
           TakasPara (TP), teklif işlemlerinde kullanılan uygulama içi kullanım hakkıdır. Nakit para değildir ve
           uygulama dışında kullanılamaz.
         </p>
-        <div className="mt-4 overflow-x-auto">
-          <table className="w-full min-w-[480px] border-t border-line text-left text-[15px]">
-            <caption className="sr-only">TakasPara işlem bedelleri</caption>
-            <thead>
-              <tr className="text-sm text-muted">
-                <th scope="col" className="border-b border-line py-2.5 pr-4 font-normal">Durum</th>
-                <th scope="col" className="border-b border-line py-2.5 font-normal">Bedel</th>
-              </tr>
-            </thead>
-            <tbody>
-              {FEES.map(([k, v]) => (
-                <tr key={k}>
-                  <td className="border-b border-line py-3 pr-4">{k}</td>
-                  <td className="border-b border-line py-3 font-medium">{v}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
+        {FEE_FLOWS.map((f) => (
+          <div key={f.title} className="mt-6">
+            <h3 className="font-semibold">{f.title}</h3>
+            <p className="mt-0.5 text-sm text-muted">{f.note}</p>
+            <div className="mt-2">
+              <table className="w-full table-fixed border-t border-line text-left text-[14px] sm:text-[15px]">
+                <caption className="sr-only">{f.title}: TakasPara işlem bedelleri</caption>
+                <thead>
+                  <tr className="text-sm text-muted">
+                    <th scope="col" className="w-1/2 border-b border-line py-2.5 pr-4 font-normal">Durum</th>
+                    <th scope="col" className="border-b border-line py-2.5 font-normal">Bedel</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {f.rows.map(([k, v]) => (
+                    <tr key={k}>
+                      <td className="border-b border-line py-3 pr-4 align-top">{k}</td>
+                      <td className="border-b border-line py-3 align-top font-medium">{v}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        ))}
       </section>
 
       <section className="doc mt-12">
@@ -138,7 +139,7 @@ export default function NasilCalisirPage() {
         <ul>
           <li>Buluşmayı gündüz, kalabalık ve herkese açık bir yerde yap.</li>
           <li>Ürünü teslim almadan önce çalıştığını ve ilandaki gibi olduğunu kontrol et.</li>
-          <li>Kapora, kargo ücreti veya ön ödeme isteyenlere itibar etme; Takasla hiçbir aşamada ödeme almaz.</li>
+          <li>Kapora, kargo ücreti veya ön ödeme isteyenlere itibar etme; Takasla ürün bedeli, kapora veya kargo ücreti toplamaz.</li>
           <li>Yazışmaları uygulama içinde tut; şüpheli bir durumda kullanıcıyı uygulamadan bildir.</li>
         </ul>
         <p>

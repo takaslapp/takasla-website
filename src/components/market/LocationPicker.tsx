@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { nearestProvinces, PROVINCE_CENTERS } from "@/lib/geo";
@@ -69,10 +69,21 @@ export default function LocationPicker({ cities, districts }: { cities: PickerCi
   // Google bu metni arama sonucu özeti olarak kullanmaz.
   const [mounted, setMounted] = useState(false);
 
-  // Bulunulan sayfadan bağlam: kategori sayfasındaysak şehir seçimi kategoriyi korur.
+  // Bulunulan sayfadan bağlam: kategori ya da ürün sayfasındaysak şehir seçimi onu korur.
+  // Ürün sayfalarında (/takas/ps5) şehir ayrı bir sayfa değil, ?sehir= filtresidir.
   const seg = pathname.split("/").filter(Boolean);
   const categorySlug = seg[0] === "kategori" ? seg[1] : null;
-  const currentCitySlug = seg[0] === "sehir" ? seg[1] : seg[0] === "kategori" ? seg[2] : undefined;
+  const topicSlug = seg[0] === "takas" && seg[1] ? seg[1] : null;
+  const [queryCity, setQueryCity] = useState<string | undefined>();
+  useEffect(() => {
+    if (!topicSlug) return;
+    const read = () => setQueryCity(new URLSearchParams(window.location.search).get("sehir") ?? undefined);
+    read();
+    window.addEventListener("popstate", read);
+    return () => window.removeEventListener("popstate", read);
+  }, [topicSlug]);
+  const currentCitySlug =
+    seg[0] === "sehir" ? seg[1] : seg[0] === "kategori" ? seg[2] : topicSlug ? queryCity : undefined;
   const currentDistrictSlug = seg[0] === "sehir" ? seg[2] : undefined;
   const currentCity = cities.find((c) => c.slug === currentCitySlug);
   const currentDistrict = currentDistrictSlug
@@ -80,8 +91,18 @@ export default function LocationPicker({ cities, districts }: { cities: PickerCi
     : undefined;
   const label = currentDistrict ? `${currentDistrict.name}, ${currentDistrict.city}` : currentCity?.name ?? "Tüm Türkiye";
 
-  const cityHref = (slug: string) => (categorySlug ? `/kategori/${categorySlug}/${slug}` : `/sehir/${slug}`);
-  const allHref = categorySlug ? `/kategori/${categorySlug}` : "/ilanlar";
+  const cityHref = (slug: string) =>
+    categorySlug
+      ? `/kategori/${categorySlug}/${slug}`
+      : topicSlug
+        ? `/takas/${topicSlug}?sehir=${slug}`
+        : `/sehir/${slug}`;
+  const allHref = categorySlug ? `/kategori/${categorySlug}` : topicSlug ? `/takas/${topicSlug}` : "/ilanlar";
+  /** "Son seçtiklerin"deki il bağlantıları da bulunulan kategori / ürün bağlamına uyarlanır. */
+  const contextHref = (r: Recent) => {
+    const city = cities.find((c) => c.name === r.label);
+    return city ? cityHref(city.slug) : r.label === "Tüm Türkiye" ? allHref : r.href;
+  };
 
   const results = useMemo(() => {
     const q = norm(query.trim());
@@ -132,6 +153,9 @@ export default function LocationPicker({ cities, districts }: { cities: PickerCi
         rememberNearbyCity(r.label);
       }
     } catch {}
+    if (topicSlug) {
+      setQueryCity(new URL(r.href, window.location.origin).searchParams.get("sehir") ?? undefined);
+    }
     close();
   };
 
@@ -282,7 +306,7 @@ export default function LocationPicker({ cities, districts }: { cities: PickerCi
                     <ul>
                       {recent.map((r) => (
                         <li key={r.href}>
-                          <Link href={r.href} onClick={() => remember(r)} className={row}>
+                          <Link href={contextHref(r)} onClick={() => remember({ ...r, href: contextHref(r) })} className={row}>
                             <span className="flex min-w-0 items-center gap-2">
                               <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true" className="shrink-0 text-muted">
                                 <circle cx="12" cy="12" r="9" />

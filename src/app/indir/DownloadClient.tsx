@@ -74,7 +74,7 @@ export default function DownloadClient() {
             <span className="font-medium">Ücretsiz</span>
           </li>
           <li className="flex justify-between gap-4 py-3">
-            <span className="text-muted">İlk başarılı takas teklifi</span>
+            <span className="text-muted">İlk gönderdiğin takas teklifi</span>
             <span className="font-medium">Ücretsiz</span>
           </li>
           <li className="flex justify-between gap-4 py-3">
