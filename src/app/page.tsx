@@ -9,6 +9,9 @@ import ShuffledRow from "@/components/market/ShuffledRow";
 import CategoryTiles from "@/components/market/CategoryTiles";
 import Footer from "@/components/Footer";
 import HomeSeoText from "@/components/market/HomeSeoText";
+import SwapExampleBand from "@/components/market/SwapExampleBand";
+import { getWantingCounts } from "@/lib/takas-data";
+import { TAKAS_TOPICS } from "@/lib/takas-topics";
 import { getAllListings, getBanners, getFacets, toSummary } from "@/lib/listings";
 import { categorySlug, isOpenToAnyOffer } from "@/lib/taxonomy";
 import { getAllPostsAsync } from "@/data/blog-posts";
@@ -32,11 +35,12 @@ export const metadata: Metadata = {
 };
 
 export default async function Home() {
-  const [banners, all, facets, posts] = await Promise.all([
+  const [banners, all, facets, posts, wantingCounts] = await Promise.all([
     getBanners(),
     getAllListings(),
     getFacets(),
     getAllPostsAsync(),
+    getWantingCounts(),
   ]);
 
   const withImage = all.filter((l) => l.imageUrl);
@@ -64,6 +68,28 @@ export default async function Home() {
   };
 
   const newest = take(all, 12);
+
+  // Tanıtım bandındaki örnek: önce elle seçilen ilan (Luxell fırın → robot süpürge); yayından
+  // kalkarsa fotoğraflı, karşılığında belirli bir ürün isteyen, kısa başlıklı başka bir ilan.
+  const HERO_LISTING_NO = 60868612;
+  const heroSample =
+    withImage.find((l) => l.listingNo === HERO_LISTING_NO && !used.has(l.listingNo)) ??
+    withImage.find(
+      (l) =>
+        !used.has(l.listingNo) &&
+        l.wantedItem &&
+        !isOpenToAnyOffer(l.wantedItem) &&
+        l.wantedItem.length <= 40 &&
+        l.title.length <= 40,
+    ) ??
+    null;
+  if (heroSample) used.add(heroSample.listingNo);
+
+  // "Elindeki eşyayı isteyenler": karşılığında bu ürünü isteyen ilanı olan konular
+  const wantedShortcuts = TAKAS_TOPICS.map((t) => ({ name: t.name, slug: t.slug, count: wantingCounts.get(t.slug) ?? 0 }))
+    .filter((t) => t.count > 0)
+    .sort((a, b) => b.count - a.count)
+    .slice(0, 8);
 
   const openCandidates = withImage.filter((l) => !used.has(l.listingNo) && isOpenToAnyOffer(l.wantedItem));
   // 4'ten az ilan varsa şerit gösterilmez; ilanlar diğer bölümlerde kalır.
@@ -116,6 +142,32 @@ export default async function Home() {
             </Link>
           </div>
         </section>
+
+        <SwapExampleBand sample={heroSample} />
+
+        {wantedShortcuts.length > 0 && (
+          <section className="mx-auto max-w-6xl px-4 pt-8" aria-labelledby="isteyenler">
+            <h2 id="isteyenler" className="text-lg font-semibold">
+              Elindeki eşyayı isteyenler
+            </h2>
+            <p className="text-sm text-muted">
+              Elinde bunlardan biri varsa karşılığında onu isteyen ilanlar var. Tıkla, doğrudan eşleşmeleri gör.
+            </p>
+            <ul className="-mx-4 mt-4 flex gap-2 overflow-x-auto px-4 pb-1 [scrollbar-width:none] sm:mx-0 sm:flex-wrap sm:px-0">
+              {wantedShortcuts.map((t) => (
+                <li key={t.slug} className="shrink-0">
+                  <Link
+                    href={`/takas/${t.slug}#isteyenler`}
+                    className="inline-flex h-10 items-center gap-2 rounded-full border border-line bg-white px-4 text-sm hover:border-ink"
+                  >
+                    <span className="font-medium">Elimde {t.name} var</span>
+                    <span className="text-muted">{t.count} kişi istiyor</span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
 
         <CategoryTiles tiles={tiles} />
 

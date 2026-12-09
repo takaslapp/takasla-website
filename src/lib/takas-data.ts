@@ -22,3 +22,11 @@ export const getTopicCounts = cache(async (): Promise<Map<string, number>> => {
   const all = await getAllListings();
   return new Map(TAKAS_TOPICS.map((t) => [t.slug, all.filter((l) => matchesTopic(l.title, t)).length]));
 });
+
+/** Her konu için karşılığında o ürünü isteyen ilan sayısı ("Elindeki eşyayı isteyenler" kısayolları). */
+export const getWantingCounts = cache(async (): Promise<Map<string, number>> => {
+  const all = await getAllListings();
+  return new Map(
+    TAKAS_TOPICS.map((t) => [t.slug, all.filter((l) => !matchesTopic(l.title, t) && matchesTopic(l.wantedItem, t)).length]),
+  );
+});
