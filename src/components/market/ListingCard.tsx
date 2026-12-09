@@ -41,7 +41,8 @@ export default function ListingCard({ listing, priority = false }: { listing: Ca
         )}
         {listing.conditionName && (
           <span className="absolute left-2 top-2 max-w-[calc(100%-1rem)] truncate rounded-md bg-white/95 px-1.5 py-0.5 text-[11px] font-medium text-ink shadow-sm">
-            {listing.conditionName}
+            {/* "Kullanılmış / Ufak Çizikli" → "Kullanılmış": ayrıntı ilan sayfasında */}
+            {listing.conditionName.split("/")[0].trim()}
           </span>
         )}
       </div>
@@ -49,14 +50,14 @@ export default function ListingCard({ listing, priority = false }: { listing: Ca
       <div className="flex flex-1 flex-col p-2.5 sm:p-3">
         <h3 className="line-clamp-2 text-[14px] font-medium leading-snug text-ink sm:text-[15px]">{listing.title}</h3>
         {listing.wantedItem && (
-          <p className="mt-1.5 flex items-start gap-1 text-[12.5px] leading-snug text-muted">
-            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true" className="mt-[2px] shrink-0 text-link">
-              <path d="M7 4L3 8l4 4M3 8h14M17 20l4-4-4-4M21 16H7" />
-            </svg>
-            <span className="line-clamp-1">
-              <span className="sr-only">Karşılığında: </span>
-              {listing.wantedItem}
+          <p className="mt-1.5 text-[12.5px] leading-snug">
+            <span className="flex items-center gap-1 text-muted">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true" className="shrink-0 text-link">
+                <path d="M7 4L3 8l4 4M3 8h14M17 20l4-4-4-4M21 16H7" />
+              </svg>
+              Karşılığında
             </span>
+            <span className="mt-0.5 line-clamp-1 font-medium text-link">{listing.wantedItem}</span>
           </p>
         )}
         <div className="mt-auto flex items-center gap-2 pt-2.5 text-[12px] text-muted">

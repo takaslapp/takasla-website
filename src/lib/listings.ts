@@ -234,6 +234,9 @@ export function parseCursor(raw: string | string[] | undefined): ListingCursor |
   return { publishedAt, id };
 }
 
+/** "Her teklife açık" filtresinin adres parametresi: ?teklif=her-teklife-acik */
+export const OPEN_OFFER_PARAM = { key: "teklif", value: "her-teklife-acik" } as const;
+
 export function serializeCursor(c: ListingCursor): string {
   return `${c.publishedAt}_${c.id}`;
 }

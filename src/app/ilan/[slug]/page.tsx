@@ -10,17 +10,18 @@ import ListingSlider from "@/components/listing/ListingSlider";
 import ListingShareActions from "@/components/listing/ListingShareActions";
 import CopyListingNo from "@/components/listing/CopyListingNo";
 import Footer from "@/components/Footer";
-import { TAKAS_TOPICS, matchesTopic, topicBySlug } from "@/lib/takas-topics";
+import { TAKAS_TOPICS, matchesTopic, normalizeText, topicBySlug } from "@/lib/takas-topics";
 import { PROVINCE_CENTERS } from "@/lib/geo";
 import {
   getAllListings,
   getListingByNo,
   getListingsBySeller,
+  isInCity,
   isIndexable,
   toSummary,
   type Listing,
 } from "@/lib/listings";
-import { categorySlug, cityBySlug, listingNoFromSlug, listingPath, parseLocation, profilePath, slugify } from "@/lib/taxonomy";
+import { categorySlug, cityBySlug, locative, listingNoFromSlug, listingPath, parseLocation, profilePath, slugify } from "@/lib/taxonomy";
 import { absoluteUrl, formatDateTR, IOS_APP_ID, relativeDateTR } from "@/lib/site";
 
 export const revalidate = 300;
@@ -92,6 +93,31 @@ function placeDistance(a: string, b: string): number {
   return 2 * 6371 * Math.asin(Math.sqrt(h));
 }
 
+/** Benzerlik için anlamsız sayılan sık kelimeler (durum, miktar, bağlaç…). */
+const STOP_WORDS = new Set(
+  "seti set modeli model adet tane sifir temiz orjinal orijinal takas takasli kutu kutulu kutusunda icinde var yok ve ile icin cok az yeni gibi ayarinda sorunsuz calisiyor kullanilmis kullanilmistir ikinci el saat saatlik combo pro plus cihaz cihazi urun marka".split(" ")
+);
+
+/** Aynı ihtiyaca hitap eden ürün grupları (başlıkta kelime başında aranır). */
+const PRODUCT_GROUPS: string[][] = [
+  ["direksiyon", "joystick", "gamepad", "oyun kolu", "dualsense", "pedal", "ps4", "ps5", "playstation", "xbox", "nintendo", "konsol"],
+];
+
+function groupsOf(title: string): Set<number> {
+  const n = normalizeText(title);
+  return new Set(PRODUCT_GROUPS.flatMap((g, i) => (g.some((w) => n.includes(` ${w}`)) ? [i] : [])));
+}
+
+/** Başlıktaki anlamlı kelimeler (en az 3 harf, salt sayı değil). */
+function titleTokens(title: string): Set<string> {
+  return new Set(
+    normalizeText(title)
+      .trim()
+      .split(" ")
+      .filter((w) => w.length >= 3 && !/^\d+$/.test(w) && !STOP_WORDS.has(w))
+  );
+}
+
 /** Pil sağlığı yalnızca pilli cihazlarda anlamlı. */
 const BATTERY_TOPICS = ["telefon", "iphone", "tablet", "laptop", "macbook", "bilgisayar", "akilli-saat", "kulaklik"]
   .map((s) => topicBySlug(s))
@@ -135,16 +161,33 @@ export default async function IlanPage({ params }: { params: Params }) {
 
   const [sellerOthers, all] = await Promise.all([
     seller?.id ? getListingsBySeller(seller.id, l.listingNo, 10) : Promise.resolve([]),
-    l.category ? getAllListings() : Promise.resolve([] as Listing[]),
+    getAllListings(),
   ]);
   const shown = new Set([l.listingNo, ...sellerOthers.map((x) => x.listingNo)]);
-  // Benzer ilanlar: aynı kategoride; önce aynı ilçe/il, sonra yakın iller (takas yüz yüze).
+
+  // Benzer ilanlar: yalnızca gerçekten ilgili ürünler (başlıkta ortak kelime ya da aynı ürün
+  // konusu). Kategori tek başına yetmez: "Elektronik" içinde direksiyon seti ile fırın benzer değil.
+  // Eşit ilgide yakın olan önce gelir (takas yüz yüze).
+  const myTokens = titleTokens(l.title);
+  const myTopics = new Set(TAKAS_TOPICS.filter((t) => matchesTopic(l.title, t)).map((t) => t.slug));
+  const myGroups = groupsOf(l.title);
   const similar = all
-    .filter((x) => x.category === l.category && !shown.has(x.listingNo))
-    .map((x, i) => ({ x, i, d: placeDistance(l.location, x.location) }))
-    .sort((a, b) => a.d - b.d || a.i - b.i)
+    .filter((x) => !shown.has(x.listingNo))
+    .map((x, i) => {
+      const common = [...titleTokens(x.title)].filter((w) => myTokens.has(w)).length;
+      const topic = TAKAS_TOPICS.some((t) => myTopics.has(t.slug) && matchesTopic(x.title, t));
+      const group = [...groupsOf(x.title)].some((g) => myGroups.has(g));
+      const score = common * 3 + (topic ? 2 : 0) + (group ? 1 : 0);
+      return { x, i, score: score > 0 && x.category === l.category ? score + 0.5 : score, d: placeDistance(l.location, x.location) };
+    })
+    .filter((s) => s.score > 0)
+    .sort((a, b) => b.score - a.score || a.d - b.d || a.i - b.i)
     .slice(0, 10)
     .map((s) => s.x);
+  for (const x of similar) shown.add(x.listingNo);
+
+  // Aynı ildeki diğer ilanlar: "benzer" diye sunulmaz, kendi başlığıyla ayrı gösterilir.
+  const cityOthers = city ? all.filter((x) => !shown.has(x.listingNo) && isInCity(x, city)).slice(0, 10) : [];
 
   const details: [string, ReactNode][] = [
     ["İlan no", <CopyListingNo key="no" value={String(l.listingNo)} />],
@@ -315,6 +358,13 @@ export default async function IlanPage({ params }: { params: Params }) {
           listings={similar.map(toSummary)}
           moreHref={catSlug ? `/kategori/${catSlug}` : "/ilanlar"}
         />
+        {city && (
+          <ListingRow
+            title={`${locative(city)} diğer ilanlar`}
+            listings={cityOthers.map(toSummary)}
+            moreHref={cityInfo ? `/sehir/${cityInfo.slug}` : undefined}
+          />
+        )}
       </div>
 
       <Footer />

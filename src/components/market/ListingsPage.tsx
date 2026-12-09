@@ -26,6 +26,8 @@ interface ListingsPageProps {
   /** Yan bağlantılar: ör. bu kategorideki şehirler */
   related?: RelatedGroup | RelatedGroup[];
   emptyText?: string;
+  /** Listeyi daraltan filtre düğmeleri (ör. "Her teklife açık") */
+  filters?: { label: string; href: string; active: boolean; count?: number }[];
   /** Liste altındaki bilgilendirici SEO metni (yalnızca ilk sayfada) */
   seoSections?: { heading: string; text: string }[];
 }
@@ -75,6 +77,39 @@ export default function ListingsPage(p: ListingsPageProps) {
               </ul>
             </div>
           ))}
+
+        {p.filters && p.filters.length > 0 && (
+          <div className="mb-5">
+            <p className="mb-2 text-sm text-muted">Filtrele</p>
+            <ul className="flex flex-wrap gap-2 text-sm">
+              {p.filters.map((f) => (
+                <li key={f.label}>
+                  <Link
+                    href={f.href}
+                    aria-current={f.active ? "true" : undefined}
+                    rel={f.active ? undefined : "nofollow"}
+                    className={`inline-flex h-9 items-center gap-1.5 rounded-full border px-3.5 font-medium ${
+                      f.active ? "border-ink bg-ink text-white" : "border-line hover:border-ink"
+                    }`}
+                  >
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+                      <path d="M7 4L3 8l4 4M3 8h14M17 20l4-4-4-4M21 16H7" />
+                    </svg>
+                    {f.label}
+                    {typeof f.count === "number" && (
+                      <span className={f.active ? "text-white/70" : "text-muted"}>({f.count})</span>
+                    )}
+                    {f.active && (
+                      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" aria-label="Filtreyi kaldır">
+                        <path d="M6 6l12 12M18 6L6 18" />
+                      </svg>
+                    )}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
 
         <ListingGrid
           listings={p.listings}
