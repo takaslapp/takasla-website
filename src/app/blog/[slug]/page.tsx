@@ -54,9 +54,12 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 
   const pageUrl = `https://takaslapp.com/blog/${post.slug}`;
 
+  const seoTitle = post.seoTitle || post.title;
+  const seoDescription = post.seoDescription || post.excerpt;
+
   return {
-    title: post.title,
-    description: post.excerpt,
+    title: seoTitle,
+    description: seoDescription,
     keywords: post.tags,
     alternates: {
       canonical: `/blog/${post.slug}`,
@@ -66,8 +69,8 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
       locale: "tr_TR",
       url: pageUrl,
       siteName: "Takasla",
-      title: post.title,
-      description: post.excerpt,
+      title: seoTitle,
+      description: seoDescription,
       publishedTime: post.publishedAt,
       modifiedTime: post.updatedAt || post.publishedAt,
       authors: [absoluteUrl(authorPath(post.author))],
@@ -77,14 +80,14 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
           url: post.coverImage,
           width: 1200,
           height: 630,
-          alt: post.title,
+          alt: post.coverAlt || post.title,
         },
       ],
     },
     twitter: {
       card: "summary_large_image",
-      title: post.title,
-      description: post.excerpt,
+      title: seoTitle,
+      description: seoDescription,
       images: [post.coverImage],
     },
   };
@@ -194,6 +197,28 @@ export default async function BlogPostDetailPage({ params }: PageProps) {
       );
     }
 
+    if (section.type === "image" && section.image) {
+      const img = section.image;
+      return (
+        <figure key={idx} className="article-figure">
+          {img.width && img.height ? (
+            <Image
+              src={img.src}
+              alt={img.alt}
+              width={img.width}
+              height={img.height}
+              sizes="(min-width: 1024px) 720px, 100vw"
+              className="h-auto w-full rounded-xl"
+            />
+          ) : (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img src={img.src} alt={img.alt} loading="lazy" decoding="async" className="h-auto w-full rounded-xl" />
+          )}
+          {img.caption && <figcaption>{img.caption}</figcaption>}
+        </figure>
+      );
+    }
+
     if (section.type === "table" && section.table?.rows?.length) {
       const [headerRow, ...bodyRows] = section.table.rows;
       return (
@@ -279,7 +304,7 @@ export default async function BlogPostDetailPage({ params }: PageProps) {
           </header>
 
           <div className="relative mx-auto mt-8 aspect-[16/9] max-w-4xl overflow-hidden rounded-2xl bg-surface">
-            <Image src={post.coverImage} alt={post.title} fill priority sizes="(min-width: 1024px) 896px, 100vw" className="object-cover" />
+            <Image src={post.coverImage} alt={post.coverAlt || post.title} fill priority sizes="(min-width: 1024px) 896px, 100vw" className="object-cover" />
           </div>
 
           <div className="mt-10 grid gap-10 lg:grid-cols-[250px_minmax(0,1fr)] lg:gap-14">

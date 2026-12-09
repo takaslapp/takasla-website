@@ -5,7 +5,7 @@ import { AUTHORS, authorPath } from "@/data/authors";
 import { getAllListings, getFacets, isIndexable, MIN_LISTINGS_TO_INDEX } from "@/lib/listings";
 import { categoryBySlug, listingPath, parseLocation, slugify } from "@/lib/taxonomy";
 
-// 60 saniyede bir sitemap'i Sanity'deki yeni yazılarla otomatik güncelle (ISR)
+// 60 saniyede bir sitemap'i yeni ilan ve blog yazılarıyla otomatik güncelle (ISR)
 export const revalidate = 60;
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {

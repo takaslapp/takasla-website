@@ -53,7 +53,7 @@ function subscribe(cb: () => void) {
 export default function AppBanner() {
   const pathname = usePathname() || "/";
   const platform = useSyncExternalStore(subscribe, readState, () => "none") as Platform;
-  if (platform === "none" || pathname.startsWith("/studio") || pathname.startsWith("/indir")) return null;
+  if (platform === "none" || pathname.startsWith("/indir")) return null;
 
   const pageUrl = `${SITE_URL}${pathname}`;
   const href =

@@ -14,10 +14,6 @@ const nextConfig: NextConfig = {
     remotePatterns: [
       {
         protocol: "https",
-        hostname: "cdn.sanity.io",
-      },
-      {
-        protocol: "https",
         hostname: "cdn.takaslapp.com",
       },
     ],
@@ -25,6 +21,12 @@ const nextConfig: NextConfig = {
   allowedDevOrigins: ["192.168.1.218", "localhost:3000", "0.0.0.0:3000"],
   async redirects() {
     return [
+      // Eski Sanity Studio adresi: blog artık admin panelden yönetiliyor
+      {
+        source: "/studio/:path*",
+        destination: "https://admin.takaslapp.com/blog",
+        permanent: false,
+      },
       // WWW -> non-WWW permanent redirect (HTTP 308)
       // Excludes /.well-known to keep Apple Universal Links (apple-app-site-association) working without redirect
       {

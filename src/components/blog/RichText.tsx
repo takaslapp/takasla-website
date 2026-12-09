@@ -4,7 +4,7 @@ import type { InlineSpan } from "@/data/blog-posts";
 
 const SITE_HOSTS = ["takaslapp.com", "www.takaslapp.com"];
 
-/** Sanity'deki bağlantıyı site içi göreli yola çevirir; dış bağlantıysa null döner. */
+/** Yazıdaki bağlantıyı site içi göreli yola çevirir; dış bağlantıysa null döner. */
 function internalPath(href: string): string | null {
   if (href.startsWith("/")) return href;
   try {

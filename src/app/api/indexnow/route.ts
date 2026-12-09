@@ -5,8 +5,10 @@ import { listingPath } from "@/lib/taxonomy";
 /**
  * Admin panel bir ilanı onayladığında / yayından kaldırdığında çağırır:
  * POST /api/indexnow  { "ilanlar": [{ "no": 50081134, "baslik": "MacBook Pro M4" }] }
+ * Blog yazısı yayınlandığında / güncellendiğinde:
+ * POST /api/indexnow  { "bloglar": ["esya-takasi-nedir-ve-nasil-yapilir"] }
  *
- * Yalnızca takaslapp.com/ilan/... adresleri gönderilebilir; bu yüzden gizli anahtar gerekmez.
+ * Yalnızca takaslapp.com/ilan/... ve /blog/... adresleri gönderilebilir; bu yüzden gizli anahtar gerekmez.
  * Kötüye kullanıma karşı IP başına dakikada sınırlı istek kabul edilir.
  */
 
@@ -58,12 +60,19 @@ export async function POST(req: NextRequest) {
   }
 
   const raw = (body as { ilanlar?: unknown })?.ilanlar;
-  if (!Array.isArray(raw)) {
+  const blogs = (body as { bloglar?: unknown })?.bloglar;
+  if (!Array.isArray(raw) && !Array.isArray(blogs)) {
     return NextResponse.json({ ok: false, error: "invalid_body" }, { status: 400, headers });
   }
 
   const paths: string[] = [];
-  for (const item of raw.slice(0, MAX_ITEMS)) {
+  for (const slug of Array.isArray(blogs) ? blogs.slice(0, MAX_ITEMS) : []) {
+    if (typeof slug === "string" && slug.length <= 120 && /^[a-z0-9]+(-[a-z0-9]+)*$/.test(slug)) {
+      paths.push(`/blog/${slug}`);
+    }
+  }
+  if (paths.length > 0) paths.push("/blog");
+  for (const item of Array.isArray(raw) ? raw.slice(0, MAX_ITEMS) : []) {
     const no = Number((item as { no?: unknown })?.no);
     const baslik = (item as { baslik?: unknown })?.baslik;
     // İlan numaraları 8 hanelidir
