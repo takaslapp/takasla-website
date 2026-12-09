@@ -77,9 +77,12 @@ export const metadata: Metadata = {
   itunes: {
     appId: "6812309534",
   },
-  // Yandex Webmaster site sahipliği doğrulaması
+  // Yandex Webmaster ve Bing Webmaster Tools site sahipliği doğrulaması
   verification: {
     yandex: "214a7e2c4939eb68",
+    other: {
+      "msvalidate.01": "F49017C4A9C7A70A345B426B5A071AF2",
+    },
   },
 };
 
