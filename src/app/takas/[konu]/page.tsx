@@ -18,6 +18,20 @@ import { postsForTopic } from "@/lib/post-topic";
 
 export const revalidate = 60;
 
+/** Cümle içinde ürün adı: marka ve modeller olduğu gibi (PS5, iPhone, Xbox), genel adlar küçük (drone, akıllı saat). */
+function inline(name: string): string {
+  return name
+    .split(" ")
+    .map((w) => (/\d|^.+[A-Z]/.test(w) || ["Nintendo", "Switch", "Xbox"].includes(w) ? w : w.toLocaleLowerCase("tr")))
+    .join(" ");
+}
+
+/** Cümle başında: "Akıllı saat arıyorum", "iPhone arıyorum" */
+function leading(name: string): string {
+  const i = inline(name);
+  return i === name ? name : i.charAt(0).toLocaleUpperCase("tr") + i.slice(1);
+}
+
 type Params = Promise<{ konu: string }>;
 
 export function generateStaticParams() {
@@ -108,47 +122,102 @@ export default async function TakasKonuPage({ params }: { params: Params }) {
         <div className="mb-5 mt-3">
           <h1 className="text-xl font-semibold sm:text-2xl">{t.h1}</h1>
           <p className="mt-1 max-w-3xl text-sm text-muted">{t.intro}</p>
-          <p className="mt-2 text-xs text-muted">
-            {own.length > 0 ? `${own.length} ilan yayında` : "Şu an yayında ilan yok"}
-            {wanting.length > 0 && ` · ${wanting.length} kişi karşılığında ${t.name.toLocaleLowerCase("tr")} istiyor`}
-          </p>
         </div>
 
-        {own.length > 0 ? (
-          <>
-            {/* Üstteki konum seçiminden gelen ?sehir= filtresi: sayfa statik kalır, kartlar tarayıcıda süzülür */}
-            <Suspense fallback={null}>
-              <TopicCityFilter
-                targetId="konu-ilanlari"
-                topicName={t.name}
-                basePath={`/takas/${t.slug}`}
-                cityCounts={cityCounts}
-              />
-            </Suspense>
-            <div id="konu-ilanlari">
-              <ListingGrid listings={own.slice(0, 48)} />
-            </div>
-          </>
-        ) : (
-          <div className="rounded-lg border border-dashed border-line px-6 py-10 text-center">
-            <p className="font-medium">Şu an yayında {t.name.toLocaleLowerCase("tr")} ilanı yok.</p>
-            <p className="mt-1 text-sm text-muted">
-              Elinde varsa ilk ilanı sen ver; aşağıda karşılığında {t.name.toLocaleLowerCase("tr")} isteyenleri
-              görebilirsin.
-            </p>
-          </div>
-        )}
+        {/* İki yön: ürünü arayan da, elinde ürün olan da kendi bölümüne tek dokunuşla iner (ayrı URL yok). */}
+        <nav aria-label="Ne yapmak istiyorsun?" className="mb-8 grid gap-2.5 sm:grid-cols-2">
+          {[
+            {
+              href: "#ilanlar",
+              title: `${leading(t.name)} arıyorum`,
+              count: own.length > 0 ? `${own.length} ilan` : "Şu an ilan yok",
+              icon: "M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM20 20l-3.5-3.5",
+            },
+            {
+              href: "#isteyenler",
+              title: `Elimde ${inline(t.name)} var`,
+              count: wanting.length > 0 ? `${wanting.length} kişi istiyor` : "Şu an eşleşme yok",
+              icon: "M7 4L3 8l4 4M3 8h14M17 20l4-4-4-4M21 16H7",
+            },
+          ].map((o) => (
+            <a
+              key={o.href}
+              href={o.href}
+              className="flex items-center justify-between gap-3 rounded-xl border border-line bg-white px-4 py-3.5 hover:border-ink"
+            >
+              <span className="flex items-center gap-3">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true" className="shrink-0 text-link">
+                  <path d={o.icon} />
+                </svg>
+                <span>
+                  <span className="block font-medium">{o.title}</span>
+                  <span className="block text-sm text-muted">{o.count}</span>
+                </span>
+              </span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true" className="shrink-0 text-muted">
+                <path d="M12 5v14M6 13l6 6 6-6" />
+              </svg>
+            </a>
+          ))}
+        </nav>
 
-        {wanting.length > 0 && (
-          <section className="mt-12">
-            <h2 className="text-lg font-semibold">Karşılığında {t.name.toLocaleLowerCase("tr")} isteyen ilanlar</h2>
-            <p className="mb-4 mt-1 max-w-3xl text-sm text-muted">
-              Elinde {t.name.toLocaleLowerCase("tr")} varsa bu kişiler seninle takas yapmaya açık. İlanı aç,
-              uygulamadan teklif gönder.
-            </p>
-            <ListingGrid listings={wanting.slice(0, 18)} />
-          </section>
-        )}
+        <section id="ilanlar" className="scroll-mt-36 sm:scroll-mt-24" aria-labelledby="ilanlar-baslik">
+          <h2 id="ilanlar-baslik" className="sr-only">
+            {t.name} ilanları
+          </h2>
+          {own.length > 0 ? (
+            <>
+              {/* Üstteki konum seçiminden gelen ?sehir= filtresi: sayfa statik kalır, kartlar tarayıcıda süzülür */}
+              <Suspense fallback={null}>
+                <TopicCityFilter
+                  targetId="konu-ilanlari"
+                  topicName={t.name}
+                  basePath={`/takas/${t.slug}`}
+                  cityCounts={cityCounts}
+                />
+              </Suspense>
+              <div id="konu-ilanlari">
+                <ListingGrid listings={own.slice(0, 48)} />
+              </div>
+            </>
+          ) : (
+            <div className="rounded-lg border border-dashed border-line px-6 py-10 text-center">
+              <p className="font-medium">Şu an yayında {inline(t.name)} ilanı yok.</p>
+              <p className="mt-1 text-sm text-muted">Yeni ilanlar geldikçe burada görünür.</p>
+            </div>
+          )}
+        </section>
+
+        {/* Bu bölüm her zaman var: SSS ve tanıtım metinleri buraya yönlendiriyor. */}
+        <section id="isteyenler" className="mt-12 scroll-mt-36 sm:scroll-mt-24" aria-labelledby="isteyenler-baslik">
+          <h2 id="isteyenler-baslik" className="text-lg font-semibold">
+            Karşılığında {inline(t.name)} isteyenler
+          </h2>
+          {wanting.length > 0 ? (
+            <>
+              <p className="mb-4 mt-1 max-w-3xl text-sm text-muted">
+                Elinde {inline(t.name)} varsa bu kişiler seninle takas yapmaya açık. İlanı aç, uygulamadan teklif
+                gönder.
+              </p>
+              <ListingGrid listings={wanting.slice(0, 18)} />
+            </>
+          ) : (
+            <div className="mt-3 flex flex-col gap-4 rounded-lg border border-dashed border-line px-5 py-6 sm:flex-row sm:items-center sm:justify-between">
+              <div>
+                <p className="font-medium">Şu an karşılığında {inline(t.name)} isteyen ilan yok.</p>
+                <p className="mt-1 text-sm text-muted">
+                  Elindekini ilana koy; karşılığında ne istediğini yaz, uygun teklifler sana gelsin.
+                </p>
+              </div>
+              <a
+                href="/indir"
+                className="inline-flex h-10 shrink-0 items-center justify-center rounded-lg bg-ink px-4 text-sm font-medium text-white hover:bg-black"
+              >
+                Elindeki {inline(t.name)} için ilan ver
+              </a>
+            </div>
+          )}
+        </section>
 
         {fallback.length > 0 && (
           <section className="mt-12">
