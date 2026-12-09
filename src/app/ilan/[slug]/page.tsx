@@ -44,9 +44,15 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
 
   const { city, district } = parseLocation(l.location);
   const place = [district, city].filter(Boolean).join(", ");
+  // Açıklama yoksa ilanın kendi bilgilerinden özet: durum, karşılığında istenen, ilk özellikler.
+  const facts = [
+    l.conditionName,
+    l.wantedItem ? `Karşılığında: ${l.wantedItem}` : null,
+    ...visibleSpecs(l).slice(0, 2).map(([k, v]) => `${k}: ${v}`),
+  ].filter(Boolean);
   const desc = l.description
     ? `${l.description.replace(/\s+/g, " ").slice(0, 120)}${l.description.length > 120 ? "…" : ""}`
-    : `${l.title} takas ilanı.`;
+    : `${l.title} takas ilanı.${facts.length ? ` ${facts.join(". ")}.` : ""}`;
   const description = `${desc}${place ? ` ${place}.` : ""} Takasla'da takas teklifi gönder.`;
   const path = listingPath(l);
 

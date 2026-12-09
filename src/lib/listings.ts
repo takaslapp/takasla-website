@@ -238,9 +238,15 @@ export function serializeCursor(c: ListingCursor): string {
   return `${c.publishedAt}_${c.id}`;
 }
 
-/** Fotoğrafsız veya çok kısa açıklamalı ilanlar arama motorlarında listelenmez. */
+/**
+ * Arama motorlarında listelenecek ilanlar: fotoğraflı olmalı ve ya yeterli açıklaması
+ * ya da en az iki dolu özelliği (kutu/fatura, garanti, kozmetik durum…) bulunmalı.
+ * Açıklaması boş ama özellik tablosu dolu ilanlar da gerçek bilgi içerir; hiçbir bilgisi
+ * olmayan ilanlar ince içerik olmasın diye dışarıda kalır.
+ */
 export function isIndexable(l: Listing): boolean {
-  return l.images.length > 0 && l.description.length >= 30;
+  if (l.images.length === 0) return false;
+  return l.description.length >= 30 || Object.keys(l.specs).length >= 2;
 }
 
 /**
