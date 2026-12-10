@@ -17,6 +17,7 @@ export const PLAY_STORE_URL =
   process.env.NEXT_PUBLIC_PLAY_STORE_URL || `https://play.google.com/store/apps/details?id=${ANDROID_PACKAGE}`;
 export const CONTACT_EMAIL = "destek@takaslapp.com";
 export const LINKEDIN_URL = "https://www.linkedin.com/company/takaslapp";
+export const CRUNCHBASE_URL = "https://www.crunchbase.com/organization/takasla";
 
 export function absoluteUrl(path: string): string {
   return `${SITE_URL}${path.startsWith("/") ? "" : "/"}${path}`;

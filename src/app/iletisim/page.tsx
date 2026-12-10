@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import InfoLayout from "@/components/info/InfoLayout";
 import { InstagramIcon, LinkedInIcon, XIcon } from "@/components/market/StoreBadges";
-import { absoluteUrl, CONTACT_EMAIL, LINKEDIN_URL } from "@/lib/site";
+import { absoluteUrl, CONTACT_EMAIL, CRUNCHBASE_URL, LINKEDIN_URL } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "İletişim",
@@ -76,7 +76,7 @@ export default function IletisimPage() {
       name: "Takasla",
       url: absoluteUrl("/"),
       contactPoint: [{ "@type": "ContactPoint", contactType: "customer support", email: CONTACT_EMAIL, availableLanguage: "Turkish" }],
-      sameAs: ["https://instagram.com/takaslapp", "https://x.com/takaslapp", LINKEDIN_URL],
+      sameAs: ["https://instagram.com/takaslapp", "https://x.com/takaslapp", LINKEDIN_URL, CRUNCHBASE_URL],
     },
   };
 
