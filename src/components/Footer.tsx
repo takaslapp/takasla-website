@@ -1,8 +1,8 @@
 import Link from "next/link";
 import Image from "next/image";
-import { CONTACT_EMAIL } from "@/lib/site";
+import { CONTACT_EMAIL, LINKEDIN_URL } from "@/lib/site";
 import { CATEGORY_LIST } from "@/lib/taxonomy";
-import { AppStoreBadge, GooglePlayBadge, InstagramIcon, XIcon } from "@/components/market/StoreBadges";
+import { AppStoreBadge, GooglePlayBadge, InstagramIcon, LinkedInIcon, XIcon } from "@/components/market/StoreBadges";
 
 interface FooterProps {
   className?: string;
@@ -72,6 +72,9 @@ export default function Footer({ className = "" }: FooterProps = {}) {
             </a>
             <a href="https://x.com/takaslapp" target="_blank" rel="noopener noreferrer" aria-label="Takasla X" className="hover:text-ink">
               <XIcon />
+            </a>
+            <a href={LINKEDIN_URL} target="_blank" rel="noopener noreferrer" aria-label="Takasla LinkedIn" className="hover:text-ink">
+              <LinkedInIcon />
             </a>
           </div>
         </div>

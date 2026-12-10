@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import InfoLayout from "@/components/info/InfoLayout";
-import { InstagramIcon, XIcon } from "@/components/market/StoreBadges";
-import { absoluteUrl, CONTACT_EMAIL } from "@/lib/site";
+import { InstagramIcon, LinkedInIcon, XIcon } from "@/components/market/StoreBadges";
+import { absoluteUrl, CONTACT_EMAIL, LINKEDIN_URL } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "İletişim",
@@ -76,7 +76,7 @@ export default function IletisimPage() {
       name: "Takasla",
       url: absoluteUrl("/"),
       contactPoint: [{ "@type": "ContactPoint", contactType: "customer support", email: CONTACT_EMAIL, availableLanguage: "Turkish" }],
-      sameAs: ["https://instagram.com/takaslapp", "https://x.com/takaslapp"],
+      sameAs: ["https://instagram.com/takaslapp", "https://x.com/takaslapp", LINKEDIN_URL],
     },
   };
 
@@ -153,6 +153,9 @@ export default function IletisimPage() {
           </a>
           <a href="https://x.com/takaslapp" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 hover:text-ink hover:underline">
             <XIcon /> @takaslapp
+          </a>
+          <a href={LINKEDIN_URL} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 hover:text-ink hover:underline">
+            <LinkedInIcon /> Takasla
           </a>
         </div>
       </section>

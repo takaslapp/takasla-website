@@ -78,9 +78,9 @@ export default function CerezPolitikasiPage() {
         <p>
           Çerez Politikamıza ilişkin her türlü soru ve talepleriniz için bizimle{" "}
           <a
-            href="mailto:takaslappcom@gmail.com"
+            href="mailto:destek@takaslapp.com"
           >
-            takaslappcom@gmail.com
+            destek@takaslapp.com
           </a>{" "}
           adresi üzerinden iletişime geçebilirsiniz.
         </p>

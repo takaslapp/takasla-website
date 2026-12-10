@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Rubik } from "next/font/google";
 import CookieBanner from "@/components/CookieBanner";
 import AppBanner from "@/components/AppBanner";
+import { APP_STORE_URL, LINKEDIN_URL, PLAY_STORE_URL } from "@/lib/site";
 import "./globals.css";
 
 // latin-ext: Türkçe karakterler (ğ, ş, ı, İ) aynı fontla çizilsin
@@ -103,10 +104,13 @@ export default function RootLayout({
         name: "Takasla",
         url: "https://takaslapp.com",
         logo: "https://takaslapp.com/images/takasla-icon.jpg",
-        email: "takaslappcom@gmail.com",
+        email: "destek@takaslapp.com",
         sameAs: [
           "https://instagram.com/takaslapp",
           "https://x.com/takaslapp",
+          LINKEDIN_URL,
+          APP_STORE_URL,
+          PLAY_STORE_URL,
         ],
         address: {
           "@type": "PostalAddress",

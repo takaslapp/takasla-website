@@ -66,3 +66,14 @@ export function XIcon({ size = 18 }: { size?: number }) {
     </svg>
   );
 }
+
+export function LinkedInIcon({ size = 20 }: { size?: number }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
+      <rect x="2.5" y="2.5" width="19" height="19" rx="4" />
+      <path d="M7.75 10.75v5.75" />
+      <circle cx="7.75" cy="7.4" r="1.1" fill="currentColor" stroke="none" />
+      <path d="M11.5 16.5v-5.75M11.5 13.25c0-1.55 1.05-2.5 2.4-2.5s2.35.95 2.35 2.5v3.25" />
+    </svg>
+  );
+}

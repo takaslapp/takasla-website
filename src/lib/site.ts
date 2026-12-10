@@ -15,7 +15,8 @@ export const ANDROID_SHA256_FINGERPRINTS = [
 ];
 export const PLAY_STORE_URL =
   process.env.NEXT_PUBLIC_PLAY_STORE_URL || `https://play.google.com/store/apps/details?id=${ANDROID_PACKAGE}`;
-export const CONTACT_EMAIL = "takaslappcom@gmail.com";
+export const CONTACT_EMAIL = "destek@takaslapp.com";
+export const LINKEDIN_URL = "https://www.linkedin.com/company/takaslapp";
 
 export function absoluteUrl(path: string): string {
   return `${SITE_URL}${path.startsWith("/") ? "" : "/"}${path}`;

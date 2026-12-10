@@ -113,9 +113,9 @@ export default function IptalVeIadeKosullariPage() {
           <p>
             <strong>E-posta:</strong>{" "}
             <a
-              href="mailto:takaslappcom@gmail.com"
+              href="mailto:destek@takaslapp.com"
             >
-              takaslappcom@gmail.com
+              destek@takaslapp.com
             </a>
           </p>
         </div>
@@ -268,9 +268,9 @@ export default function IptalVeIadeKosullariPage() {
           <p>
             <strong>E-posta:</strong>{" "}
             <a
-              href="mailto:takaslappcom@gmail.com"
+              href="mailto:destek@takaslapp.com"
             >
-              takaslappcom@gmail.com
+              destek@takaslapp.com
             </a>
           </p>
           <p>

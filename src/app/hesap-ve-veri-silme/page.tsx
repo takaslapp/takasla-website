@@ -213,7 +213,7 @@ export default function HesapVeVeriSilmePage() {
         <p>Takasla – Recep Aydoğan</p>
         <p>Esenler Mah., Horasan Sok., Görgülü Center No:4/4<br />Selçuklu / Konya</p>
         <div>
-          <p><strong>E-posta:</strong> <a href="mailto:takaslappcom@gmail.com">takaslappcom@gmail.com</a></p>
+          <p><strong>E-posta:</strong> <a href="mailto:destek@takaslapp.com">destek@takaslapp.com</a></p>
           <p><strong>İnternet Sitesi:</strong> <a href="https://takaslapp.com">takaslapp.com</a></p>
         </div>
       </div>
@@ -252,7 +252,7 @@ export default function HesapVeVeriSilmePage() {
         <p>Takasla – Recep Aydoğan</p>
         <p>Esenler Mah., Horasan Sok., Görgülü Center No:4/4<br />Selçuklu / Konya</p>
         <div>
-          <p><strong>E-posta:</strong> <a href="mailto:takaslappcom@gmail.com">takaslappcom@gmail.com</a></p>
+          <p><strong>E-posta:</strong> <a href="mailto:destek@takaslapp.com">destek@takaslapp.com</a></p>
           <p><strong>İnternet Sitesi:</strong> <a href="https://takaslapp.com">takaslapp.com</a></p>
         </div>
       </div>
