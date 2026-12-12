@@ -4,7 +4,7 @@ import { useEffect, useSyncExternalStore } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { AppStoreBadge, GooglePlayBadge } from "@/components/market/StoreBadges";
-import { APP_STORE_URL, PLAY_STORE_URL } from "@/lib/site";
+import { appStoreLink, detectSource, playStoreLink } from "@/lib/store-links";
 
 type Device = "ios" | "android" | "other" | "unknown";
 
@@ -22,13 +22,14 @@ const noop = () => () => {};
  */
 export default function DownloadClient() {
   const device = useSyncExternalStore(noop, detect, () => "unknown" as Device);
+  const source = useSyncExternalStore(noop, detectSource, () => "site");
 
   useEffect(() => {
     if (device !== "ios" && device !== "android") return;
-    const url = device === "ios" ? APP_STORE_URL : PLAY_STORE_URL;
+    const url = device === "ios" ? appStoreLink(source) : playStoreLink(source, "indir");
     const t = setTimeout(() => window.location.replace(url), 150);
     return () => clearTimeout(t);
-  }, [device]);
+  }, [device, source]);
 
   return (
     <div className="flex min-h-[100dvh] flex-col bg-white text-ink">
@@ -64,8 +65,8 @@ export default function DownloadClient() {
               {device === "ios" ? "App Store" : "Google Play"} açılıyor…
             </p>
           )}
-          <AppStoreBadge height={48} />
-          <GooglePlayBadge height={48} />
+          <AppStoreBadge height={48} source={source} />
+          <GooglePlayBadge height={48} source={source} campaign="indir" />
         </div>
 
         <ul className="mt-10 w-full divide-y divide-line border-y border-line text-left text-sm">

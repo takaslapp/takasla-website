@@ -2,7 +2,8 @@
 
 import { useSyncExternalStore } from "react";
 import { usePathname } from "next/navigation";
-import { ANDROID_PACKAGE, ANDROID_RELEASED, APP_STORE_URL, PLAY_STORE_URL, SITE_URL } from "@/lib/site";
+import { ANDROID_PACKAGE, ANDROID_RELEASED, SITE_URL } from "@/lib/site";
+import { appStoreLink, detectSource, playStoreLink } from "@/lib/store-links";
 
 const DISMISS_KEY = "takasla_uygulama_banner";
 const DISMISS_DAYS = 14;
@@ -58,8 +59,8 @@ export default function AppBanner() {
   const pageUrl = `${SITE_URL}${pathname}`;
   const href =
     platform === "android"
-      ? `intent://${pageUrl.replace(/^https?:\/\//, "")}#Intent;scheme=https;package=${ANDROID_PACKAGE};S.browser_fallback_url=${encodeURIComponent(PLAY_STORE_URL)};end`
-      : APP_STORE_URL;
+      ? `intent://${pageUrl.replace(/^https?:\/\//, "")}#Intent;scheme=https;package=${ANDROID_PACKAGE};S.browser_fallback_url=${encodeURIComponent(playStoreLink(detectSource(), "bant"))};end`
+      : appStoreLink(detectSource());
 
   const dismiss = () => {
     try {

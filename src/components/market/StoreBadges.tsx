@@ -1,12 +1,12 @@
-import { APP_STORE_URL, PLAY_STORE_URL } from "@/lib/site";
+import { appStoreLink, playStoreLink } from "@/lib/store-links";
 
 /** Apple'ın resmi "App Store'dan İndirin" rozeti (Apple Marketing Tools üzerinden). */
 const APP_STORE_BADGE =
   "https://toolbox.marketingtools.apple.com/api/v2/badges/download-on-the-app-store/black/tr-tr?releaseDate=1758844800";
 
-export function AppStoreBadge({ height = 40 }: { height?: number }) {
+export function AppStoreBadge({ height = 40, source }: { height?: number; source?: string }) {
   return (
-    <a href={APP_STORE_URL} target="_blank" rel="noopener noreferrer" className="inline-block shrink-0">
+    <a href={appStoreLink(source)} target="_blank" rel="noopener noreferrer" className="inline-block shrink-0">
       <img
         src={APP_STORE_BADGE}
         alt="App Store'dan İndirin"
@@ -21,11 +21,11 @@ export function AppStoreBadge({ height = 40 }: { height?: number }) {
 /** Google'ın resmi "Google Play'den alın" rozeti. */
 const GOOGLE_PLAY_BADGE = "https://play.google.com/intl/en_us/badges/static/images/badges/tr_badge_web_generic.png";
 
-export function GooglePlayBadge({ height = 40 }: { height?: number }) {
+export function GooglePlayBadge({ height = 40, source, campaign }: { height?: number; source?: string; campaign?: string }) {
   // Resmi rozet görselinde kenar boşluğu var; App Store rozetiyle aynı boyda görünmesi için büyütülüp kırpılır.
   const imgH = Math.round(height * 1.45);
   return (
-    <a href={PLAY_STORE_URL} target="_blank" rel="noopener noreferrer" className="inline-block shrink-0">
+    <a href={playStoreLink(source, campaign)} target="_blank" rel="noopener noreferrer" className="inline-block shrink-0">
       <span className="inline-block overflow-hidden rounded-[7px]" style={{ height, width: Math.round(height * 3.37) }}>
         <img
           src={GOOGLE_PLAY_BADGE}
