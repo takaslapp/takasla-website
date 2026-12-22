@@ -1,10 +1,13 @@
+import type { ReactNode } from "react";
 import Link from "next/link";
 import SiteHeader from "./SiteHeader";
 import CategoryBar from "./CategoryBar";
 import ListingGrid from "./ListingGrid";
+import ListingFilters from "./ListingFilters";
 import Breadcrumbs, { type Crumb } from "./Breadcrumbs";
 import Footer from "@/components/Footer";
 import type { Facet, Listing, ListingCursor } from "@/lib/listings";
+import type { FilterState } from "@/lib/filter-href";
 import { absoluteUrl } from "@/lib/site";
 import { listingPath } from "@/lib/taxonomy";
 
@@ -19,6 +22,7 @@ interface ListingsPageProps {
   crumbs: Crumb[];
   listings: Listing[];
   nextCursor: ListingCursor | null;
+  nextHref?: string | null;
   basePath: string;
   params?: Record<string, string | undefined>;
   activeCategory?: string;
@@ -29,6 +33,12 @@ interface ListingsPageProps {
   empty?: { hint: string; actions: { label: string; href: string; primary?: boolean }[] };
   /** Listeyi daraltan filtre düğmeleri (ör. "Her teklife açık") */
   filters?: { label: string; href: string; active: boolean; count?: number }[];
+  /** Filtre çubuğu; verilirse kategori, şehir, durum ve sıralama seçilebilir */
+  filterState?: FilterState;
+  /** Başlığın altındaki kısa bilgi (ör. yazım düzeltmesi) */
+  note?: ReactNode;
+  /** Boş sonuçta gösterilen öneriler */
+  suggestions?: { title: string; listings: Listing[] };
   /** Liste altındaki bilgilendirici SEO metni (yalnızca ilk sayfada) */
   seoSections?: { heading: string; text: string }[];
 }
@@ -59,7 +69,10 @@ export default function ListingsPage(p: ListingsPageProps) {
         <div className="mb-5 mt-3">
           <h1 className="text-xl font-semibold sm:text-2xl">{p.title}</h1>
           {p.intro && <p className="mt-1 max-w-3xl text-sm text-muted">{p.intro}</p>}
+          {p.note && <div className="mt-2 space-y-1 text-sm">{p.note}</div>}
         </div>
+
+        {p.filterState && <ListingFilters state={p.filterState} />}
 
         {(Array.isArray(p.related) ? p.related : p.related ? [p.related] : [])
           .filter((g) => g.links.length > 0)
@@ -88,7 +101,7 @@ export default function ListingsPage(p: ListingsPageProps) {
                   <Link
                     href={f.href}
                     aria-current={f.active ? "true" : undefined}
-                    rel={f.active ? undefined : "nofollow"}
+                    rel="nofollow"
                     className={`inline-flex h-9 items-center gap-1.5 rounded-full border px-3.5 font-medium ${
                       f.active ? "border-ink bg-ink text-white" : "border-line hover:border-ink"
                     }`}
@@ -115,11 +128,18 @@ export default function ListingsPage(p: ListingsPageProps) {
         <ListingGrid
           listings={p.listings}
           nextCursor={p.nextCursor}
+          nextHref={p.nextHref}
           basePath={p.basePath}
           params={p.params}
           emptyText={p.emptyText}
           empty={p.empty}
         />
+        {p.suggestions && (
+          <section className="mt-10">
+            <h2 className="mb-4 text-lg font-semibold">{p.suggestions.title}</h2>
+            <ListingGrid listings={p.suggestions.listings} />
+          </section>
+        )}
         {p.seoSections && p.seoSections.length > 0 && (
           <section className="mt-14 grid gap-8 border-t border-line pt-8 text-[14px] leading-relaxed text-muted md:grid-cols-2">
             {p.seoSections.map((sec) => (

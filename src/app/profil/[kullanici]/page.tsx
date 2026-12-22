@@ -6,7 +6,7 @@ import ListingGrid from "@/components/market/ListingGrid";
 import { StoreBadges } from "@/components/market/StoreBadges";
 import Footer from "@/components/Footer";
 import { getProfileByUsername } from "@/lib/listings";
-import { profilePath } from "@/lib/taxonomy";
+import { ablativeYear, profilePath } from "@/lib/taxonomy";
 import { absoluteUrl } from "@/lib/site";
 
 export const revalidate = 300;
@@ -103,7 +103,7 @@ export default async function ProfilPage({ params }: { params: Params }) {
                 )}
               </h1>
               <p className="mt-1 text-sm text-muted">
-                {[profile.city, since ? `${since}'den beri üye` : null, profile.isVerified ? "Doğrulanmış hesap" : null]
+                {[profile.city, since ? `${ablativeYear(since)} beri üye` : null, profile.isVerified ? "Doğrulanmış hesap" : null]
                   .filter(Boolean)
                   .join(" · ") || "Takasla üyesi"}
               </p>

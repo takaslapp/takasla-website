@@ -8,7 +8,9 @@ import ListingGrid from "@/components/market/ListingGrid";
 import ShuffledRow from "@/components/market/ShuffledRow";
 import CategoryTiles from "@/components/market/CategoryTiles";
 import Footer from "@/components/Footer";
+import BlogCard from "@/components/blog/BlogCard";
 import HomeSeoText from "@/components/market/HomeSeoText";
+import SwapForm from "@/components/market/SwapForm";
 import SwapExampleBand from "@/components/market/SwapExampleBand";
 import { getWantingCounts } from "@/lib/takas-data";
 import { TAKAS_TOPICS } from "@/lib/takas-topics";
@@ -143,6 +145,16 @@ export default async function Home() {
           </div>
         </section>
 
+        <section className="mx-auto max-w-6xl px-4 pt-10" aria-labelledby="eslestir">
+          <div className="rounded-2xl border border-line p-5 sm:p-6">
+            <h2 id="eslestir" className="text-lg font-semibold">
+              Elindekine uyan takası bul
+            </h2>
+            <p className="mb-4 mt-0.5 text-sm text-muted">İki tarafın da isteğine uyan ilanlar önce gelir.</p>
+            <SwapForm />
+          </div>
+        </section>
+
         <SwapExampleBand sample={heroSample} />
 
         {wantedShortcuts.length > 0 && (
@@ -197,6 +209,24 @@ export default async function Home() {
             salt={21 + i}
           />
         ))}
+
+        {posts.length > 0 && (
+          <section className="mx-auto max-w-6xl px-4 pt-12" aria-labelledby="rehberler">
+            <div className="mb-4 flex items-end justify-between gap-4">
+              <h2 id="rehberler" className="text-lg font-semibold">
+                Takas rehberleri
+              </h2>
+              <Link href="/blog" className="shrink-0 text-sm text-link hover:underline">
+                Tüm rehberler
+              </Link>
+            </div>
+            <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+              {posts.slice(0, 6).map((p) => (
+                <BlogCard key={p.slug} post={p} />
+              ))}
+            </div>
+          </section>
+        )}
 
         <HomeSeoText cities={facets.cities} posts={posts} />
       </main>

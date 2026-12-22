@@ -259,6 +259,21 @@ export function isIndexable(l: Listing): boolean {
  */
 export const MIN_LISTINGS_TO_INDEX = 3;
 
+/**
+ * İlçe ve kategori+şehir sayfaları için eşik. Az ilanda bu sayfalar şehir sayfasının
+ * neredeyse aynısıdır (aynı ilanlar, aynı metin); Google yinelenen sayfaları dizine almaz.
+ * İlan sayısı arttıkça sayfalar kendiliğinden dizine açılır.
+ */
+export const MIN_LISTINGS_TO_INDEX_NARROW = 10;
+
+/**
+ * Sitemap'e yalnızca kendi açıklaması dolu ilanlar girer: Google'ın tarama ilgisi önce
+ * güçlü sayfalara gitsin. Diğer ilanlar noindex değildir; iç bağlantılardan bulunabilir.
+ */
+export function isSitemapWorthy(l: Listing): boolean {
+  return isIndexable(l) && l.description.length >= 80;
+}
+
 export interface Facet {
   name: string;
   slug: string;

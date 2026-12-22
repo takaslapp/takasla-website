@@ -1,85 +1,55 @@
 "use client";
 
 import { useState } from "react";
+import FavoriteButton from "@/components/market/FavoriteButton";
+import { absoluteUrl } from "@/lib/site";
 
 interface ListingShareActionsProps {
   listingNo: number;
   title: string;
+  wantedItem: string | null;
 }
 
-export default function ListingShareActions({
-  listingNo,
-  title,
-}: ListingShareActionsProps) {
-  const [copiedLink, setCopiedLink] = useState(false);
-  const [copiedNo, setCopiedNo] = useState(false);
+const BUTTON = "h-10 cursor-pointer rounded-lg border border-line px-3 text-sm font-medium text-ink hover:border-ink";
 
-  const handleCopyNo = async () => {
-    try {
-      await navigator.clipboard.writeText(String(listingNo));
-      setCopiedNo(true);
-      setTimeout(() => setCopiedNo(false), 2000);
-    } catch {
-      // Ignore
-    }
-  };
+export default function ListingShareActions({ listingNo, title, wantedItem }: ListingShareActionsProps) {
+  const [copied, setCopied] = useState(false);
+  // Kısa bağlantı: uygulaması olan alıcıda ilanı uygulamada, diğerlerinde bu sayfayı açar.
+  const url = absoluteUrl(`/i/${listingNo}`);
+  const text = `Takasla'da bir takas ilanı: ${title}${wantedItem ? `. Karşılığında: ${wantedItem}` : ""}`;
 
-  const handleShare = async () => {
-    const url = typeof window !== "undefined" ? window.location.href : `https://takaslapp.com/i/${listingNo}`;
-    if (typeof navigator !== "undefined" && navigator.share) {
+  const share = async () => {
+    if (navigator.share) {
       try {
-        await navigator.share({
-          title: `${title} - Takasla`,
-          text: `${title} ilanına Takasla'da göz at!`,
-          url,
-        });
+        await navigator.share({ title: `${title} - Takasla`, text, url });
         return;
-      } catch {
-        // User cancelled
+      } catch (e) {
+        if (e instanceof DOMException && e.name === "AbortError") return; // kullanıcı vazgeçti
       }
     }
-
     try {
       await navigator.clipboard.writeText(url);
-      setCopiedLink(true);
-      setTimeout(() => setCopiedLink(false), 2000);
-    } catch {
-      // Ignore
-    }
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    } catch {}
   };
 
   return (
-    <div className="flex items-center justify-between gap-3 text-sm text-muted">
-      {/* Listing Number with copy */}
-      <div className="flex items-center gap-1.5">
-        <span>İlan no</span>
-        <button
-          type="button"
-          onClick={handleCopyNo}
-          className="flex cursor-pointer items-center gap-1 font-medium text-ink"
-          title="Numarayı Kopyala"
-        >
-          <span>{listingNo}</span>
-          {copiedNo ? (
-            <span className="text-xs text-link">Kopyalandı</span>
-          ) : (
-            <svg className="h-3.5 w-3.5 text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
-            </svg>
-          )}
-        </button>
-      </div>
-
-      {/* Share Button */}
-      <button
-        type="button"
-        onClick={handleShare}
-        className="inline-flex cursor-pointer items-center gap-1 font-medium text-ink hover:underline"
+    <div className="flex flex-wrap gap-2">
+      <FavoriteButton listingNo={listingNo} title={title} withLabel className={BUTTON} />
+      <a
+        href={`https://wa.me/?text=${encodeURIComponent(`${text}\n${url}`)}`}
+        target="_blank"
+        rel="noopener noreferrer"
+        className={`inline-flex items-center gap-1.5 ${BUTTON}`}
       >
-        <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2">
-          <path strokeLinecap="round" strokeLinejoin="round" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z" />
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="#25a55a" aria-hidden="true">
+          <path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.300-1.200l-.3-.2-3 .8.8-2.900-.2-.3A8.200 8.200 0 1 1 12 20.200zm4.500-6.100c-.2-.1-1.500-.7-1.700-.8s-.4-.1-.6.1-.6.8-.8 1-.3.2-.5.1a6.700 6.700 0 0 1-3.300-2.900c-.3-.4.2-.4.7-1.300.1-.2 0-.3 0-.4l-.8-1.900c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.200c0 1.300.9 2.500 1.100 2.700.1.2 1.900 2.900 4.500 4 1.700.7 2.300.8 3.200.6.5-.1 1.500-.6 1.700-1.200s.2-1.100.2-1.200-.3-.2-.5-.3z" />
         </svg>
-        <span>{copiedLink ? "Kopyalandı" : "Paylaş"}</span>
+        WhatsApp
+      </a>
+      <button type="button" onClick={share} className={BUTTON}>
+        <span aria-live="polite">{copied ? "Bağlantı kopyalandı" : "Paylaş"}</span>
       </button>
     </div>
   );

@@ -73,8 +73,8 @@ export default function HomeSeoText({ cities, posts }: Props) {
         <div>
           <h3 className="font-semibold text-ink">Hangi eşyalar takas edilir?</h3>
           <p className="mt-2">
-            En çok aranan takaslar <L href={cat("Elektronik & Teknoloji")}>telefon takası</L> ve{" "}
-            <L href="/ilanlar?q=iphone">iPhone takası</L> gibi elektronik ürünler. Bunun yanında{" "}
+            En çok aranan takaslar <L href="/takas/telefon">telefon takası</L> ve{" "}
+            <L href="/takas/iphone">iPhone takası</L> gibi <L href={cat("Elektronik & Teknoloji")}>elektronik ürünler</L>. Bunun yanında{" "}
             <L href={cat("Oyun & Konsol")}>oyun konsolu</L>, <L href={cat("Giyim & Moda")}>giyim ve ayakkabı</L>,{" "}
             <L href={cat("Ev, Yaşam & Dekorasyon")}>ev eşyası</L>,{" "}
             <L href={cat("Anne, Bebek & Çocuk")}>bebek ve çocuk ürünleri</L>,{" "}

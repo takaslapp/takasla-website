@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import ListingsPage from "@/components/market/ListingsPage";
-import { getListings, MIN_LISTINGS_TO_INDEX, parseCursor } from "@/lib/listings";
-import { categoryBySlug, cityBySlug } from "@/lib/taxonomy";
+import { getListings, MIN_LISTINGS_TO_INDEX_NARROW, parseCursor } from "@/lib/listings";
+import { categoryBySlug, cityBySlug, locative } from "@/lib/taxonomy";
 import { CATEGORY_SEO } from "@/lib/category-seo";
 
 export const revalidate = 60;
@@ -16,13 +16,13 @@ export async function generateMetadata({ params, searchParams }: { params: Param
   const city = cityBySlug(sehir);
   if (!cat || !city) return {};
   const sp = await searchParams;
-  const { items } = await getListings({ category: cat.name, city: city.name, limit: MIN_LISTINGS_TO_INDEX });
+  const { items } = await getListings({ category: cat.name, city: city.name, limit: MIN_LISTINGS_TO_INDEX_NARROW });
   return {
     title: `${city.name} ${(CATEGORY_SEO[cat.slug]?.h1 ?? `${cat.name} takas ilanları`).replace(/^./, (c) => c.toLocaleLowerCase("tr"))}`,
-    description: `${city.name} ilindeki ${cat.name} takas ilanları. Takasla ile ${city.name}'da kullanmadığın eşyayı takas et.`,
+    description: `${city.name} ilindeki ${cat.name} takas ilanları. Takasla ile ${locative(city.name)} kullanmadığın eşyayı takas et.`,
     alternates: { canonical: `/kategori/${cat.slug}/${city.slug}` },
     // İlan olmayan kombinasyonlar dizine eklenmez (ince içerik oluşmasın).
-    robots: items.length < MIN_LISTINGS_TO_INDEX || sp.sonraki ? { index: false, follow: true } : undefined,
+    robots: items.length < MIN_LISTINGS_TO_INDEX_NARROW || sp.sonraki ? { index: false, follow: true } : undefined,
   };
 }
 
@@ -52,6 +52,7 @@ export default async function KategoriSehirPage({ params, searchParams }: { para
       nextCursor={nextCursor}
       basePath={`/kategori/${cat.slug}/${city.slug}`}
       activeCategory={cat.slug}
+      filterState={{ kategori: cat.slug, sehir: city.slug }}
       related={{
         title: "Diğer",
         links: [

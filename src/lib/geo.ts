@@ -1,3 +1,5 @@
+import { parseLocation } from "./taxonomy";
+
 /**
  * İl merkezlerinin yaklaşık koordinatları. Konum tarayıcıda alınır ve
  * hiçbir sunucuya gönderilmez; yalnızca en yakın il(ler) burada hesaplanır.
@@ -41,4 +43,15 @@ export function nearestProvinces(lat: number, lon: number, count = 5): { name: s
     .map(([name, c]) => ({ name, km: Math.round(haversineKm([lat, lon], c)) }))
     .sort((a, b) => a.km - b.km)
     .slice(0, count);
+}
+
+/** İki ilan konumu arasındaki yaklaşık uzaklık (km); aynı ilçe en yakın sayılır. */
+export function placeDistance(a: string, b: string): number {
+  const pa = parseLocation(a);
+  const pb = parseLocation(b);
+  if (!pa.city || !pb.city) return Number.MAX_SAFE_INTEGER;
+  if (pa.city === pb.city) return pa.district && pa.district === pb.district ? -1 : 0;
+  const ca = PROVINCE_CENTERS[pa.city];
+  const cb = PROVINCE_CENTERS[pb.city];
+  return ca && cb ? haversineKm(ca, cb) : Number.MAX_SAFE_INTEGER;
 }

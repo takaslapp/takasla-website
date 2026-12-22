@@ -57,7 +57,7 @@ export const TAKAS_TOPICS: TakasTopic[] = [
     name: "Telefon",
     category: ELEK,
     terms: ["iphone", "samsung galaxy", "galaxy s", "galaxy a", "galaxy note", "galaxy z", "xiaomi", "redmi", "poco ", "huawei p", "huawei nova", "huawei mate", "oppo", "realme", "honor", "telefon", "cep telefonu"],
-    exclude: ["watch", "saat", "tablet", "ipad", "matepad", "matpad", "tab "],
+    exclude: ["watch", "saat", "tablet", "ipad", "matepad", "matpad", "tab ", "mi box", "tv "],
     title: "Telefon Takas İlanları: Takaslık iPhone, Samsung, Xiaomi",
     h1: "Telefon takas ilanları",
     description:

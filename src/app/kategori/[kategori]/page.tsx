@@ -92,6 +92,7 @@ export default async function KategoriPage({ params, searchParams }: { params: P
       nextCursor={nextCursor}
       basePath={`/kategori/${cat.slug}`}
       activeCategory={cat.slug}
+      filterState={{ kategori: cat.slug }}
       related={[
         { title: "Ürüne göre", links: topics },
         {

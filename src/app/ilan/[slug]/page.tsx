@@ -8,10 +8,11 @@ import ListingRow from "@/components/market/ListingRow";
 import { StoreBadges } from "@/components/market/StoreBadges";
 import ListingSlider from "@/components/listing/ListingSlider";
 import ListingShareActions from "@/components/listing/ListingShareActions";
+import OfferBar from "@/components/listing/OfferBar";
 import CopyListingNo from "@/components/listing/CopyListingNo";
 import Footer from "@/components/Footer";
 import { TAKAS_TOPICS, matchesTopic, normalizeText, topicBySlug } from "@/lib/takas-topics";
-import { PROVINCE_CENTERS } from "@/lib/geo";
+import { placeDistance } from "@/lib/geo";
 import {
   getAllListings,
   getListingByNo,
@@ -21,8 +22,8 @@ import {
   toSummary,
   type Listing,
 } from "@/lib/listings";
-import { categorySlug, cityBySlug, locative, listingNoFromSlug, listingPath, parseLocation, profilePath, slugify } from "@/lib/taxonomy";
-import { absoluteUrl, formatDateTR, IOS_APP_ID, relativeDateTR } from "@/lib/site";
+import { ablativeYear, categorySlug, cityBySlug, locative, listingNoFromSlug, listingPath, parseLocation, profilePath, slugify } from "@/lib/taxonomy";
+import { absoluteUrl, CONTACT_EMAIL, formatDateTR, IOS_APP_ID, relativeDateTR } from "@/lib/site";
 
 export const revalidate = 300;
 
@@ -69,28 +70,12 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
       description,
       siteName: "Takasla",
       locale: "tr_TR",
-      images: l.imageUrl ? [{ url: l.imageUrl, alt: l.title }] : undefined,
     },
-    twitter: { card: "summary_large_image", title: l.title, description, images: l.imageUrl ? [l.imageUrl] : undefined },
+    // Paylaşım görseli opengraph-image.tsx dosyasında üretilir.
+    twitter: { card: "summary_large_image", title: l.title, description },
     // iOS Smart App Banner: uygulama yüklüyse "Aç" ile bu ilanın kısa bağlantısı uygulamaya iletilir.
     itunes: { appId: IOS_APP_ID, appArgument: absoluteUrl(`/i/${l.listingNo}`) },
   };
-}
-
-/** İki ilan konumu arasındaki yaklaşık uzaklık (km); aynı ilçe en yakın sayılır. */
-function placeDistance(a: string, b: string): number {
-  const pa = parseLocation(a);
-  const pb = parseLocation(b);
-  if (!pa.city || !pb.city) return Number.MAX_SAFE_INTEGER;
-  if (pa.city === pb.city) return pa.district && pa.district === pb.district ? -1 : 0;
-  const ca = PROVINCE_CENTERS[pa.city];
-  const cb = PROVINCE_CENTERS[pb.city];
-  if (!ca || !cb) return Number.MAX_SAFE_INTEGER;
-  const toRad = (d: number) => (d * Math.PI) / 180;
-  const h =
-    Math.sin(toRad(cb[0] - ca[0]) / 2) ** 2 +
-    Math.cos(toRad(ca[0])) * Math.cos(toRad(cb[0])) * Math.sin(toRad(cb[1] - ca[1]) / 2) ** 2;
-  return 2 * 6371 * Math.asin(Math.sqrt(h));
 }
 
 /** Benzerlik için anlamsız sayılan sık kelimeler (durum, miktar, bağlaç…). */
@@ -210,6 +195,10 @@ export default async function IlanPage({ params }: { params: Params }) {
   const published = formatDateTR(l.publishedAt || l.createdAt);
   const ago = relativeDateTR(l.publishedAt || l.createdAt);
 
+  const reportHref = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(`İlan şikâyeti: ${l.listingNo}`)}&body=${encodeURIComponent(
+    `İlan: ${absoluteUrl(path)}\n\nSorun nedir?\n`,
+  )}`;
+
   const crumbs = [
     { name: "İlanlar", href: "/ilanlar" },
     ...(l.category && catSlug ? [{ name: l.category, href: `/kategori/${catSlug}` }] : []),
@@ -282,7 +271,7 @@ export default async function IlanPage({ params }: { params: Params }) {
                   </p>
                   <p className="text-muted">
                     {[
-                      memberSince(seller.memberSince) ? `${memberSince(seller.memberSince)}'den beri üye` : null,
+                      memberSince(seller.memberSince) ? `${ablativeYear(memberSince(seller.memberSince)!)} beri üye` : null,
                       seller.swapCount > 0 ? `${seller.swapCount} takas` : null,
                       seller.rating ? `${seller.rating.toFixed(1)} puan` : null,
                     ]
@@ -295,7 +284,7 @@ export default async function IlanPage({ params }: { params: Params }) {
             )}
 
             <div className="mt-5 border-t border-line pt-4">
-              <ListingShareActions listingNo={l.listingNo} title={l.title} />
+              <ListingShareActions listingNo={l.listingNo} title={l.title} wantedItem={l.wantedItem} />
               {published && <p className="mt-2 text-xs text-muted">Yayın tarihi: {published}</p>}
             </div>
 
@@ -306,6 +295,17 @@ export default async function IlanPage({ params }: { params: Params }) {
                 Güvenli takas
               </Link>
             </p>
+
+            <details className="mt-3 text-xs text-muted">
+              <summary className="cursor-pointer list-none underline [&::-webkit-details-marker]:hidden">Bu ilanı bildir</summary>
+              <p className="mt-2 leading-relaxed">
+                İlan kurallara aykırıysa, sahte ürün ya da dolandırıcılık şüphesi varsa bize yaz: {CONTACT_EMAIL} (ilan no{" "}
+                {l.listingNo}). Uygulamadaki şikâyet aracını da kullanabilirsin.
+              </p>
+              <a href={reportHref} className="mt-2 inline-flex h-9 items-center rounded-lg border border-line px-3 font-medium text-ink hover:border-ink">
+                E-posta ile bildir
+              </a>
+            </details>
           </aside>
 
           <div className="min-w-0 lg:col-start-1 lg:row-start-2">
@@ -368,6 +368,7 @@ export default async function IlanPage({ params }: { params: Params }) {
       </div>
 
       <Footer />
+      {!expired && <OfferBar listingNo={l.listingNo} title={l.title} wantedItem={l.wantedItem} />}
     </div>
   );
 }

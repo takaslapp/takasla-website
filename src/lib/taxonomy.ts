@@ -94,6 +94,15 @@ export function locative(name: string): string {
   return `${name}'${d}${v}`;
 }
 
+/** Yılla biten metne ayrılma eki: "Kasım 2026" → "Kasım 2026'dan", "2025" → "2025'ten" */
+export function ablativeYear(text: string): string {
+  const year = Number(/(\d+)$/.exec(text)?.[1] ?? NaN);
+  if (Number.isNaN(year)) return `${text}'den`;
+  const ones = ["", "den", "den", "ten", "ten", "ten", "dan", "den", "den", "dan"];
+  const tens = ["", "dan", "den", "dan", "tan", "den", "tan", "ten", "den", "dan"];
+  return `${text}'${ones[year % 10] || tens[Math.floor(year / 10) % 10] || "den"}`;
+}
+
 /** İlan detay URL'si: /ilan/macbook-pro-m4-16-50081134 */
 export function listingPath(listing: { listingNo: number; title: string }): string {
   const base = slugify(listing.title).slice(0, 60).replace(/-+$/g, "");

@@ -19,7 +19,7 @@ export async function generateMetadata({ params, searchParams }: { params: Param
   const { items } = await getListings({ city: city.name, limit: MIN_LISTINGS_TO_INDEX });
   return {
     title: `${city.name} takas ilanları`,
-    description: `${city.name} ilindeki eşya takası ilanları. Elektronik, giyim, ev eşyası ve daha fazlasını ${city.name}'da takasla.`,
+    description: `${city.name} ilindeki eşya takası ilanları. Elektronik, giyim, ev eşyası ve daha fazlasını ${locative(city.name)} takasla.`,
     alternates: {
       canonical: isOpen(sp[OPEN_OFFER_PARAM.key])
         ? `/sehir/${city.slug}?${OPEN_OFFER_PARAM.key}=${OPEN_OFFER_PARAM.value}`
@@ -77,6 +77,7 @@ export default async function SehirPage({ params, searchParams }: { params: Para
       listings={open ? openListings : items}
       nextCursor={open ? null : nextCursor}
       basePath={base}
+      filterState={{ sehir: city.slug, teklif: open ? OPEN_OFFER_PARAM.value : undefined }}
       filters={
         openListings.length > 0 || open
           ? [

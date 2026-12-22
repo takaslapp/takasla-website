@@ -4,17 +4,20 @@ import { getFacets } from "@/lib/listings";
 import { CITY_LIST } from "@/lib/taxonomy";
 import LocationPicker from "./LocationPicker";
 import SearchField from "./SearchField";
+import FavoritesLink from "./FavoritesLink";
 
 interface SiteHeaderProps {
   /** Arama kutusundaki mevcut sorgu */
   query?: string;
 }
 
-const NAV = [
+/** wide: dar masaüstünde yer kalmadığı için yalnızca geniş ekranda (menüde ve altbilgide her zaman var) */
+const NAV: { href: string; label: string; wide?: boolean }[] = [
   { href: "/ilanlar", label: "Tüm ilanlar" },
+  { href: "/eslestir", label: "Takas eşleştir" },
   { href: "/nasil-calisir", label: "Nasıl çalışır?" },
-  { href: "/blog", label: "Blog" },
-  { href: "/sss", label: "Yardım" },
+  { href: "/blog", label: "Blog", wide: true },
+  { href: "/sss", label: "Yardım", wide: true },
 ];
 
 async function locationData() {
@@ -34,7 +37,7 @@ export default async function SiteHeader({ query }: SiteHeaderProps) {
   const loc = await locationData();
   return (
     <header className="sticky top-0 z-40 border-b border-line bg-white">
-      <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-3 px-4 py-3 sm:flex-nowrap sm:gap-6">
+      <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-2 px-4 py-3 sm:flex-nowrap sm:gap-6">
         <Link href="/" className="mr-auto shrink-0 sm:mr-0" aria-label="Takasla ana sayfa">
           <Image
             src="/images/takasla-koyu-logo.webp"
@@ -69,12 +72,13 @@ export default async function SiteHeader({ query }: SiteHeaderProps) {
 
         <nav aria-label="Ana menü" className="hidden items-center gap-5 text-sm text-muted lg:flex">
           {NAV.map((n) => (
-            <Link key={n.href} href={n.href} className="hover:text-ink">
+            <Link key={n.href} href={n.href} className={`whitespace-nowrap hover:text-ink ${n.wide ? "hidden xl:block" : ""}`}>
               {n.label}
             </Link>
           ))}
         </nav>
 
+        <FavoritesLink />
         <a
           href="/indir"
           className="inline-flex h-10 shrink-0 items-center rounded-lg bg-brand px-4 text-sm font-semibold text-brand-ink hover:brightness-95"

@@ -8,6 +8,8 @@ interface ListingGridProps {
   listings: Listing[];
   /** Sonraki sayfa için temel yol ve mevcut sorgu parametreleri */
   nextCursor?: ListingCursor | null;
+  /** Hazır sonraki sayfa adresi (filtreli listeler) */
+  nextHref?: string | null;
   basePath?: string;
   params?: Record<string, string | undefined>;
   emptyText?: string;
@@ -15,7 +17,7 @@ interface ListingGridProps {
   empty?: { hint: string; actions: { label: string; href: string; primary?: boolean }[] };
 }
 
-export default function ListingGrid({ listings, nextCursor, basePath, params = {}, emptyText, empty }: ListingGridProps) {
+export default function ListingGrid({ listings, nextCursor, nextHref: readyNextHref = null, basePath, params = {}, emptyText, empty }: ListingGridProps) {
   if (listings.length === 0) {
     const actions = empty?.actions ?? [{ label: "Tüm ilanları gör", href: "/ilanlar" }];
     return (
@@ -49,7 +51,7 @@ export default function ListingGrid({ listings, nextCursor, basePath, params = {
     );
   }
 
-  let nextHref: string | null = null;
+  let nextHref = readyNextHref;
   if (nextCursor && basePath) {
     const sp = new URLSearchParams();
     for (const [k, v] of Object.entries(params)) if (v) sp.set(k, v);

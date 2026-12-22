@@ -38,8 +38,8 @@ export default function CerezPolitikasiPage() {
         <h2 id="kullanilan-cerez-turleri">2. Kullanılan Çerez Türleri</h2>
         <ul>
           <li>
-            <strong>Gerekli kayıtlar:</strong> Çerez tercihiniz ve seçtiğiniz konum gibi
-            bilgiler tarayıcınızda saklanır. Site Cloudflare altyapısı üzerinden sunulur;
+            <strong>Gerekli kayıtlar:</strong> Çerez tercihiniz, seçtiğiniz konum ve favoriye
+            eklediğiniz ilanların numaraları tarayıcınızda saklanır. Site Cloudflare altyapısı üzerinden sunulur;
             Cloudflare güvenlik için zorunlu çerez kullanabilir.
           </li>
           <li>
@@ -66,7 +66,7 @@ export default function CerezPolitikasiPage() {
         <h2 id="cerez-tercihlerinin-yonetimi">4. Çerez Tercihlerinin Yönetimi</h2>
         <p>
           Tarayıcı ayarlarınızdan çerezleri ve site verilerini dilediğiniz zaman
-          silebilirsiniz. Sildiğinizde tercih penceresi yeniden gösterilir ve
+          silebilirsiniz. Sildiğinizde favori ilanlarınız da silinir, tercih penceresi yeniden gösterilir ve
           kararınızı değiştirebilirsiniz.
         </p>
       </section>

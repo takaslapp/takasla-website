@@ -2,8 +2,8 @@
 
 import { useSyncExternalStore } from "react";
 import { usePathname } from "next/navigation";
-import { ANDROID_PACKAGE, ANDROID_RELEASED, SITE_URL } from "@/lib/site";
-import { appStoreLink, detectSource, playStoreLink } from "@/lib/store-links";
+import { androidIntent, mobilePlatform } from "@/lib/platform";
+import { appStoreLink, detectSource } from "@/lib/store-links";
 
 const DISMISS_KEY = "takasla_uygulama_banner";
 const DISMISS_DAYS = 14;
@@ -19,14 +19,11 @@ type Platform = "ios-other" | "android" | "none";
  *   uygulama yüklüyse doğrudan açılır, değilse Play Store'a gider.
  */
 function detect(): Platform {
+  const platform = mobilePlatform();
+  if (platform !== "ios") return platform ?? "none";
   const ua = navigator.userAgent;
-  const ios = /iPhone|iPad|iPod/.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
-  if (ios) {
-    const nativeSafari = /Safari/.test(ua) && !/CriOS|FxiOS|EdgiOS|OPiOS|GSA|Instagram|FBAN|FBAV|Line\/|Twitter|LinkedInApp/.test(ua);
-    return nativeSafari ? "none" : "ios-other";
-  }
-  if (/Android/.test(ua)) return ANDROID_RELEASED ? "android" : "none";
-  return "none";
+  const nativeSafari = /Safari/.test(ua) && !/CriOS|FxiOS|EdgiOS|OPiOS|GSA|Instagram|FBAN|FBAV|Line\/|Twitter|LinkedInApp/.test(ua);
+  return nativeSafari ? "none" : "ios-other";
 }
 
 function readState(): string {
@@ -54,12 +51,12 @@ function subscribe(cb: () => void) {
 export default function AppBanner() {
   const pathname = usePathname() || "/";
   const platform = useSyncExternalStore(subscribe, readState, () => "none") as Platform;
-  if (platform === "none" || pathname.startsWith("/indir")) return null;
+  // İlan sayfasında bunun yerine "Teklif ver" çubuğu var (OfferBar).
+  if (platform === "none" || pathname.startsWith("/indir") || pathname.startsWith("/ilan/")) return null;
 
-  const pageUrl = `${SITE_URL}${pathname}`;
   const href =
     platform === "android"
-      ? `intent://${pageUrl.replace(/^https?:\/\//, "")}#Intent;scheme=https;package=${ANDROID_PACKAGE};S.browser_fallback_url=${encodeURIComponent(playStoreLink(detectSource(), "bant"))};end`
+      ? androidIntent(pathname, "bant")
       : appStoreLink(detectSource());
 
   const dismiss = () => {
