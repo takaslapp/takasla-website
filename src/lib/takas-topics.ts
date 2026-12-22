@@ -534,6 +534,122 @@ export const TAKAS_TOPICS: TakasTopic[] = [
     ],
     related: ["laptop", "ps5", "3d-yazici", "kulaklik"],
   },
+  {
+    slug: "kiyafet",
+    name: "Kıyafet",
+    category: "Giyim & Moda",
+    terms: ["kiyafet", "elbise", "abiye", "ceket", "mont ", "kaban", "kazak", "suveter", "hirka", "gomlek", "pantolon", "tisort", "sweatshirt", "esofman", "ayakkabi", "sneaker", "krampon", "forma ", "formasi", "formalar"],
+    exclude: ["oyuncak"],
+    title: "Kıyafet Takas İlanları: Elbise, Ceket, Ayakkabı, Forma",
+    h1: "Kıyafet takas ilanları",
+    description:
+      "Takaslık kıyafet ilanları: elbise, ceket, ayakkabı ve forma. Dolabında bekleyen, giymediğin kıyafeti para ödemeden ihtiyacın olan bir ürünle takas et.",
+    intro:
+      "Takasa açık kıyafet, ayakkabı ve formalar. Giymediklerini başka bir kıyafetle ya da bambaşka bir eşyayla değiştirebilirsin. Beğendiğin ilana uygulamadan teklif gönder.",
+    sections: [
+      {
+        heading: "Beden etiketi tek başına yetmez",
+        text: "Aynı beden markadan markaya değişir. İlana etiketteki bedenin yanında göğüs, bel ve boy ölçüsünü santim olarak yaz. Ayakkabıda numarayla birlikte iç taban uzunluğunu ver. Buluşmada ürünü üstünde ya da ayağında dene.",
+      },
+      {
+        heading: "Kıyafet takasında neye bakılır?",
+        text: "Koltuk altı, yaka, dikiş ve fermuarı gün ışığında kontrol et. Leke, tüylenme ve tadilat varsa ilanda söylenmeli. Markalı üründe ve formada etiketin, ürün kodunun ve varsa faturanın yakından fotoğrafını iste.",
+      },
+    ],
+    faq: [
+      { q: "Kıyafet takası nasıl yapılır?", a: "Kıyafetin fotoğrafını çek, bedenini ve durumunu yazıp ilan ver. Karşılığında ne istediğini belirt. Teklif gelince uygulamadan yazışır, buluşup ürünleri kontrol ederek değiştirirsiniz." },
+      { q: "Kıyafeti başka bir eşyayla takas edebilir miyim?", a: "Evet. Kıyafetin karşılığında kıyafet istemek zorunda değilsin; oyuncak, elektronik ya da ev eşyası da isteyebilirsin. Değer farkı varsa birkaç parçayı birlikte teklif edebilirsin." },
+      { q: "Birden fazla kıyafeti tek ilanda verebilir miyim?", a: "Evet, aynı bedendeki parçaları birlikte vermek işini kolaylaştırır. İlanda kaç parça olduğunu yaz ve her birinin fotoğrafını ekle." },
+    ],
+    related: ["oyuncak", "kol-saati", "akilli-saat", "kulaklik"],
+  },
+  {
+    slug: "oyuncak",
+    name: "Oyuncak",
+    category: "Hobi, Müzik & Koleksiyon",
+    terms: ["oyuncak", "hot wheels", "hotwheels", "hot whells", "model araba", "lego", "transformers", "barbie", "playmobil"],
+    exclude: ["ps3", "ps4", "ps5", "xbox", "video game"],
+    title: "Oyuncak Takas İlanları: Hot Wheels, Lego, Model Araba",
+    h1: "Oyuncak takas ilanları",
+    description:
+      "Takaslık oyuncak ilanları: Hot Wheels, Lego, model araba ve figürler. Çocuğunun oynamadığı oyuncağı ya da koleksiyon fazlanı para ödemeden takas et.",
+    intro:
+      "Takasa açık oyuncaklar ve koleksiyon arabaları. Koleksiyonunda iki tane olanı eksik parçanla, oynanmayan oyuncağı yenisiyle değiştirebilirsin.",
+    sections: [
+      {
+        heading: "Hot Wheels ve model arabada değer",
+        text: "Kutusu açılmamış modeller açılmış olanlardan daha değerlidir. İlana serinin adını, yılını ve kart numarasını yaz; kartın köşelerini ve plastiğini yakından çek. Açılmış modelde boya çizikleri ve tekerlekler görünsün.",
+      },
+      {
+        heading: "Çocuk oyuncağında güvenlik",
+        text: "Küçük parçaların tam ve sağlam olduğuna, pil yuvasında akma olmadığına ve keskin kırık bulunmadığına bak. Lego setlerinde eksik parça varsa ilanda söyle; kitapçık ve kutu varsa ekle. Çocuğa vermeden önce oyuncağı temizle.",
+      },
+    ],
+    faq: [
+      { q: "Hot Wheels takası yapabilir miyim?", a: "Evet. Koleksiyonundaki fazla modeli ilana koy, karşılığında aradığın seriyi yaz. Aynı şeyi arayan koleksiyoncular ilanını kolayca bulur." },
+      { q: "Oyuncağı elektronik bir ürünle takas edebilir miyim?", a: "Evet, karşılığında ne istediğin sana bağlı. Aradaki değer farkını birkaç oyuncağı birlikte teklif ederek kapatabilirsin." },
+      { q: "Eksik parçalı Lego takas edilir mi?", a: "Edilir, yeter ki ilanda yaz. Karışık parçaları kilo ya da kutu olarak tek ilanda vermek de mümkün." },
+    ],
+    related: ["kiyafet", "nintendo-switch", "ps4", "drone"],
+  },
+  {
+    slug: "televizyon",
+    name: "Televizyon",
+    category: ELEK,
+    terms: ["televizyon", "mi tv", "smart tv", "android tv", "led tv", "oled tv", "qled tv", "curved tv"],
+    exclude: ["mi box", "tv box", "tv kutusu"],
+    title: "Televizyon Takas İlanları: Takaslık Smart TV ve LED TV",
+    h1: "Televizyon takas ilanları",
+    description:
+      "Takaslık televizyon ilanları: smart TV ve LED TV. Eski televizyonunu telefon, laptop ya da başka bir ürünle para ödemeden takas et.",
+    intro:
+      "Takasa açık televizyonlar. Televizyonunu telefon, laptop ya da başka bir televizyonla değiştirebilirsin. Beğendiğin ilana uygulamadan teklif gönder.",
+    sections: [
+      {
+        heading: "Televizyonu çalışırken gör",
+        text: "Buluşmayı prizi olan bir yerde yap. Tek renk beyaz ve siyah bir görüntü açıp çizgi, leke ve ışık sızması ara. HDMI girişlerini, sesi, Wi-Fi bağlantısını ve kumandayı dene. Panel arızası onarımı pahalı olduğu için en çok ekrana bak.",
+      },
+      {
+        heading: "Taşırken kırılmasın",
+        text: "Televizyon yatık değil dik taşınmalı, ekrana baskı gelmemeli. Orijinal kutusu yoksa battaniye ve karton kullan. Ayakların, vidaların, kumandanın ve güç kablosunun tam olduğunu teslim alırken kontrol et.",
+      },
+    ],
+    faq: [
+      { q: "Televizyonu telefonla takas edebilir miyim?", a: "Evet. İlanında karşılığında telefon istediğini yaz ya da telefon ilanlarına televizyonunla teklif gönder." },
+      { q: "Arızalı televizyon takas edilir mi?", a: "Edilir, ama arızanın ne olduğunu ilanda açıkça yazman ve ekranın çalışırken fotoğrafını koyman gerekir. Yedek parça arayanlar bu ilanlara bakar." },
+      { q: "Mağazadaki televizyon takas kampanyasından farkı ne?", a: "Mağaza kampanyasında eski televizyonunun değeri yeni üründen düşülür ve farkı ödersin. Takasla'da ise ürünler iki kişi arasında, para ödenmeden el değiştirir." },
+    ],
+    related: ["telefon", "laptop", "ps5", "bilgisayar"],
+  },
+  {
+    slug: "kol-saati",
+    name: "Kol Saati",
+    category: "Giyim & Moda",
+    terms: ["kol saati", "casio", "fossil", "seiko", "citizen", "tissot"],
+    exclude: ["hesap makinesi", "klavye", "piyano", "org "],
+    title: "Kol Saati Takas İlanları: Casio, Fossil ve Diğer Saatler",
+    h1: "Kol saati takas ilanları",
+    description:
+      "Takaslık kol saati ilanları: Casio, Fossil ve diğer markalar. Takmadığın saati başka bir saatle ya da ihtiyacın olan bir ürünle para ödemeden takas et.",
+    intro:
+      "Takasa açık kol saatleri. Takmadığın saati başka bir modelle ya da ihtiyacın olan bir eşyayla değiştirebilirsin. Akıllı saat arıyorsan onun ayrı sayfası var.",
+    sections: [
+      {
+        heading: "Saatin orijinal olduğunu kontrol et",
+        text: "Arka kapaktaki model ve seri numarasını kutu, garanti kartı ve faturayla karşılaştır. Kadran yazılarının net, kordon bağlantısının sağlam olmasına bak. Değeri yüksek bir saatte değişimden önce yetkili serviste kontrol ettirmeyi teklif et.",
+      },
+      {
+        heading: "Çalışmasını ve durumunu gör",
+        text: "Saniye ibresi düzgün ilerlemeli, ayar kolu ve düğmeler takılmadan çalışmalı. Camdaki çizikleri ve kordonun aşınmasını yakından çek. Pili ne zaman değişti, su geçirmezliği hâlâ var mı, ilanda yaz.",
+      },
+    ],
+    faq: [
+      { q: "Kol saatimi akıllı saatle takas edebilir miyim?", a: "Evet. İlanında karşılığında akıllı saat istediğini yaz ya da akıllı saat ilanlarına kendi saatinle teklif gönder." },
+      { q: "Kutusu ve faturası olmayan saat takas edilir mi?", a: "Edilir. Yine de kutu ve fatura güven verir ve değeri artırır; yoksa arka kapağın ve seri numarasının net fotoğrafını ekle." },
+      { q: "Sahte saat ilanı görürsem ne yapmalıyım?", a: "Teklif gönderme ve ilanı uygulamadan bildir. Taklit ürünler topluluk kurallarına aykırıdır." },
+    ],
+    related: ["akilli-saat", "kiyafet", "telefon", "kulaklik"],
+  },
 ];
 
 export function topicBySlug(slug: string): TakasTopic | undefined {

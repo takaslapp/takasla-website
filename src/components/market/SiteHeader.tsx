@@ -42,10 +42,10 @@ export default async function SiteHeader({ query }: SiteHeaderProps) {
           <Image
             src="/images/takasla-koyu-logo.webp"
             alt="Takasla"
-            width={97}
-            height={28}
+            width={125}
+            height={36}
             priority
-            className="h-7 w-auto"
+            className="h-7 w-auto min-[360px]:h-9 lg:h-8 xl:h-9"
           />
         </Link>
 

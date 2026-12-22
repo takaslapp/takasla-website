@@ -10,10 +10,12 @@ import CategoryTiles from "@/components/market/CategoryTiles";
 import Footer from "@/components/Footer";
 import BlogCard from "@/components/blog/BlogCard";
 import HomeSeoText from "@/components/market/HomeSeoText";
-import SwapForm from "@/components/market/SwapForm";
 import SwapExampleBand from "@/components/market/SwapExampleBand";
-import { getWantingCounts } from "@/lib/takas-data";
-import { TAKAS_TOPICS } from "@/lib/takas-topics";
+import MutualPairs from "@/components/market/MutualPairs";
+import ListingRow from "@/components/market/ListingRow";
+import { mutualPairs } from "@/lib/mutual-pairs";
+import { getTopicListings, getWantingCounts } from "@/lib/takas-data";
+import { matchesTopic, TAKAS_TOPICS, topicBySlug } from "@/lib/takas-topics";
 import { getAllListings, getBanners, getFacets, toSummary } from "@/lib/listings";
 import { categorySlug, isOpenToAnyOffer } from "@/lib/taxonomy";
 import { getAllPostsAsync } from "@/data/blog-posts";
@@ -37,12 +39,13 @@ export const metadata: Metadata = {
 };
 
 export default async function Home() {
-  const [banners, all, facets, posts, wantingCounts] = await Promise.all([
+  const [banners, all, facets, posts, wantingCounts, phones] = await Promise.all([
     getBanners(),
     getAllListings(),
     getFacets(),
     getAllPostsAsync(),
     getWantingCounts(),
+    getTopicListings(topicBySlug("telefon")!),
   ]);
 
   const withImage = all.filter((l) => l.imageUrl);
@@ -86,6 +89,17 @@ export default async function Home() {
     ) ??
     null;
   if (heroSample) used.add(heroSample.listingNo);
+
+  // Birbirinin istediğini veren ilanlar. "Son eklenenler"deki bir ilan burada da görünebilir: konu ikisinin ilişkisi.
+  const pairs = mutualPairs(all, 4);
+  pairs.flat().forEach((l) => used.add(l.listingNo));
+
+  // Telefon en çok aranan takas: önce telefon verenler (iPhone başta), ardından telefon isteyenler
+  const isIphone = (title: string) => Number(matchesTopic(title, topicBySlug("iphone")!));
+  const phoneRow = take(
+    [...[...phones.own].sort((a, b) => isIphone(b.title) - isIphone(a.title)), ...phones.wanting].filter((l) => l.imageUrl),
+    12,
+  );
 
   // "Elindeki eşyayı isteyenler": karşılığında bu ürünü isteyen ilanı olan konular
   const wantedShortcuts = TAKAS_TOPICS.map((t) => ({ name: t.name, slug: t.slug, count: wantingCounts.get(t.slug) ?? 0 }))
@@ -145,17 +159,9 @@ export default async function Home() {
           </div>
         </section>
 
-        <section className="mx-auto max-w-6xl px-4 pt-10" aria-labelledby="eslestir">
-          <div className="rounded-2xl border border-line p-5 sm:p-6">
-            <h2 id="eslestir" className="text-lg font-semibold">
-              Elindekine uyan takası bul
-            </h2>
-            <p className="mb-4 mt-0.5 text-sm text-muted">İki tarafın da isteğine uyan ilanlar önce gelir.</p>
-            <SwapForm />
-          </div>
-        </section>
-
         <SwapExampleBand sample={heroSample} />
+
+        <MutualPairs pairs={pairs} />
 
         {wantedShortcuts.length > 0 && (
           <section className="mx-auto max-w-6xl px-4 pt-8" aria-labelledby="isteyenler">
@@ -179,6 +185,18 @@ export default async function Home() {
               ))}
             </ul>
           </section>
+        )}
+
+        {phoneRow.length >= 4 && (
+          <ListingRow
+            title="Telefon ve iPhone takası"
+            subtitle="Telefonunu takas edenler ve karşılığında telefon isteyenler"
+            listings={phoneRow}
+            links={[
+              { href: "/takas/iphone", label: "iPhone takas" },
+              { href: "/takas/telefon", label: "Telefon takas" },
+            ]}
+          />
         )}
 
         <CategoryTiles tiles={tiles} />

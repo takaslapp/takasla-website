@@ -15,6 +15,8 @@ const GENERIC = new Set(
 
 /** Dar konu → onu kapsayan genel konu. "iPhone" isteyen kişiye herhangi bir telefon uymaz. */
 const NARROW: Record<string, string> = { telefon: "iphone", laptop: "macbook" };
+/** Çok farklı ürünleri kapsayan konular: yalnızca adı açıkça yazılmışsa eşleşir ("Hot Wheels" isteyene Lego uymaz). */
+const BROAD = new Set(["kiyafet", "oyuncak"]);
 const CONSOLES = ["ps5", "ps4", "xbox", "nintendo-switch"];
 
 /** "Karşılığında" alanı, eldeki ürünü kapsıyor mu? */
@@ -27,6 +29,7 @@ export function wantsItem(wanted: string | null, have: string): boolean {
 
   for (const slug of inHave) {
     if (!inWanted.has(slug)) continue;
+    if (BROAD.has(slug) && !w.includes(` ${slug} `)) continue;
     const narrow = NARROW[slug];
     if (narrow && inWanted.has(narrow) && !inHave.has(narrow) && !w.includes(` ${slug} `)) continue;
     return true;
@@ -34,7 +37,8 @@ export function wantsItem(wanted: string | null, have: string): boolean {
   if (/ konsol/.test(w) && CONSOLES.some((c) => inHave.has(c))) return true;
   if (/ bilgisayar/.test(w) && !w.includes(" masaustu ") && inHave.has("laptop")) return true;
   // Konusu bilinen iki farklı ürün (ör. iPhone ile telefon kılıfı) ortak kelimeyle eşleşmesin.
-  if (inHave.size > 0 && inWanted.size > 0) return false;
+  const sharesBroad = [...BROAD].some((s) => inHave.has(s) && inWanted.has(s));
+  if (!sharesBroad && inHave.size > 0 && inWanted.size > 0) return false;
 
   const words = w.trim().split(" ");
   return h

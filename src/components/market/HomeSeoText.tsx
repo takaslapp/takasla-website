@@ -16,7 +16,7 @@ const L = ({ href, children }: { href: string; children: React.ReactNode }) => (
 
 /**
  * Ana sayfa alt bilgi metni. Hedef aramalar: eşya takası, takas sitesi, takas uygulaması,
- * takas ilanları, ücretsiz takas sitesi, telefon/iPhone takas, takas nasıl yapılır, Takasla nedir.
+ * takas ilanları, ücretsiz takas sitesi, ikinci el eşya takası, değiş tokuş, kıyafet/oyuncak/televizyon takas, telefon/iPhone takas, takas nasıl yapılır, Takasla nedir.
  * Metin kullanıcıya gerçekten bilgi verecek şekilde yazıldı; anahtar kelime doldurulmadı.
  */
 export default function HomeSeoText({ cities, posts }: Props) {
@@ -34,6 +34,7 @@ export default function HomeSeoText({ cities, posts }: Props) {
         ödemeden birbirleriyle takas ettiği bir <strong className="font-medium text-ink">eşya takası sitesi</strong> ve
         mobil <strong className="font-medium text-ink">takas uygulamasıdır</strong>. Türkiye genelindeki{" "}
         <L href="/ilanlar">takas ilanlarına</L> buradan göz atabilir, teklifini uygulama üzerinden gönderebilirsin.
+        İkinci el eşya takasında fiyat değil, iki tarafın neye ihtiyacı olduğu konuşulur.
       </p>
 
       <div className="mt-8 grid gap-x-12 gap-y-8 md:grid-cols-2">
@@ -79,8 +80,11 @@ export default function HomeSeoText({ cities, posts }: Props) {
             <L href={cat("Ev, Yaşam & Dekorasyon")}>ev eşyası</L>,{" "}
             <L href={cat("Anne, Bebek & Çocuk")}>bebek ve çocuk ürünleri</L>,{" "}
             <L href={cat("Spor, Doğa & Outdoor")}>spor ekipmanı</L> ve{" "}
-            <L href={cat("Hobi, Müzik & Koleksiyon")}>hobi ürünleri</L> de takasa açık. Yasal olarak sahip olduğun ve
-            kurallara uygun her eşyayı ilana koyabilirsin.
+            <L href={cat("Hobi, Müzik & Koleksiyon")}>hobi ürünleri</L> de takasa açık.{" "}
+            <L href="/takas/kiyafet">Kıyafet</L>, <L href="/takas/oyuncak">oyuncak</L>,{" "}
+            <L href="/takas/televizyon">televizyon</L> ve <L href="/takas/kol-saati">kol saati</L> takasının ayrı sayfaları
+            var. Kitap, mobilya ve beyaz eşya için de değiş tokuş ilanı verebilirsin; eşya sana ait ve kurallara uygun
+            olsun yeter.
           </p>
         </div>
 

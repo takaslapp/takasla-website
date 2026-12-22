@@ -11,18 +11,39 @@ interface FooterProps {
   showAboutTeaser?: boolean;
 }
 
-const COLUMNS: { title: string; links: { href: string; label: string }[] }[] = [
+type Column = { title: string; links: { href: string; label: string }[] };
+
+const COLUMNS: Column[] = [
+  {
+    title: "Popüler takaslar",
+    links: [
+      { href: "/takas/telefon", label: "Telefon takas" },
+      { href: "/takas/iphone", label: "iPhone takas" },
+      { href: "/takas/ps5", label: "PS5 takas" },
+      { href: "/takas/laptop", label: "Laptop takas" },
+      { href: "/takas/bilgisayar", label: "Bilgisayar takas" },
+      { href: "/takas/drone", label: "Drone takas" },
+      { href: "/takas/bisiklet", label: "Bisiklet takas" },
+      { href: "/takas", label: "Tüm ürünler" },
+    ],
+  },
   {
     title: "Keşfet",
     links: [
       { href: "/ilanlar", label: "Tüm ilanlar" },
-      { href: "/takas", label: "Ürüne göre takas" },
       { href: "/eslestir", label: "Takas eşleştirici" },
+      { href: "/favoriler", label: "Favorilerim" },
       { href: "/sehir/istanbul", label: "İstanbul ilanları" },
+      { href: "/sehir/ankara", label: "Ankara ilanları" },
+      { href: "/sehir/izmir", label: "İzmir ilanları" },
       { href: "/sehir/konya", label: "Konya ilanları" },
       { href: "/blog", label: "Takas rehberleri" },
     ],
   },
+];
+
+/** Kısa listeler: tek sütunda alt alta */
+const COMPANY: Column[] = [
   {
     title: "Takasla",
     links: [
@@ -54,18 +75,35 @@ const LEGAL = [
   { href: "/iletisim-ve-ticari-bilgiler", label: "Ticari Bilgiler" },
 ];
 
+function LinkList({ title, links }: Column) {
+  return (
+    <div>
+      <p className="mb-4 font-semibold">{title}</p>
+      <ul className="space-y-2.5 text-muted">
+        {links.map((l) => (
+          <li key={l.href}>
+            <Link href={l.href} className="hover:text-ink hover:underline">
+              {l.label}
+            </Link>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
 export default function Footer({ className = "" }: FooterProps = {}) {
   return (
     <footer className={`border-t border-line bg-white text-sm ${className}`}>
-      <div className="mx-auto grid max-w-6xl gap-10 px-4 py-12 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1fr_1fr]">
-        <div>
-          <Image src="/images/takasla-koyu-logo.webp" alt="Takasla" width={97} height={28} className="h-7 w-auto" />
+      <div className="mx-auto grid max-w-6xl grid-cols-2 gap-x-6 gap-y-10 px-4 py-12 lg:grid-cols-[1.4fr_1fr_1fr_1fr_1fr]">
+        <div className="col-span-2 lg:col-span-1">
+          <Image src="/images/takasla-koyu-logo.webp" alt="Takasla" width={146} height={42} className="h-[42px] w-auto" />
           <p className="mt-3 max-w-xs text-muted">
             Eşya takası ilan platformu. Kullanmadığını ver, ihtiyacın olanı al.
           </p>
           <div className="mt-5 flex flex-col items-start gap-2.5">
-            <AppStoreBadge height={40} />
-            <GooglePlayBadge height={40} />
+            <AppStoreBadge height={36} />
+            <GooglePlayBadge height={36} />
           </div>
           <div className="mt-5 flex items-center gap-4 text-muted">
             <a href="https://instagram.com/takaslapp" target="_blank" rel="noopener noreferrer" aria-label="Takasla Instagram" className="hover:text-ink">
@@ -80,33 +118,16 @@ export default function Footer({ className = "" }: FooterProps = {}) {
           </div>
         </div>
 
-        <div>
-          <p className="mb-4 text-xs font-medium uppercase tracking-wider text-muted">Kategoriler</p>
-          <ul className="space-y-2.5">
-            {CATEGORY_LIST.map((c) => (
-              <li key={c.slug}>
-                <Link href={`/kategori/${c.slug}`} className="hover:underline">
-                  {c.name}
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </div>
+        <LinkList title="Kategoriler" links={CATEGORY_LIST.map((c) => ({ href: `/kategori/${c.slug}`, label: c.name }))} />
 
         {COLUMNS.map((col) => (
-          <div key={col.title}>
-            <p className="mb-4 text-xs font-medium uppercase tracking-wider text-muted">{col.title}</p>
-            <ul className="space-y-2.5">
-              {col.links.map((l) => (
-                <li key={l.href}>
-                  <Link href={l.href} className="hover:underline">
-                    {l.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
+          <LinkList key={col.title} {...col} />
         ))}
+        <div className="space-y-8">
+          {COMPANY.map((col) => (
+            <LinkList key={col.title} {...col} />
+          ))}
+        </div>
       </div>
 
       <div className="border-t border-line">
