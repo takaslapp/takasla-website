@@ -21,7 +21,7 @@ const TOC: TocItem[] = [
   { id: "guvenli-takas", label: "8. Güvenli Takas" },
   { id: "mesajlasma", label: "9. Mesajlaşma" },
   { id: "takaspara-ve-teklif-islem-bedelleri", label: "10. TakasPara ve Teklif İşlem Bedelleri" },
-  { id: "ilk-ucretsiz-takas-teklifi-hakki", label: "11. İlk Ücretsiz Takas Teklifi Hakkı" },
+  { id: "ilk-ucretsiz-takas-teklifi-hakki", label: "11. Ücretsiz İlk Takas Hakkı" },
   { id: "uygulama-ici-satin-almalar-ve-odeme", label: "12. Uygulama İçi Satın Almalar ve Ödeme" },
   { id: "takasla-nin-kullanicilar-arasindaki-islemlerdeki-rolu", label: "13. Takasla’nın Kullanıcılar Arasındaki İşlemlerdeki Rolü" },
   { id: "kullanicinin-sorumlulugu", label: "14. Kullanıcının Sorumluluğu" },
@@ -44,7 +44,7 @@ const TOC: TocItem[] = [
 
 export default function KullanimKosullariPage() {
   return (
-    <InfoLayout path="/kullanim-kosullari" title="Kullanım Koşulları ve Kullanıcı Sözleşmesi" updated="10 Ekim 2026" toc={TOC}>
+    <InfoLayout path="/kullanim-kosullari" title="Kullanım Koşulları ve Kullanıcı Sözleşmesi" updated="22 Aralık 2026" toc={TOC}>
       <div className="doc">
         <p>
         Bu Kullanım Koşulları / Üyelik ve Hizmet Sözleşmesi (“Sözleşme”), Takasla mobil uygulaması ve takaslapp.com internet sitesi üzerinden sunulan hizmetlerin kullanımına ilişkin koşulları düzenlemektedir.<br />Takasla’yı kullanarak veya Takasla üzerinde kullanıcı hesabı oluşturarak, işbu Sözleşme’de belirtilen koşulları kabul etmiş olursunuz.
@@ -89,7 +89,7 @@ export default function KullanimKosullariPage() {
       </section>
 
       <p>
-        Takasla’nın belirli özelliklerinden yararlanabilmek için kullanıcı hesabı oluşturulması gerekir.
+        Takasla’nın belirli özelliklerinden yararlanabilmek için kullanıcı hesabı oluşturulması gerekir.<br />18 yaşından küçükler Takasla’yı yalnızca veli veya yasal temsilcilerinin bilgisi ve izniyle kullanabilir.
       </p>
 
       <p>
@@ -180,7 +180,7 @@ export default function KullanimKosullariPage() {
         <li>kabul edilebilir,</li>
         <li>reddedilebilir,</li>
         <li>iptal edilebilir,</li>
-        <li>belirlenen koşullarda sona erebilir.</li>
+        <li>72 saat içinde yanıtlanmazsa kendiliğinden sona erer.</li>
       </ul>
 
       <p>
@@ -247,24 +247,25 @@ export default function KullanimKosullariPage() {
       <ul>
         <li>Normal takas teklifi oluşturulduğunda gönderen kullanıcının bakiyesinden 10 TakasPara (TP) güvence/işlem bedeli rezerve edilir/düşülür.</li>
         <li>Teklif kabul edilmeden önce reddedilir, gönderen tarafından iptal edilir, süresi dolar veya henüz beklemedeyken (pending) hesap silme nedeniyle sonlanırsa rezerve edilen 10 TP gönderenin hesabına otomatik olarak iade edilir.</li>
-        <li>Teklif karşı tarafça kabul edildiğinde (accepted), takas sürecinin başlatılması için karşı tarafın hesabından da 10 TP işlem bedeli tahsil edilir ve işlem bedelleri kesinleşir.</li>
+        <li>Teklif karşı tarafça kabul edildiğinde (accepted), takas sürecinin başlatılması için karşı tarafın hesabından da 10 TP işlem bedeli tahsil edilir ve işlem bedelleri kesinleşir. 11. maddedeki ücretsiz ilk takas hakkı saklıdır.</li>
         <li>Teklif her iki tarafça kabul edildikten sonra takas süreci sonradan taraflarca iptal edilse veya taraflardan birinin hesabı silinse dahi tahsil edilen 10 TP işlem bedelleri iade edilmez.</li>
         <li>TakasPara nakit para, banka mevduatı veya elektronik para niteliğinde değildir; nakde çevrilemez veya platform dışına transfer edilemez.</li>
       </ul>
 
       <section>
-        <h2 id="ilk-ucretsiz-takas-teklifi-hakki">11. İlk Ücretsiz Takas Teklifi Hakkı</h2>
+        <h2 id="ilk-ucretsiz-takas-teklifi-hakki">11. Ücretsiz İlk Takas Hakkı</h2>
       </section>
 
       <p>
-        Takasla, yeni kayıt olan kullanıcılara platformu deneyimlemeleri amacıyla ilk takas tekliflerini ücretsiz oluşturma hakkı tanımlayabilir.
+        Takasla, kullanıcılara platformu deneyimlemeleri amacıyla hesap başına bir kez kullanılabilen ücretsiz ilk takas hakkı tanımlayabilir.
       </p>
 
       <ul>
-        <li>İlk ücretsiz teklif hakkına sahip kullanıcı, gönderdiği ilk takas teklifinde 10 TP ödemez.</li>
-        <li>Ücretsiz teklif hakkı, teklifin sisteme başarıyla iletildiği anda kullanılmış sayılır.</li>
-        <li>İlk ücretsiz teklifin karşı tarafça reddedilmesi, gönderen tarafından iptal edilmesi veya zaman aşımına uğraması halinde ücretsiz kullanım hakkı yeniden tanımlanmaz.</li>
-        <li>İlk ücretsiz teklif hakkı kullanılarak gönderilen bir teklif karşı tarafça kabul edilirse, kabul eden kullanıcının henüz kullanılmamış ilk ücretsiz teklif hakkı da bu işlem kapsamında kullanılmış sayılır. Kabul eden kullanıcının böyle bir hakkı bulunmuyorsa normal 10 TP işlem bedeli uygulanır.</li>
+        <li>Bu hakka sahip kullanıcı, hakkını takas teklifi göndererek veya kendisine gelen bir teklifi kabul ederek kullanabilir ve bu işlem için 10 TP ödemez.</li>
+        <li>Ücretsiz hak kullanılarak gönderilen teklif yanıtlanana kadar hak bu teklif için ayrılır. Bu süre içinde gönderilen veya kabul edilen diğer tekliflerde normal 10 TP işlem bedeli uygulanır.</li>
+        <li>Ücretsiz hak, teklifin kabul edildiği anda kullanılmış sayılır. Kabul edilen takasın sonradan iptal edilmesi halinde hak yeniden tanımlanmaz.</li>
+        <li>Ücretsiz hak kullanılarak gönderilen teklifin reddedilmesi, gönderen tarafından geri çekilmesi veya süresinin dolması halinde hak kullanıcıya geri verilir.</li>
+        <li>Her iki tarafın hakkı ayrı değerlendirilir. Ücretsiz hakkı bulunmayan tarafa normal 10 TP işlem bedeli uygulanır.</li>
       </ul>
 
       <section>
@@ -282,7 +283,7 @@ export default function KullanimKosullariPage() {
       </ul>
 
       <p>
-        gibi hassas finansal ödeme verilerini doğrudan görmez veya saklamaz.<br />Satın alma işlemlerinin geçerliliği uygulama içi satın alma doğrulama altyapısı üzerinden teyit edilir.
+        gibi hassas finansal ödeme verilerini doğrudan görmez veya saklamaz.<br />Satın alma işlemlerinin geçerliliği uygulama içi satın alma doğrulama altyapısı üzerinden teyit edilir.<br />Satın alma tamamlandığında TakasPara hesaba tanımlanır ve hizmetin ifasına başlanır. Bu nedenle cayma hakkı, mevzuatta öngörülen istisnalar kapsamında sınırlanabilir. Kullanıcının kanundan doğan zorunlu hakları saklıdır.<br />Mağaza üzerinden yapılan satın almalarda iade talepleri Apple veya Google’ın iade kanallarından iletilir. Mağaza tarafından iade edilen satın almalara ait TakasPara hesaptan geri alınır.<br />Ayrıntılar takaslapp.com adresindeki İptal, Cayma ve İade Koşulları sayfasında yer alır.
       </p>
 
       <section>
@@ -365,17 +366,7 @@ export default function KullanimKosullariPage() {
       </ul>
 
       <p>
-        inceleyebilir.<br />Kurallara aykırı olduğu değerlendirilen içerikler reddedilebilir, görünürlüğü sınırlandırılabilir veya kaldırılabilir.<br />Apple, kullanıcı tarafından oluşturulan içerik barındıran uygulamalarda uygunsuz içeriklerin filtrelenebilmesini, raporlama mekanizması, kullanıcı engelleme özelliği ve ulaşılabilir iletişim bilgisinin bulunmasını istemektedir. Takasla’nın moderasyon sistemi de bu yapı doğrultusunda çalışır. 
-      </p>
-
-      <p>
-        <a
-          href="https://developer.apple.com/app-store/review/guidelines/uk/?utm_source=chatgpt.com"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Apple Developer →
-        </a>
+        inceleyebilir.<br />Kurallara aykırı olduğu değerlendirilen içerikler reddedilebilir, görünürlüğü sınırlandırılabilir veya kaldırılabilir.<br />Bildirilen içerikler ve hesaplar incelenir; gerekli görülen durumlarda bu Sözleşme ve Topluluk Kuralları doğrultusunda işlem yapılır. 
       </p>
 
       <section>
@@ -412,17 +403,7 @@ export default function KullanimKosullariPage() {
       </section>
 
       <p>
-        Kullanıcı, Takasla hesabını uygulama içerisindeki:<br />Ayarlar &gt; Hesabımı kalıcı olarak sil<br />bölümünden silebilir.<br />Hesap silme işlemi geri alınamaz.<br />Güvenlik amacıyla kullanıcıdan ek kimlik doğrulaması istenebilir.<br />Sosyal giriş yöntemi kullanılan hesaplarda ilgili hizmetle Takasla arasındaki bağlantının kaldırılması amacıyla yeniden doğrulama yapılabilir.<br />Apple da hesap oluşturulabilen uygulamalarda hesap silme işleminin uygulama içinden başlatılabilmesini ve Sign in with Apple kullanılan hesapların ilişkili tokenlarının revoke edilmesini istemektedir. 
-      </p>
-
-      <p>
-        <a
-          href="https://developer.apple.com/support/offering-account-deletion-in-your-app?utm_source=chatgpt.com"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Apple Developer →
-        </a>
+        Kullanıcı, Takasla hesabını uygulama içerisindeki:<br />Ayarlar &gt; Hesabımı kalıcı olarak sil<br />bölümünden silebilir.<br />Hesap silme işlemi geri alınamaz.<br />Güvenlik amacıyla kullanıcıdan ek kimlik doğrulaması istenebilir.<br />Sosyal giriş yöntemi kullanılan hesaplarda ilgili hizmetle Takasla arasındaki bağlantının kaldırılması amacıyla yeniden doğrulama yapılabilir. 
       </p>
 
       <section>
@@ -537,12 +518,12 @@ export default function KullanimKosullariPage() {
       </section>
 
       <p>
-        İşbu Sözleşme Türkiye Cumhuriyeti hukukuna tabidir.<br />Kullanıcının tüketici sıfatına sahip olduğu ve tüketici mevzuatının uygulanmasının gerektiği durumlarda 6502 sayılı Tüketicinin Korunması Hakkında Kanun ve ilgili zorunlu mevzuattan kaynaklanan hakları saklıdır.<br />Türkiye’de platformlar üzerinden tüketici ile satıcı/sağlayıcı arasında mesafeli sözleşme kurulmasına aracılık edilen durumlarda platformlara ayrıca ön bilgilendirme, talep/şikâyet iletim sistemi ve işlem kayıtlarının tutulması gibi yükümlülükler getirilebilmektedir. Takasla’nın kendi hizmetleri ve kullanıcılar arasındaki işlemler bakımından uygulanabilir zorunlu mevzuat hükümleri saklıdır. 
+        İşbu Sözleşme Türkiye Cumhuriyeti hukukuna tabidir.<br />Kullanıcının tüketici sıfatına sahip olduğu ve tüketici mevzuatının uygulanmasının gerektiği durumlarda 6502 sayılı Tüketicinin Korunması Hakkında Kanun ve ilgili zorunlu mevzuattan kaynaklanan hakları saklıdır.<br />Takasla’nın kendi hizmetleri ve kullanıcılar arasındaki işlemler bakımından uygulanabilir zorunlu mevzuat hükümleri saklıdır. 
       </p>
 
       <p>
         <a
-          href="https://tuketici.ticaret.gov.tr/yayinlar/tuketici-bilgi-rehberi/mesafeli-sozlesmeler-hakkinda-bilgilendirme?utm_source=chatgpt.com"
+          href="https://tuketici.ticaret.gov.tr/yayinlar/tuketici-bilgi-rehberi/mesafeli-sozlesmeler-hakkinda-bilgilendirme"
           target="_blank"
           rel="noopener noreferrer"
         >

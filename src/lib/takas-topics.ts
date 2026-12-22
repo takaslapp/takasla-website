@@ -77,7 +77,7 @@ export const TAKAS_TOPICS: TakasTopic[] = [
     faq: [
       { q: "Telefonumu laptop ile takas edebilir miyim?", a: "Evet. Takasla'da telefonunu laptop, tablet, konsol ya da başka bir telefonla takas edebilirsin. İlanında 'karşılığında ne istiyorsun' alanına laptop yazman, doğru kişilerin seni bulmasını kolaylaştırır." },
       { q: "Takas ettiğim telefonun çalıntı olmadığını nasıl anlarım?", a: "Kutudaki ve cihazdaki IMEI numaralarını karşılaştır, e-Devlet'teki IMEI sorgulamasında kayıtlı olduğunu gör. Faturası varsa isteyebilirsin. Hesap kilidi açık bir cihazı asla takas etme." },
-      { q: "Telefon takası ücretli mi?", a: "Hayır. Takasla'da ilan vermek ve takas teklifi göndermek ücretsizdir; ürünler para ödenmeden el değiştirir." },
+      { q: "Telefon takası ücretli mi?", a: "İlan vermek ve ilk takasın ücretsizdir. Sonraki takaslarda iki taraf da uygulama içi 10 TakasPara kullanır; teklif kabul edilmezse iade edilir. Ürünler para ödenmeden el değiştirir." },
     ],
     related: ["iphone", "tablet", "laptop", "akilli-saat"],
   },

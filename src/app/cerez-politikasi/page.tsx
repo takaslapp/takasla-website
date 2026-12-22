@@ -22,16 +22,15 @@ const TOC: TocItem[] = [
 
 export default function CerezPolitikasiPage() {
   return (
-    <InfoLayout path="/cerez-politikasi" title="Çerez Politikası" updated="10 Ekim 2026" toc={TOC}>
+    <InfoLayout path="/cerez-politikasi" title="Çerez Politikası" updated="22 Aralık 2026" toc={TOC}>
       <div className="doc">
         <section>
         <h2 id="cerez-cookie-nedir">1. Çerez (Cookie) Nedir?</h2>
         <p>
-          Çerezler, web sitemizi veya mobil uygulamamızı ziyaret ettiğinizde
-          tarayıcınız ya da cihazınız aracılığıyla depolanan küçük metin
-          dosyalarıdır. Çerezler, kullanıcı deneyiminizi iyileştirmek,
-          güvenliğinizi sağlamak ve platformumuzu optimize etmek amacıyla
-          kullanılmaktadır.
+          Çerezler, internet sitemizi ziyaret ettiğinizde tarayıcınızda saklanan küçük
+          metin dosyalarıdır. Tarayıcının yerel depolama alanı da benzer amaçla
+          kullanılabilir. Mobil uygulamada işlenen veriler Gizlilik
+          Politikası’nda açıklanır.
         </p>
       </section>
 
@@ -39,17 +38,17 @@ export default function CerezPolitikasiPage() {
         <h2 id="kullanilan-cerez-turleri">2. Kullanılan Çerez Türleri</h2>
         <ul>
           <li>
-            <strong>Zorunlu Çerezler:</strong> Platformun
-            temel fonksiyonlarının çalışması ve oturum güvenliği için gereklidir.
+            <strong>Gerekli kayıtlar:</strong> Çerez tercihiniz ve seçtiğiniz konum gibi
+            bilgiler tarayıcınızda saklanır. Site Cloudflare altyapısı üzerinden sunulur;
+            Cloudflare güvenlik için zorunlu çerez kullanabilir.
           </li>
           <li>
-            <strong>Performans ve Analiz Çerezleri:</strong>{" "}
-            Ziyaretçilerin siteyi nasıl kullandığını anlamamıza ve hizmet kalitemizi
-            artırmamıza yardımcı olur.
+            <strong>Analiz çerezleri:</strong> Google Analytics yalnızca “Kabul et”
+            seçeneğine dokunursanız çalışır. “Yalnızca gerekli” seçerseniz yüklenmez.
           </li>
           <li>
-            <strong>İşlevsellik Çerezleri:</strong> Tercihlerinizi
-            (dil, bölge vb.) hatırlayarak kişiselleştirilmiş bir deneyim sunar.
+            <strong>Çerezsiz ölçüm:</strong> Site trafiğini ve sayfa hızını ölçmek için
+            çerez kullanmayan Cloudflare Web Analytics hizmetinden yararlanılır.
           </li>
         </ul>
       </section>
@@ -57,19 +56,18 @@ export default function CerezPolitikasiPage() {
       <section>
         <h2 id="cerezlerin-kullanim-amaclari">3. Çerezlerin Kullanım Amaçları</h2>
         <p>
-          Takasla platformunda çerezler; kullanıcı kimlik doğrulamalarının yapılması,
-          güvenli takas süreçlerinin yürütülmesi ve kullanıcı deneyimini daha akıcı
-          hale getirmek amacıyla işlenmektedir.
+          Çerezler ve benzer kayıtlar; tercihlerinizi hatırlamak, siteyi güvenli
+          şekilde sunmak ve izin vermeniz halinde sitenin nasıl kullanıldığını
+          anlamak için kullanılır. Reklam çerezi kullanılmaz.
         </p>
       </section>
 
       <section>
         <h2 id="cerez-tercihlerinin-yonetimi">4. Çerez Tercihlerinin Yönetimi</h2>
         <p>
-          Tarayıcı ayarlarınız üzerinden dilediğiniz zaman çerez tercihlerinizi
-          değiştirebilir veya mevcut çerezleri silebilirsiniz. Ancak zorunlu
-          çerezlerin devre dışı bırakılması durumunda platformun bazı işlevleri
-          düzgün çalışmayabilir.
+          Tarayıcı ayarlarınızdan çerezleri ve site verilerini dilediğiniz zaman
+          silebilirsiniz. Sildiğinizde tercih penceresi yeniden gösterilir ve
+          kararınızı değiştirebilirsiniz.
         </p>
       </section>
 

@@ -27,8 +27,8 @@ const FACTS: { title: string; text: string; link?: { href: string; label: string
     link: { href: "/topluluk-kurallari", label: "Topluluk kuralları" },
   },
   {
-    title: "İlk teklifin ücretsiz",
-    text: "İlan vermek her zaman ücretsiz, hesabının gönderdiği ilk teklif de. Sonraki tekliflerde gönderenden, teklif kabul edilirse kabul edenden de 10 TakasPara işlem bedeli alınır; kabul edilmeyen teklifte gönderenin bedeli iade edilir.",
+    title: "İlk takasın ücretsiz",
+    text: "İlan vermek her zaman ücretsiz, ilk takasın da. Sonraki takaslarda gönderenden, teklif kabul edilirse kabul edenden de 10 TakasPara işlem bedeli alınır; kabul edilmeyen teklifte gönderenin bedeli iade edilir.",
     link: { href: "/nasil-calisir#takaspara", label: "Ücret tablosu" },
   },
   {

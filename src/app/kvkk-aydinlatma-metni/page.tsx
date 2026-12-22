@@ -25,7 +25,7 @@ const TOC: TocItem[] = [
 
 export default function KvkkAydinlatmaMetniPage() {
   return (
-    <InfoLayout path="/kvkk-aydinlatma-metni" title="KVKK Aydınlatma Metni" updated="10 Ekim 2026" toc={TOC}>
+    <InfoLayout path="/kvkk-aydinlatma-metni" title="KVKK Aydınlatma Metni" updated="22 Aralık 2026" toc={TOC}>
       <div className="doc">
         <p>
         6698 sayılı Kişisel Verilerin Korunması Kanunu (“KVKK”) kapsamında, Takasla mobil uygulaması ve takaslapp.com internet sitesi üzerinden gerçekleştirilen kişisel veri işleme faaliyetleri hakkında sizleri bilgilendirmek amacıyla işbu KVKK Aydınlatma Metni hazırlanmıştır.
@@ -80,7 +80,7 @@ export default function KvkkAydinlatmaMetniPage() {
         <li>Kullanıcı hesap kimliği</li>
         <li>Hesap oluşturma ve güncelleme tarihleri</li>
         <li>Kullanıcı değerlendirme puanı ve tamamlanan takas sayısı</li>
-        <li>TakasPara bakiyesi ve ilk teklif hakkı durumu</li>
+        <li>TakasPara bakiyesi ve ücretsiz ilk takas hakkı durumu</li>
       </ul>
 
       <h3>
@@ -112,6 +112,9 @@ export default function KvkkAydinlatmaMetniPage() {
       <ul>
         <li>Gönderilen ve alınan takas teklifleri, teklif durumları ve işlem onayları</li>
         <li>Kullanıcılar arası anlık mesaj metinleri, paylaşılan sohbet görselleri, gönderici/alıcı bilgisi ve mesaj zamanları</li>
+        <li>“Aradıklarım” listesine eklediğiniz ürün adları ve şehir tercihi (uygun ilan yayınlandığında bildirim gönderebilmek için)</li>
+        <li>Çevrimiçi durumu, son görülme zamanı ve “yazıyor” bilgisi</li>
+        <li>Teklif içinde gönderilen hazır sorular ve verilen cevaplar</li>
       </ul>
 
       <h3>
@@ -153,6 +156,7 @@ export default function KvkkAydinlatmaMetniPage() {
         <li>Profil ve ilanların oluşturulması, yayınlanması ve yönetilmesi</li>
         <li>Takas tekliflerinin gönderilmesi, alınması, yürütülmesi ve sonuçlandırılması</li>
         <li>Uygulama içi mesajlaşmanın ve sohbet üzerinden görsel paylaşımının sağlanması, bildirimlerin iletilmesi</li>
+        <li>İlanlarınıza ve aradığınız ürünlere göre uygun takas önerilerinin sunulması</li>
         <li>TakasPara sistemi ve uygulama içi satın alma doğrulama süreçlerinin yürütülmesi</li>
         <li>Kullanıcı değerlendirme, moderasyon, şikayet ve engelleme sistemlerinin işletilmesi</li>
         <li>Platform ve hesap güvenliğinin sağlanması, dolandırıcılığın ve kötüye kullanımın önlenmesi</li>
@@ -237,7 +241,9 @@ export default function KvkkAydinlatmaMetniPage() {
         <li>Analitik ve uygulama kullanım ölçüm hizmeti sağlayıcıları (Google / Firebase Analytics)</li>
         <li>Hata ve çökme raporlama hizmeti sağlayıcıları (Google / Firebase Crashlytics)</li>
         <li>Push bildirim hizmeti sağlayıcıları (Google FCM, Apple Push Notification service)</li>
-        <li>Uygulama içi satın alma doğrulama hizmeti sağlayıcıları</li>
+        <li>Uygulama içi satın alma doğrulama hizmeti sağlayıcıları (RevenueCat)</li>
+        <li>İlan konumunu gösteren harita görüntülerinin sağlayıcısı (Google; IP adresi ve görüntülenen harita bölgesi)</li>
+        <li>Yeni üyelik ve ilan bildirimlerinin Takasla yöneticisine iletildiği mesajlaşma altyapısı (Telegram; ad soyad, kullanıcı adı, il/ilçe ve ilan özeti)</li>
         <li>Kullanıcının tercih ettiği kimlik doğrulama sağlayıcıları (Apple, Google)</li>
         <li>Yasal zorunluluk halinde yetkili kamu kurum ve kuruluşları</li>
       </ul>
@@ -247,7 +253,7 @@ export default function KvkkAydinlatmaMetniPage() {
       </section>
 
       <p>
-        Uygulamanın sunulması kapsamında bazı kişisel veriler, kullanılan bulut depolama, analitik, hata raporlama, bildirim ve e-posta doğrulama hizmetlerinin teknik niteliğine bağlı olarak yurt dışında bulunan veya yurt dışından hizmet sunan hizmet sağlayıcılar tarafından işlenebilir.<br />Yurt dışına kişisel veri aktarımları, yürürlükteki 6698 sayılı Kanun’un 9. maddesinde öngörülen şartlar ve uygulanabilir aktarım mekanizmaları çerçevesinde gerçekleştirilir.
+        Uygulamanın sunulması kapsamında bazı kişisel veriler, kullanılan bulut depolama, analitik, hata raporlama, bildirim, mesajlaşma, harita, satın alma doğrulama ve e-posta doğrulama hizmetlerinin teknik niteliğine bağlı olarak yurt dışında bulunan veya yurt dışından hizmet sunan hizmet sağlayıcılar tarafından işlenebilir.<br />Yurt dışına kişisel veri aktarımları, yürürlükteki 6698 sayılı Kanun’un 9. maddesinde öngörülen şartlar ve uygulanabilir aktarım mekanizmaları çerçevesinde gerçekleştirilir.
       </p>
 
       <section>

@@ -35,7 +35,7 @@ const TOC: TocItem[] = [
 
 export default function ToplulukKurallariPage() {
   return (
-    <InfoLayout path="/topluluk-kurallari" title="Topluluk Kuralları ve Yasaklı İlan Politikası" updated="10 Ekim 2026" toc={TOC}>
+    <InfoLayout path="/topluluk-kurallari" title="Topluluk Kuralları ve Yasaklı İlan Politikası" updated="22 Aralık 2026" toc={TOC}>
       <div className="doc">
         <p>
         Takasla, kullanıcıların güvenli ve saygılı bir ortamda ilan oluşturabilmesi, takas teklifleri gönderebilmesi ve diğer kullanıcılarla iletişim kurabilmesi amacıyla faaliyet gösteren bir platformdur.<br />Bu Topluluk Kuralları ve Yasaklı İlan Politikası, Takasla üzerinde paylaşılabilecek içeriklerin sınırlarını ve kullanıcıların uyması gereken temel kuralları belirler.<br />Takasla’yı kullanan herkes bu kurallara uymayı kabul eder.
@@ -152,16 +152,6 @@ export default function ToplulukKurallariPage() {
 
       <p>
         Çocukların cinsel istismarı veya sömürüsüne ilişkin içerikler kesinlikle yasaktır ve gerekli durumlarda yetkili makamlara bildirilebilir. 
-      </p>
-
-      <p>
-        <a
-          href="https://developer.apple.com/app-store/review/guidelines/uk/?utm_source=chatgpt.com"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Apple Developer →
-        </a>
       </p>
 
       <section>
@@ -339,17 +329,7 @@ export default function ToplulukKurallariPage() {
       </section>
 
       <p>
-        Kullanıcılar kendileriyle iletişim kurmasını istemedikleri diğer kullanıcıları engelleyebilir.<br />Engelleme işlemi, uygulamanın teknik yapısına göre ilgili kullanıcının mesajlaşma veya diğer etkileşimlerinin sınırlandırılmasına neden olabilir.<br />Apple, kullanıcı tarafından oluşturulan içerik veya sosyal etkileşim içeren uygulamalarda kötüye kullanan kullanıcıların engellenebilmesini açıkça istemektedir. 
-      </p>
-
-      <p>
-        <a
-          href="https://developer.apple.com/app-store/review/guidelines/uk/?utm_source=chatgpt.com"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Apple Developer →
-        </a>
+        Kullanıcılar kendileriyle iletişim kurmasını istemedikleri diğer kullanıcıları engelleyebilir.<br />Engelleme işlemi, uygulamanın teknik yapısına göre ilgili kullanıcının mesajlaşma veya diğer etkileşimlerinin sınırlandırılmasına neden olabilir. 
       </p>
 
       <section>
@@ -367,17 +347,7 @@ export default function ToplulukKurallariPage() {
       </ul>
 
       <p>
-        uygunsuz veya kurallara aykırı olduğunu düşündüklerinde Takasla’ya bildirebilir.<br />Raporlar moderasyon kapsamında incelenebilir.<br />Bir raporun gönderilmiş olması içeriğin otomatik olarak kaldırılacağı anlamına gelmez.<br />Apple, UGC uygulamalarında kullanıcıların uygunsuz içerikleri raporlayabilmesini ve geliştiricinin bu raporlara zamanında yanıt verebilmesini şart koşmaktadır. 
-      </p>
-
-      <p>
-        <a
-          href="https://developer.apple.com/app-store/review/guidelines/uk/?utm_source=chatgpt.com"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Apple Developer →
-        </a>
+        uygunsuz veya kurallara aykırı olduğunu düşündüklerinde Takasla’ya bildirebilir.<br />Raporlar moderasyon kapsamında incelenebilir.<br />Bir raporun gönderilmiş olması içeriğin otomatik olarak kaldırılacağı anlamına gelmez. 
       </p>
 
       <section>

@@ -31,7 +31,7 @@ const TOC: TocItem[] = [
 
 export default function HesapVeVeriSilmePage() {
   return (
-    <InfoLayout path="/hesap-ve-veri-silme" title="Hesap ve Veri Silme Bilgilendirmesi" updated="10 Ekim 2026" toc={TOC}>
+    <InfoLayout path="/hesap-ve-veri-silme" title="Hesap ve Veri Silme Bilgilendirmesi" updated="22 Aralık 2026" toc={TOC}>
       <div className="doc">
         <p>
         Takasla kullanıcıları hesaplarını istedikleri zaman uygulama içerisinden kalıcı olarak silebilir.<br />Bu sayfa, hesap silme işleminin nasıl gerçekleştirildiğini, silme sonrasında hangi verilerin kaldırıldığını ve hangi kayıtların sınırlı durumlarda saklanabileceğini açıklamaktadır.
@@ -42,17 +42,7 @@ export default function HesapVeVeriSilmePage() {
       </section>
 
       <p>
-        Takasla hesabınızı uygulama içerisinden:<br />Ayarlar &gt; Hesabımı kalıcı olarak sil<br />adımlarını takip ederek silebilirsiniz.<br />Hesap silme işlemi başlatıldığında kullanıcıdan işlemi onaylaması istenir.<br />Hesabın yetkisiz bir kişi tarafından silinmesini önlemek amacıyla gerekli durumlarda yeniden kimlik doğrulaması talep edilebilir.<br />Apple ile oluşturulan hesaplarda, hesabın ve Takasla ile kurulan Apple bağlantısının güvenli şekilde kaldırılabilmesi için silme sırasında Apple ile yeniden doğrulama yapılabilir.<br />Apple da hesap silme sırasında kullanıcının yeniden doğrulanmasına izin vermekte ve Sign in with Apple kullanan uygulamalarda hesap silindiğinde ilişkili kullanıcı tokenlarının iptal edilmesini istemektedir. 
-      </p>
-
-      <p>
-        <a
-          href="https://developer.apple.com/support/offering-account-deletion-in-your-app?utm_source=chatgpt.com"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Apple Developer →
-        </a>
+        Takasla hesabınızı uygulama içerisinden:<br />Ayarlar &gt; Hesabımı kalıcı olarak sil<br />adımlarını takip ederek silebilirsiniz.<br />Hesap silme işlemi başlatıldığında kullanıcıdan işlemi onaylaması istenir.<br />Hesabın yetkisiz bir kişi tarafından silinmesini önlemek amacıyla gerekli durumlarda yeniden kimlik doğrulaması talep edilebilir.<br />Apple ile oluşturulan hesaplarda, hesabın ve Takasla ile kurulan Apple bağlantısının güvenli şekilde kaldırılabilmesi için silme sırasında Apple ile yeniden doğrulama yapılabilir. 
       </p>
 
       <section>
@@ -193,7 +183,7 @@ export default function HesapVeVeriSilmePage() {
 
       <p>
         <a
-          href="https://www.kvkk.gov.tr/Icerik/5441/KISISEL-VERILERIN-SILINMESI-YOK-EDILMESI-VEYA-ANONIM-HALE-GETIRILMESI-HAKKINDA-YONETMELIK?utm_source=chatgpt.com"
+          href="https://www.kvkk.gov.tr/Icerik/5441/KISISEL-VERILERIN-SILINMESI-YOK-EDILMESI-VEYA-ANONIM-HALE-GETIRILMESI-HAKKINDA-YONETMELIK"
           target="_blank"
           rel="noopener noreferrer"
         >
@@ -224,7 +214,7 @@ export default function HesapVeVeriSilmePage() {
 
       <p>
         <a
-          href="https://www.kvkk.gov.tr/Icerik/5441/KISISEL-VERILERIN-SILINMESI-YOK-EDILMESI-VEYA-ANONIM-HALE-GETIRILMESI-HAKKINDA-YONETMELIK?utm_source=chatgpt.com"
+          href="https://www.kvkk.gov.tr/Icerik/5441/KISISEL-VERILERIN-SILINMESI-YOK-EDILMESI-VEYA-ANONIM-HALE-GETIRILMESI-HAKKINDA-YONETMELIK"
           target="_blank"
           rel="noopener noreferrer"
         >

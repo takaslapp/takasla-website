@@ -31,7 +31,7 @@ const TOC: TocItem[] = [
 
 export default function GizlilikPolitikasiPage() {
   return (
-    <InfoLayout path="/gizlilik-politikasi" title="Gizlilik Politikası" updated="10 Ekim 2026" toc={TOC}>
+    <InfoLayout path="/gizlilik-politikasi" title="Gizlilik Politikası" updated="22 Aralık 2026" toc={TOC}>
       <div className="doc">
         <p>
         Takasla olarak kullanıcılarımızın gizliliğine ve kişisel verilerinin korunmasına büyük önem veriyoruz. Bu Gizlilik Politikası, Takasla mobil uygulamasını ve takaslapp.com internet sitesini kullandığınızda hangi kişisel verilerin işlendiğini, bu verilerin hangi amaçlarla kullanıldığını, kimlerle paylaşılabileceğini, nasıl korunduğunu ve haklarınızı açıklamaktadır.
@@ -65,7 +65,7 @@ export default function GizlilikPolitikasiPage() {
         <li>Hesap oluşturma ve son güncelleme zamanları</li>
         <li>Ortalama kullanıcı değerlendirme puanı</li>
         <li>Tamamlanan takas sayısı</li>
-        <li>TakasPara bakiyesi ve ilk teklif hakkı durumu</li>
+        <li>TakasPara bakiyesi ve ücretsiz ilk takas hakkı durumu</li>
       </ul>
 
       <p>
@@ -77,7 +77,7 @@ export default function GizlilikPolitikasiPage() {
       </section>
 
       <p>
-        Takasla cihazınızın hassas GPS konumunu toplamaz ve konum izni istemez.<br />İlanlarınızın ve profilinizin bulunduğu il ve ilçe bilgileri kullanıcı tarafından arayüz üzerinden manuel olarak seçilir.
+        Takasla mobil uygulaması cihazınızın hassas GPS konumunu toplamaz ve konum izni istemez.<br />İlanlarınızın ve profilinizin bulunduğu il ve ilçe bilgileri kullanıcı tarafından arayüz üzerinden manuel olarak seçilir. İlan haritasında yalnızca seçilen il ve ilçe gösterilir, açık adres gösterilmez.<br />İnternet sitesinde yakındaki ilanları görmek için tarayıcıdan konum izni verirseniz konumunuz yalnızca en yakın ili bulmak amacıyla tarayıcınızda kullanılır; koordinatlarınız Takasla’ya gönderilmez.
       </p>
 
       <section>
@@ -119,6 +119,7 @@ export default function GizlilikPolitikasiPage() {
         <li>Gönderici ve alıcı hesap bilgileri</li>
         <li>İlgili sohbet ve ilan bağlantısı</li>
         <li>Mesaj gönderim zamanı ve okundu durumu</li>
+        <li>Çevrimiçi durumu, son görülme zamanı ve “yazıyor” bilgisi (sohbet ettiğiniz kişilere gösterilir)</li>
       </ul>
 
       <p>
@@ -138,6 +139,8 @@ export default function GizlilikPolitikasiPage() {
         <li>Teklife konu edilen ürünler ve varsa nakit farkı bilgisi</li>
         <li>Teklifin güncel durumu (beklemede, kabul edildi, reddedildi, iptal edildi, tamamlandı)</li>
         <li>Teklif tarafları ve işlem zamanları</li>
+        <li>Teklif içinde gönderilen hazır sorular ve verilen cevaplar</li>
+        <li>“Aradıklarım” listesine eklediğiniz ürün adları ve şehir tercihi (uygun ilan yayınlandığında bildirim gönderebilmek için)</li>
         <li>TakasPara bakiyesi ve teklif işlem hareketleri</li>
       </ul>
 
@@ -269,7 +272,9 @@ export default function GizlilikPolitikasiPage() {
         <li>Analitik ve kullanım ölçüm hizmeti sağlayıcıları (Google / Firebase Analytics)</li>
         <li>Hata ve çökme raporlama hizmeti sağlayıcıları (Google / Firebase Crashlytics)</li>
         <li>Push bildirim altyapısı sağlayıcıları (Google FCM, Apple Push Notification service)</li>
-        <li>Uygulama içi satın alma doğrulama hizmeti sağlayıcıları</li>
+        <li>Uygulama içi satın alma doğrulama hizmeti sağlayıcıları (RevenueCat)</li>
+        <li>İlan konumunu gösteren harita görüntülerinin sağlayıcısı (Google; IP adresi ve görüntülenen harita bölgesi)</li>
+        <li>Yeni üyelik ve ilan bildirimlerinin Takasla yöneticisine iletildiği mesajlaşma altyapısı (Telegram; ad soyad, kullanıcı adı, il/ilçe ve ilan özeti)</li>
         <li>Kullanıcının tercih ettiği kimlik doğrulama hizmeti sağlayıcıları (Apple, Google)</li>
         <li>Hukuki zorunluluk halinde yetkili kamu kurum ve kuruluşları</li>
       </ul>
@@ -279,7 +284,7 @@ export default function GizlilikPolitikasiPage() {
       </section>
 
       <p>
-        Uygulamanın sunulması kapsamında bazı kişisel veriler, kullanılan bulut depolama, analitik, hata raporlama, bildirim ve e-posta doğrulama hizmetlerinin teknik niteliğine bağlı olarak yurt dışında bulunan veya yurt dışından hizmet sunan hizmet sağlayıcılar tarafından işlenebilir.<br />Yurt dışına kişisel veri aktarımları, yürürlükteki 6698 sayılı Kişisel Verilerin Korunması Kanunu’nun 9. maddesinde öngörülen şartlar ve uygulanabilir aktarım mekanizmaları çerçevesinde gerçekleştirilir.
+        Uygulamanın sunulması kapsamında bazı kişisel veriler, kullanılan bulut depolama, analitik, hata raporlama, bildirim, mesajlaşma, harita, satın alma doğrulama ve e-posta doğrulama hizmetlerinin teknik niteliğine bağlı olarak yurt dışında bulunan veya yurt dışından hizmet sunan hizmet sağlayıcılar tarafından işlenebilir.<br />Yurt dışına kişisel veri aktarımları, yürürlükteki 6698 sayılı Kişisel Verilerin Korunması Kanunu’nun 9. maddesinde öngörülen şartlar ve uygulanabilir aktarım mekanizmaları çerçevesinde gerçekleştirilir.
       </p>
 
       <section>

@@ -8,7 +8,7 @@ import { absoluteUrl } from "@/lib/site";
 export const metadata: Metadata = {
   title: "Takasla nasıl çalışır?",
   description:
-    "Takasla'da ilan verme, takas teklifi gönderme, TakasPara işlem bedeli ve takası tamamlama adımları. İlk teklif ücretsiz, teklifler 24 saat geçerli.",
+    "Takasla'da ilan verme, takas teklifi gönderme, TakasPara işlem bedeli ve takası tamamlama adımları. İlk takas ücretsiz, teklifler 3 gün geçerli.",
   alternates: { canonical: "/nasil-calisir" },
   openGraph: {
     title: "Takasla nasıl çalışır?",
@@ -39,7 +39,7 @@ const STEPS = [
   {
     id: "teklif",
     title: "Takas teklifi gönder",
-    text: "Beğendiğin ilana kendi ürünlerinden bir veya birkaçını seçerek teklif gönder. Karşı taraf tekliflerden yalnızca bir kısmını da kabul edebilir. Bekleyen teklifler 24 saat geçerlidir.",
+    text: "Beğendiğin ilana kendi ürünlerinden bir veya birkaçını seçerek teklif gönder. Karşı taraf tekliflerden yalnızca bir kısmını da kabul edebilir. Bekleyen teklifler 3 gün geçerlidir.",
     img: "/images/app/takasla-app-kategoriler.webp",
     alt: "Takasla uygulamasında kategori ve ürün seçimi ekranı",
   },

@@ -33,7 +33,7 @@ const TOC: TocItem[] = [
 
 export default function IptalVeIadeKosullariPage() {
   return (
-    <InfoLayout path="/iptal-ve-iade-kosullari" title="İptal, Cayma ve İade Koşulları" updated="29 Eylül 2026" toc={TOC}>
+    <InfoLayout path="/iptal-ve-iade-kosullari" title="İptal, Cayma ve İade Koşulları" updated="22 Aralık 2026" toc={TOC}>
       <div className="doc">
         <div>
         <p>
@@ -170,7 +170,7 @@ export default function IptalVeIadeKosullariPage() {
               <span>Teklif Kabulü:</span> Teklif kabul edilirse gönderen kullanıcının kullandığı 10 TP geri verilmez.
             </li>
             <li>
-              <span>Karşı Taraf Bedeli:</span> Teklif kabul edildiğinde karşı taraftan da ilgili 10 TP işlem bedeli alınır.
+              <span>Karşı Taraf Bedeli:</span> Teklif kabul edildiğinde karşı taraftan da ilgili 10 TP işlem bedeli alınır. Kabul eden kullanıcı ücretsiz ilk takas hakkını kullanıyorsa kendisinden bedel alınmaz.
             </li>
             <li>
               <span>Kabul Sonrası İptal:</span> Kabul edilmiş bir takas daha sonra taraflardan biri tarafından iptal edilirse hiçbir tarafa TakasPara iadesi yapılmaz.
@@ -179,7 +179,7 @@ export default function IptalVeIadeKosullariPage() {
               <span>Tamamlanan Takaslar:</span> Tamamlanmış takaslarda işlem bedelleri iade edilmez.
             </li>
             <li>
-              <span>İlk Ücretsiz Teklif:</span> İlk ücretsiz teklif kapsamında herhangi bir TakasPara tahsil edilmemişse iade konusu da oluşmaz.
+              <span>Ücretsiz İlk Takas:</span> Ücretsiz hak kullanıldığında TakasPara tahsil edilmediği için TakasPara iadesi de oluşmaz. Ücretsiz teklif reddedilir, geri çekilir veya süresi dolarsa ücretsiz hak kullanıcıya geri verilir.
             </li>
           </ul>
         </div>
@@ -230,7 +230,7 @@ export default function IptalVeIadeKosullariPage() {
           Takasla içindeki satın alma işlemleri bir uygulama mağazası üzerinden gerçekleştirildiyse ödeme ve geri ödeme işlemlerinin tamamı veya bir bölümü ilgili mağazanın prosedürlerine tabi olabilir.
         </p>
         <p>
-          Bu durumda kullanıcıdan iade talebini ilgili uygulama mağazasının iade kanalı üzerinden iletmesi istenebilir.
+          Bu durumda kullanıcıdan iade talebini ilgili uygulama mağazasının iade kanalı üzerinden iletmesi istenebilir. Mağaza tarafından iade edilen satın almalara ait TakasPara hesaptan geri alınır.
         </p>
       </section>
 

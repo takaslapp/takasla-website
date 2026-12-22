@@ -104,7 +104,7 @@ const FAQ_DATA: FaqCategory[] = [
       },
       {
         q: "Takas teklifine ne kadar sürede yanıt verilmesi gerekir?",
-        a: "Takas teklifleri 24 saat boyunca geçerlidir. Bu süre içerisinde kabul edilmeyen tekliflerin süresi dolar.",
+        a: "Takas teklifleri 3 gün boyunca geçerlidir. Bu süre içerisinde kabul edilmeyen tekliflerin süresi dolar.",
       },
       {
         q: "Gönderdiğim takas teklifini iptal edebilir miyim?",
@@ -124,8 +124,16 @@ const FAQ_DATA: FaqCategory[] = [
         a: "TakasPara, Takasla içerisindeki belirli işlemlerde kullanılan uygulama içi dijital kullanım hakkıdır. Nakit para veya elektronik para değildir ve uygulama dışında ödeme aracı olarak kullanılamaz.",
       },
       {
-        q: "İlk takas teklifim ücretli mi?",
-        a: "Hayır. Hesabının gönderdiği ilk takas teklifi ücretsizdir. Bu hak, teklif gönderildiği anda kullanılmış sayılır: teklif reddedilse, iptal edilse ya da süresi dolsa bile ücretsiz hak geri gelmez. Teklif kabul edilirse, kabul eden kişinin henüz kullanılmamış ilk ücretsiz hakkı varsa o kullanılır; yoksa kabul edenden 10 TP alınır.",
+        q: "Aradığım ürün yoksa ne yapabilirim?",
+        a: "Profil > Aradıklarım bölümüne ürünün adını yaz. Uygun bir ilan yayınlanınca sana bildirim göndeririz, dokununca ilan açılır. Keşfet'te arama yaptığında da tek dokunuşla ekleyebilirsin. İlan verirken \"Karşılığında ne istersin?\" alanına yazdığın ürünler için de aynı şekilde haber veririz.",
+      },
+      {
+        q: "Kabul etmeden önce ürün hakkında soru sorabilir miyim?",
+        a: "Teklif henüz yanıtlanmadıysa evet. Mesajlar > Takaslar bölümünde teklifi aç ve \"Ürün hakkında soru sor\"a dokun. Çizik var mı, sorunsuz çalışıyor mu, kutusu duruyor mu gibi hazır soruları seçersin, karşı taraf tek dokunuşla cevaplar. Cevap gelince bildirim alırsın. Teklif kabul edilince de sohbet açılır.",
+      },
+      {
+        q: "İlk takasım ücretsiz mi?",
+        a: "Evet. Ücretsiz hakkını teklif göndererek ya da sana gelen bir teklifi kabul ederek kullanabilirsin. Hakkın ancak teklif kabul edilince biter. Teklif reddedilirse, geri çekersen ya da süresi dolarsa hakkın geri gelir. Yanıt bekleyen ücretsiz bir teklifin varken yeni teklif için 10 TP gerekir.",
       },
       {
         q: "Normal bir takas teklifinde kaç TakasPara kullanılır?",
@@ -133,7 +141,7 @@ const FAQ_DATA: FaqCategory[] = [
       },
       {
         q: "Teklif kabul edilirse karşı taraftan da TakasPara alınır mı?",
-        a: "Evet. Teklif kabul edildiğinde, kabul eden kullanıcıdan da 10 TP işlem bedeli alınır.",
+        a: "Evet. Teklif kabul edildiğinde, kabul eden kullanıcıdan da 10 TP işlem bedeli alınır. Bu onun ilk takasıysa ücretsiz hakkını kullanabilir.",
       },
       {
         q: "Bekleyen teklif reddedilirse TakasPara geri gelir mi?",
@@ -144,7 +152,7 @@ const FAQ_DATA: FaqCategory[] = [
         a: "Evet. Teklif henüz kabul edilmemişse ve gönderen kullanıcı tarafından iptal edilirse 10 TP geri verilir.",
       },
       {
-        q: "Teklifin 24 saatlik süresi dolarsa ne olur?",
+        q: "Teklifin 3 günlük süresi dolarsa ne olur?",
         a: "Bekleyen teklif süresi dolarsa teklif iptal edilir ve ücretli teklif için gönderenden alınmış olan 10 TP geri verilir.",
       },
       {
