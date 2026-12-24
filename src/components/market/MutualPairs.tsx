@@ -1,14 +1,14 @@
 import Link from "next/link";
-import Image from "next/image";
 import type { Listing } from "@/lib/listings";
 import { listingPath, parseLocation } from "@/lib/taxonomy";
+import CardImage from "./CardImage";
 
 function Side({ listing }: { listing: Listing }) {
   const { city, district } = parseLocation(listing.location);
   return (
     <Link href={listingPath(listing)} className="group flex min-w-0 flex-1 flex-col">
       <span className="relative block aspect-square overflow-hidden bg-surface">
-        <Image
+        <CardImage
           src={listing.imageUrl!}
           alt={listing.title}
           fill

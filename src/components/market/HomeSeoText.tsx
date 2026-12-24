@@ -18,17 +18,19 @@ const L = ({ href, children }: { href: string; children: React.ReactNode }) => (
  * Ana sayfa alt bilgi metni. Hedef aramalar: eşya takası, takas sitesi, takas uygulaması,
  * takas ilanları, ücretsiz takas sitesi, ikinci el eşya takası, değiş tokuş, kıyafet/oyuncak/televizyon takas, telefon/iPhone takas, takas nasıl yapılır, Takasla nedir.
  * Metin kullanıcıya gerçekten bilgi verecek şekilde yazıldı; anahtar kelime doldurulmadı.
+ * Mobilde sabit yükseklikte bir kutuda kayar; metnin tamamı HTML'de ve görünür kalır.
  */
 export default function HomeSeoText({ cities, posts }: Props) {
   return (
     <section
       aria-labelledby="takas-sitesi"
-      className="mx-auto mt-16 max-w-6xl border-t border-line px-4 pt-10 text-[14px] leading-relaxed text-muted"
+      className="mx-auto mt-10 max-w-6xl border-t border-line px-4 pt-6 text-[13px] leading-relaxed text-muted sm:mt-16 sm:pt-10 sm:text-[14px]"
     >
       <h2 id="takas-sitesi" className="text-lg font-semibold text-ink">
         Eşya takası sitesi ve takas uygulaması: Takasla
       </h2>
-      <p className="mt-3 max-w-4xl">
+      <div className="mt-3 max-h-64 overflow-y-auto rounded-lg border border-line p-3 [scrollbar-width:thin] sm:max-h-none sm:overflow-visible sm:border-0 sm:p-0">
+      <p className="max-w-4xl">
         Evinde kullanmadığın bir telefon, oyun konsolu, bebek arabası ya da hiç giyilmemiş bir mont mu var? Satmakla
         uğraşmak yerine onu ihtiyacın olan bir ürünle değiştirebilirsin. Takasla, kullanıcıların eşyalarını para
         ödemeden birbirleriyle takas ettiği bir <strong className="font-medium text-ink">eşya takası sitesi</strong> ve
@@ -37,7 +39,7 @@ export default function HomeSeoText({ cities, posts }: Props) {
         İkinci el eşya takasında fiyat değil, iki tarafın neye ihtiyacı olduğu konuşulur.
       </p>
 
-      <div className="mt-8 grid gap-x-12 gap-y-8 md:grid-cols-2">
+      <div className="mt-5 grid gap-x-12 gap-y-5 sm:mt-8 sm:gap-y-8 md:grid-cols-2">
         <div>
           <h3 className="font-semibold text-ink">Takasla nedir?</h3>
           <p className="mt-2">
@@ -117,6 +119,7 @@ export default function HomeSeoText({ cities, posts }: Props) {
             .
           </p>
         </div>
+      </div>
       </div>
     </section>
   );

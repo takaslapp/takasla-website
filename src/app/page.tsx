@@ -13,14 +13,27 @@ import HomeSeoText from "@/components/market/HomeSeoText";
 import SwapExampleBand from "@/components/market/SwapExampleBand";
 import MutualPairs from "@/components/market/MutualPairs";
 import ListingRow from "@/components/market/ListingRow";
+import type { CardListing } from "@/components/market/ListingCard";
 import { mutualPairs } from "@/lib/mutual-pairs";
 import { getTopicListings, getWantingCounts } from "@/lib/takas-data";
 import { matchesTopic, TAKAS_TOPICS, topicBySlug } from "@/lib/takas-topics";
-import { getAllListings, getBanners, getFacets, toSummary } from "@/lib/listings";
+import { getAllListings, getBanners, getFacets, type Listing } from "@/lib/listings";
 import { categorySlug, isOpenToAnyOffer } from "@/lib/taxonomy";
 import { getAllPostsAsync } from "@/data/blog-posts";
 
 export const revalidate = 60;
+
+/** Tarayıcıya yalnızca kartta görünen alanlar gider. */
+const toCard = (l: Listing): CardListing => ({
+  listingNo: l.listingNo,
+  title: l.title,
+  imageUrl: l.imageUrl,
+  location: l.location,
+  conditionName: l.conditionName,
+  wantedItem: l.wantedItem,
+  publishedAt: null,
+  createdAt: null,
+});
 
 export const metadata: Metadata = {
   title: { absolute: "Eşya Takası Sitesi ve Takas Uygulaması | Takasla" },
@@ -74,22 +87,6 @@ export default async function Home() {
 
   const newest = take(all, 12);
 
-  // Tanıtım bandındaki örnek: önce elle seçilen ilan (Luxell fırın → robot süpürge); yayından
-  // kalkarsa fotoğraflı, karşılığında belirli bir ürün isteyen, kısa başlıklı başka bir ilan.
-  const HERO_LISTING_NO = 60868612;
-  const heroSample =
-    withImage.find((l) => l.listingNo === HERO_LISTING_NO && !used.has(l.listingNo)) ??
-    withImage.find(
-      (l) =>
-        !used.has(l.listingNo) &&
-        l.wantedItem &&
-        !isOpenToAnyOffer(l.wantedItem) &&
-        l.wantedItem.length <= 40 &&
-        l.title.length <= 40,
-    ) ??
-    null;
-  if (heroSample) used.add(heroSample.listingNo);
-
   // Birbirinin istediğini veren ilanlar. "Son eklenenler"deki bir ilan burada da görünebilir: konu ikisinin ilişkisi.
   const pairs = mutualPairs(all, 4);
   pairs.flat().forEach((l) => used.add(l.listingNo));
@@ -109,7 +106,7 @@ export default async function Home() {
 
   const openCandidates = withImage.filter((l) => !used.has(l.listingNo) && isOpenToAnyOffer(l.wantedItem));
   // 4'ten az ilan varsa şerit gösterilmez; ilanlar diğer bölümlerde kalır.
-  const openToAnyOffer = openCandidates.length >= 4 ? take(openCandidates, 24).map(toSummary) : [];
+  const openToAnyOffer = openCandidates.length >= 4 ? take(openCandidates, 24).map(toCard) : [];
 
   // Ana sayfada elektronik baskın kalmasın: sana özel seçim, kategorilerden dengeli bir havuz
   const perCategory = new Map<string, typeof withImage>();
@@ -120,13 +117,13 @@ export default async function Home() {
     if (list.length < 6) list.push(l);
     perCategory.set(k, list);
   }
-  const balancedPool = take([...perCategory.values()].flat()).map(toSummary);
+  const balancedPool = take([...perCategory.values()].flat()).map(toCard);
 
   // İlanı olan, elektronik dışındaki iki kategori için ayrı şerit
   const categoryRows = facets.categories
     .filter((c) => c.count >= 4)
     .slice(1, 3)
-    .map((c) => ({ ...c, items: take(withImage.filter((l) => l.category && categorySlug(l.category) === c.slug)).map(toSummary) }))
+    .map((c) => ({ ...c, items: take(withImage.filter((l) => l.category && categorySlug(l.category) === c.slug)).map(toCard) }))
     .filter((c) => c.items.length >= 4);
 
   const cityCounts = Object.fromEntries(facets.cities.map((c) => [c.name, c.count]));
@@ -159,7 +156,7 @@ export default async function Home() {
           </div>
         </section>
 
-        <SwapExampleBand sample={heroSample} />
+        <SwapExampleBand />
 
         <MutualPairs pairs={pairs} />
 
@@ -238,8 +235,8 @@ export default async function Home() {
                 Tüm rehberler
               </Link>
             </div>
-            <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-              {posts.slice(0, 6).map((p) => (
+            <div className="grid gap-5 sm:grid-cols-3">
+              {posts.slice(0, 3).map((p) => (
                 <BlogCard key={p.slug} post={p} />
               ))}
             </div>
