@@ -95,7 +95,7 @@ const NOTE_LINK = "text-white/85 underline underline-offset-2 hover:text-white";
 export default function Footer({ className = "" }: FooterProps = {}) {
   return (
     <footer className={`mt-6 text-sm text-white sm:px-3 sm:pb-3 ${className}`}>
-      <div className="rounded-t-[28px] bg-[#03291f] [&_:focus-visible]:outline-brand sm:rounded-[36px]">
+      <div className="rounded-t-[28px] bg-[#03291f] [&_:focus-visible]:outline-brand! sm:rounded-[36px]">
         <div className="mx-auto max-w-6xl px-5 pb-24 pt-10 sm:px-8 sm:pb-8 lg:px-12 lg:pt-14">
           <div className="grid grid-cols-[minmax(0,1fr)] gap-10 pb-10 lg:grid-cols-[minmax(0,1fr)_auto] lg:gap-16 lg:pb-12">
             <div>

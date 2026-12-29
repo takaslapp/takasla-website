@@ -3,7 +3,7 @@ import { TAKAS_TOPICS } from "@/lib/takas-topics";
 /** "Bende … var, … istiyorum" formu. JavaScript gerektirmez. */
 export default function SwapForm({ have = "", want = "" }: { have?: string; want?: string }) {
   const input =
-    "mt-1 h-12 w-full min-w-0 rounded-lg border border-line bg-white px-3 text-base outline-none placeholder:text-muted focus:border-ink";
+    "mt-1 h-12 w-full min-w-0 rounded-lg border border-line bg-white px-3 text-base outline-none! placeholder:text-muted focus:border-ink";
   return (
     <form action="/eslestir" method="get" className="grid gap-3 sm:grid-cols-[1fr_auto_1fr_auto] sm:items-end">
       <label className="min-w-0 text-sm font-medium">

@@ -242,7 +242,7 @@ export default function LocationPicker({ cities, districts }: { cities: PickerCi
                 onChange={(e) => setQuery(e.target.value)}
                 placeholder="İl veya ilçe ara"
                 autoComplete="off"
-                className="h-11 w-full rounded-lg border border-line bg-surface pl-10 pr-3 text-[16px] outline-none placeholder:text-muted focus:border-ink focus:bg-white"
+                className="h-11 w-full rounded-lg border border-line bg-surface pl-10 pr-3 text-[16px] outline-none! placeholder:text-muted focus:border-ink focus:bg-white"
               />
             </div>
           </div>

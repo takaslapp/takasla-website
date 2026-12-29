@@ -74,7 +74,7 @@ export default function BlogFilter({ targetId, topics }: { targetId: string; top
             apply(e.target.value, cat);
           }}
           placeholder="Ör. telefon, PS5, değer belirleme"
-          className="h-11 w-full rounded-lg border border-line bg-white pl-10 pr-3 text-base outline-none placeholder:text-muted focus:border-ink sm:text-[15px]"
+          className="h-11 w-full rounded-lg border border-line bg-white pl-10 pr-3 text-base outline-none! placeholder:text-muted focus:border-ink sm:text-[15px]"
         />
       </div>
       {topics.length > 1 && (

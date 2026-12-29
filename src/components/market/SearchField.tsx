@@ -110,7 +110,7 @@ export default function SearchField({ defaultValue = "" }: { defaultValue?: stri
           }
         }}
         placeholder={focused ? "Ne takaslamak istiyorsun?" : ""}
-        className="h-10 w-full min-w-0 rounded-l-lg border border-r-0 border-line bg-surface px-3 text-base outline-none placeholder:text-muted focus:border-ink focus:bg-white focus-visible:outline-none sm:text-sm"
+        className="h-10 w-full min-w-0 rounded-l-lg border border-r-0 border-line bg-surface px-3 text-base outline-none! placeholder:text-muted focus:border-ink focus:bg-white focus-visible:outline-none sm:text-sm"
       />
       {show && (
         <span

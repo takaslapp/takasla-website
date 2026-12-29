@@ -55,7 +55,7 @@ export default function FaqSearch({ targetId }: { targetId: string }) {
           type="search"
           placeholder="Sorularda ara: TakasPara, teklif, hesap silme…"
           onChange={(e) => onInput(e.target.value)}
-          className="h-11 w-full rounded-lg border border-line bg-white pl-10 pr-3 text-[15px] outline-none placeholder:text-muted focus:border-ink"
+          className="h-11 w-full rounded-lg border border-line bg-white pl-10 pr-3 text-[15px] outline-none! placeholder:text-muted focus:border-ink"
         />
       </div>
       {empty && (

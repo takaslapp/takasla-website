@@ -54,7 +54,7 @@ export default function NewsletterForm() {
           autoComplete="email"
           inputMode="email"
           placeholder="E-posta adresin"
-          className="h-11 min-w-0 flex-1 bg-transparent px-3 text-base text-ink placeholder:text-muted focus:outline-none"
+          className="h-11 min-w-0 flex-1 bg-transparent px-3 text-base text-ink placeholder:text-muted outline-none!"
         />
         <button type="submit" disabled={state === "sending"} className="h-11 shrink-0 rounded-full bg-brand px-5 text-sm font-semibold text-brand-ink hover:brightness-95 disabled:opacity-60 sm:px-7">
           {state === "sending" ? "Gönderiliyor" : "Kaydol"}

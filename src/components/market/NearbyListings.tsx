@@ -85,7 +85,7 @@ function CitySelect({
       <select
         value={value}
         onChange={(e) => e.target.value && onChange(e.target.value)}
-        className="h-10 w-full appearance-none rounded-lg border border-line bg-white pl-3 pr-8 text-sm font-medium hover:border-ink focus:border-ink focus:outline-none"
+        className="h-10 w-full appearance-none rounded-lg border border-line bg-white pl-3 pr-8 text-sm font-medium hover:border-ink focus:border-ink outline-none!"
       >
         <option value="">{label}</option>
         {withListings.length > 0 && (
