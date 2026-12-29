@@ -21,7 +21,7 @@ export default function BannerStrip({ banners }: { banners: Banner[] }) {
               alt={b.title || "Takasla kampanya"}
               fill
               sizes={single ? "(min-width: 1152px) 1120px, 100vw" : "(min-width: 1024px) 560px, 92vw"}
-              quality={90}
+              quality={80}
               priority={i < 2}
               className="object-cover"
             />

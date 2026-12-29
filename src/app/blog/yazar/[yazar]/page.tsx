@@ -48,7 +48,9 @@ export default async function AuthorPage({ params }: { params: Params }) {
       jobTitle: author.role,
       description: author.bio,
       url: absoluteUrl(path),
+      ...(author.avatar ? { image: absoluteUrl(author.avatar) } : {}),
       worksFor: { "@id": absoluteUrl("/#organization") },
+      ...(author.awards?.length ? { award: author.awards } : {}),
       ...(author.sameAs?.length ? { sameAs: author.sameAs } : {}),
     },
   };

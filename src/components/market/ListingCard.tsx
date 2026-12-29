@@ -20,6 +20,8 @@ export interface CardListing {
 }
 
 const IMAGE_SIZES = "(min-width: 1024px) 230px, (min-width: 640px) 30vw, 46vw";
+/** Küçük kartta yeterli; eski AVIF görsellerle aynı netlikte (ölçüldü). */
+const IMAGE_QUALITY = 65;
 const IMAGE_CLASS = "object-cover transition-transform duration-300 group-hover:scale-[1.03]";
 
 export default function ListingCard({ listing, priority = false }: { listing: CardListing; priority?: boolean }) {
@@ -36,9 +38,9 @@ export default function ListingCard({ listing, priority = false }: { listing: Ca
         <div className="relative aspect-square overflow-hidden bg-surface">
           {listing.imageUrl && priority ? (
             // İlk kartlar next/image ile kalır: önceden yükleme (preload) yalnızca onda var.
-            <Image src={listing.imageUrl} alt={listing.title} fill sizes={IMAGE_SIZES} priority className={IMAGE_CLASS} />
+            <Image src={listing.imageUrl} alt={listing.title} fill sizes={IMAGE_SIZES} quality={IMAGE_QUALITY} priority className={IMAGE_CLASS} />
           ) : listing.imageUrl ? (
-            <CardImage src={listing.imageUrl} alt={listing.title} fill sizes={IMAGE_SIZES} className={IMAGE_CLASS} />
+            <CardImage src={listing.imageUrl} alt={listing.title} fill sizes={IMAGE_SIZES} quality={IMAGE_QUALITY} className={IMAGE_CLASS} />
           ) : (
             <div className="flex h-full items-center justify-center text-xs text-muted">Fotoğraf yok</div>
           )}

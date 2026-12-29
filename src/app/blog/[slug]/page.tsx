@@ -147,6 +147,7 @@ export default async function BlogPostDetailPage({ params }: PageProps) {
       name: post.author.name,
       jobTitle: post.author.role,
       url: absoluteUrl(authorUrl),
+      ...(post.author.avatar ? { image: absoluteUrl(post.author.avatar) } : {}),
       worksFor: { "@id": absoluteUrl("/#organization") },
     },
     publisher: {
