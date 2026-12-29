@@ -23,7 +23,7 @@ function rateLimited(ip: string): boolean {
 const reply = (status: number, mesaj: string) =>
   NextResponse.json({ ok: status === 200, mesaj }, { status, headers: { "Cache-Control": "no-store" } });
 
-const SUCCESS = "E-postanı kontrol et: gönderdiğimiz bağlantıyla kaydını onayla. Birkaç dakikada gelmezse gereksiz kutusuna bak.";
+const SUCCESS = "E-postanı kontrol et: gönderdiğimiz bağlantıyla kaydını onayla. Gelen kutunda yoksa Tanıtımlar ve gereksiz klasörlerine bak.";
 
 export async function POST(req: NextRequest) {
   if (req.headers.get("sec-fetch-site") && req.headers.get("sec-fetch-site") !== "same-origin") return reply(403, "İstek reddedildi.");

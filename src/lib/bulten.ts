@@ -147,10 +147,9 @@ export async function subscribe(email: string, source: string): Promise<"ok" | "
   if (!row) throw new Error("newsletter_subscribe boş döndü");
   if (!row.should_send) return "ok";
 
-  const unsubscribeToken = createToken("ayril", row.id);
   const { text, html } = confirmationEmail(
     absoluteUrl(`/bulten/onay?t=${createToken("onay", row.id)}`),
-    absoluteUrl(`/bulten/ayril?t=${unsubscribeToken}`),
+    absoluteUrl(`/bulten/ayril?t=${createToken("ayril", row.id)}`),
   );
   const sent = await resend("POST", "/emails", {
     from: process.env.BULTEN_FROM || "Takasla <bulten@takaslapp.com>",
@@ -159,10 +158,7 @@ export async function subscribe(email: string, source: string): Promise<"ok" | "
     subject: "Takasla bülten kaydını onayla",
     text,
     html,
-    headers: {
-      "List-Unsubscribe": `<${absoluteUrl(`/api/bulten/ayril?t=${unsubscribeToken}`)}>`,
-      "List-Unsubscribe-Post": "List-Unsubscribe=One-Click",
-    },
+    // List-Unsubscribe başlığı bilerek yok: tek kişiye giden onay e-postası toplu gönderi sayılmasın.
   });
   if (sent) return "ok";
   await rpc("newsletter_send_failed", { p_id: row.id }).catch(() => {});
