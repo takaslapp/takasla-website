@@ -11,6 +11,7 @@ import Footer from "@/components/Footer";
 import BlogCard from "@/components/blog/BlogCard";
 import HomeSeoText from "@/components/market/HomeSeoText";
 import SwapExampleBand from "@/components/market/SwapExampleBand";
+import AppDownloadBand from "@/components/market/AppDownloadBand";
 import MutualPairs from "@/components/market/MutualPairs";
 import ListingRow from "@/components/market/ListingRow";
 import type { CardListing } from "@/components/market/ListingCard";
@@ -197,6 +198,8 @@ export default async function Home() {
         )}
 
         <CategoryTiles tiles={tiles} />
+
+        <AppDownloadBand />
 
         {openToAnyOffer.length >= 4 && (
           <ShuffledRow
