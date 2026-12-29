@@ -42,7 +42,7 @@ export function GooglePlayBadge({ height = 40, source, campaign }: { height?: nu
 /** App Store ve Google Play rozetleri yan yana. */
 export function StoreBadges({ height = 40, className = "" }: { height?: number; className?: string }) {
   return (
-    <div className={`flex flex-wrap items-center gap-2.5 ${className}`}>
+    <div className={`flex-wrap items-center gap-2.5 ${className || "flex"}`}>
       <AppStoreBadge height={height} />
       <GooglePlayBadge height={height} />
     </div>

@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import InfoLayout from "@/components/info/InfoLayout";
 import { StoreBadges } from "@/components/market/StoreBadges";
-import { absoluteUrl, CONTACT_EMAIL } from "@/lib/site";
+import { absoluteUrl, CONTACT_EMAIL, SHARE_IMAGE } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Hakkımızda",
@@ -10,6 +10,7 @@ export const metadata: Metadata = {
     "Takasla, kullanmadığın eşyayı para ödemeden başka bir eşyayla takas etmeni sağlayan ilan platformudur. Nasıl çalıştığımızı, ilkelerimizi ve ekibimizi tanı.",
   alternates: { canonical: "/hakkimizda" },
   openGraph: {
+    images: [SHARE_IMAGE],
     title: "Takasla hakkında",
     description: "Para yerine eşya: Takasla'nın neden kurulduğu ve nasıl çalıştığı.",
     url: absoluteUrl("/hakkimizda"),

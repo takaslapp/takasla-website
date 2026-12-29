@@ -12,7 +12,7 @@ import Footer from "@/components/Footer";
 import { GOOGLE_TOPICS, HIDDEN_FROM_GOOGLE } from "@/lib/google-index";
 import { topicSummary } from "@/lib/swap-summary";
 import { getListings } from "@/lib/listings";
-import { absoluteUrl } from "@/lib/site";
+import { absoluteUrl, SHARE_IMAGE } from "@/lib/site";
 import { listingPath, parseLocation, slugify } from "@/lib/taxonomy";
 import { TAKAS_TOPICS, topicBySlug } from "@/lib/takas-topics";
 import { getTopicCounts, getTopicListings } from "@/lib/takas-data";
@@ -52,7 +52,7 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
     alternates: { canonical: `/takas/${t.slug}` },
     // Bu ürüne ait yayında ilan yoksa sayfa dizine eklenmez (ince içerik olmasın).
     robots: own.length === 0 ? { index: false, follow: true } : GOOGLE_TOPICS.has(t.slug) ? undefined : HIDDEN_FROM_GOOGLE,
-    openGraph: { title: t.title, description: t.description, url: `/takas/${t.slug}` },
+    openGraph: { title: t.title, description: t.description, url: `/takas/${t.slug}`, images: [SHARE_IMAGE] },
   };
 }
 

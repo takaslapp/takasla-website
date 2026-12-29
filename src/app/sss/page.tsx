@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import InfoLayout from "@/components/info/InfoLayout";
 import FaqQuickLinks from "@/components/info/FaqQuickLinks";
 import FaqSearch from "@/components/info/FaqSearch";
-import { absoluteUrl } from "@/lib/site";
+import { absoluteUrl, SHARE_IMAGE } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Sıkça Sorulan Sorular",
@@ -27,7 +27,7 @@ export const metadata: Metadata = {
     type: "website",
     locale: "tr_TR",
     siteName: "Takasla",
-    images: [{ url: "/images/takasla-icon.jpg", width: 1024, height: 1024, alt: "Takasla" }],
+    images: [SHARE_IMAGE],
   },
 };
 

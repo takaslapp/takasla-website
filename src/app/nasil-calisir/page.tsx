@@ -3,7 +3,7 @@ import Link from "next/link";
 import { FEE_FLOWS } from "@/lib/fees";
 import InfoLayout from "@/components/info/InfoLayout";
 import { StoreBadges } from "@/components/market/StoreBadges";
-import { absoluteUrl } from "@/lib/site";
+import { absoluteUrl, SHARE_IMAGE } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Takasla nasıl çalışır?",
@@ -17,7 +17,7 @@ export const metadata: Metadata = {
     type: "website",
     locale: "tr_TR",
     siteName: "Takasla",
-    images: [{ url: "/images/app/takasla-app-kesfet.webp", alt: "Takasla uygulaması" }],
+    images: [SHARE_IMAGE],
   },
 };
 

@@ -1,6 +1,6 @@
 "use client";
 
-import { useSyncExternalStore } from "react";
+import { useCallback, useSyncExternalStore } from "react";
 import Link from "next/link";
 import Script from "next/script";
 
@@ -31,6 +31,18 @@ export default function CookieBanner({ gaId }: { gaId?: string }) {
   const consent: Consent = stored === "unknown" || stored === "none" ? null : stored;
   const ready = stored !== "unknown";
 
+  // Bandın yüksekliği: altta sabit duran "Teklif ver" çubuğu bandın üstünde dursun.
+  const measure = useCallback((el: HTMLElement | null) => {
+    if (!el) return;
+    const root = document.documentElement.style;
+    const observer = new ResizeObserver(() => root.setProperty("--cerez-bandi", `${el.offsetHeight}px`));
+    observer.observe(el);
+    return () => {
+      observer.disconnect();
+      root.removeProperty("--cerez-bandi");
+    };
+  }, []);
+
   const choose = (v: Exclude<Consent, null>) => {
     try {
       localStorage.setItem(KEY, v);
@@ -54,6 +66,7 @@ export default function CookieBanner({ gaId }: { gaId?: string }) {
 
       {ready && consent === null && (
         <aside
+          ref={measure}
           aria-label="Çerez tercihleri"
           className="fixed inset-x-0 bottom-0 z-50 border-t border-line bg-white pb-[env(safe-area-inset-bottom,0px)]"
         >

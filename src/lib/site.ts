@@ -19,6 +19,14 @@ export const CONTACT_EMAIL = "destek@takaslapp.com";
 export const LINKEDIN_URL = "https://www.linkedin.com/company/takaslapp";
 export const CRUNCHBASE_URL = "https://www.crunchbase.com/organization/takasla";
 
+/** Bağlantı paylaşıldığında (WhatsApp, Instagram, X…) görünen geniş görsel. */
+export const SHARE_IMAGE = {
+  url: "/images/takasla-paylasim.jpg",
+  width: 1200,
+  height: 630,
+  alt: "Takasla: Sende ne var? Kullanmadığını ver, ihtiyacın olanı al.",
+};
+
 export function absoluteUrl(path: string): string {
   return `${SITE_URL}${path.startsWith("/") ? "" : "/"}${path}`;
 }

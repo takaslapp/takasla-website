@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import InfoLayout from "@/components/info/InfoLayout";
-import { absoluteUrl, CONTACT_EMAIL } from "@/lib/site";
+import { absoluteUrl, CONTACT_EMAIL, SHARE_IMAGE } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Kariyer",
@@ -9,6 +9,7 @@ export const metadata: Metadata = {
     "Takasla'da çalışmak: küçük bir ekip, gerçek kullanıcılar ve sahiplenilen işler. Açık pozisyonlar ve genel başvuru hakkında bilgi.",
   alternates: { canonical: "/kariyer" },
   openGraph: {
+    images: [SHARE_IMAGE],
     title: "Takasla'da kariyer",
     description: "Açık pozisyonlar ve genel başvuru.",
     url: absoluteUrl("/kariyer"),

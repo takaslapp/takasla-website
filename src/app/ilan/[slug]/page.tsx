@@ -8,6 +8,7 @@ import ListingRow from "@/components/market/ListingRow";
 import { StoreBadges } from "@/components/market/StoreBadges";
 import ListingSlider from "@/components/listing/ListingSlider";
 import ListingShareActions from "@/components/listing/ListingShareActions";
+import OfferButton from "@/components/listing/OfferButton";
 import OfferBar from "@/components/listing/OfferBar";
 import CopyListingNo from "@/components/listing/CopyListingNo";
 import Footer from "@/components/Footer";
@@ -244,7 +245,14 @@ export default async function IlanPage({ params }: { params: Params }) {
                 Teklif göndermek ve takasçıyla yazışmak için ilanı Takasla uygulamasında aç.
               </p>
               <div className="mt-3">
-                <StoreBadges height={44} />
+                <OfferButton
+                  listingNo={l.listingNo}
+                  place="kutu"
+                  className="flex h-12 items-center justify-center rounded-lg bg-brand px-6 text-base font-semibold text-brand-ink hover:brightness-95 lg:hidden"
+                >
+                  Uygulamada teklif ver
+                </OfferButton>
+                <StoreBadges height={44} className="hidden lg:flex" />
               </div>
             </div>
 

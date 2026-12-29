@@ -91,6 +91,8 @@ export default function AppBanner() {
         <a
           href={href}
           rel="noopener"
+          data-olay="uygulamada_ac"
+          data-yer="bant"
           className="inline-flex h-9 shrink-0 items-center rounded-full bg-ink px-4 text-sm font-semibold text-white"
         >
           {platform === "android" ? "Aç" : "Uygulamayı aç"}

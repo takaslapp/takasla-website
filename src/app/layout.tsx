@@ -1,8 +1,9 @@
 import type { Metadata, Viewport } from "next";
 import { Rubik } from "next/font/google";
 import CookieBanner from "@/components/CookieBanner";
+import ClickTracking from "@/components/ClickTracking";
 import AppBanner from "@/components/AppBanner";
-import { APP_STORE_URL, CRUNCHBASE_URL, LINKEDIN_URL, PLAY_STORE_URL } from "@/lib/site";
+import { APP_STORE_URL, CRUNCHBASE_URL, LINKEDIN_URL, PLAY_STORE_URL, SHARE_IMAGE } from "@/lib/site";
 import "./globals.css";
 
 // latin-ext: Türkçe karakterler (ğ, ş, ı, İ) aynı fontla çizilsin
@@ -46,14 +47,7 @@ export const metadata: Metadata = {
     title: "Eşya Takası Sitesi ve Takas Uygulaması | Takasla",
     description:
       "Kullanmadığın eşyaları ilana koy, aradığın ürünleri keşfet ve yeni bir şey satın almadan güvenle takas yap.",
-    images: [
-      {
-        url: "/images/takasla-icon.jpg",
-        width: 1024,
-        height: 1024,
-        alt: "Takasla",
-      },
-    ],
+    images: [SHARE_IMAGE],
   },
   twitter: {
     card: "summary_large_image",
@@ -62,7 +56,7 @@ export const metadata: Metadata = {
       "Kullanmadığın eşyaları ilana koy, aradığın ürünleri keşfet ve yeni bir şey satın almadan güvenle takas yap.",
     site: "@takaslapp",
     creator: "@takaslapp",
-    images: ["/images/takasla-icon.jpg"],
+    images: [SHARE_IMAGE.url],
   },
   robots: {
     index: true,
@@ -161,6 +155,7 @@ export default function RootLayout({
       <body className="bg-white text-ink antialiased overflow-x-clip font-sans">
         {children}
         <CookieBanner gaId={GA_MEASUREMENT_ID} />
+        <ClickTracking />
         <AppBanner />
       </body>
     </html>

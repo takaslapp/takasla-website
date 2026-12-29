@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import InfoLayout from "@/components/info/InfoLayout";
 import { InstagramIcon, LinkedInIcon, XIcon } from "@/components/market/StoreBadges";
-import { absoluteUrl, CONTACT_EMAIL, CRUNCHBASE_URL, LINKEDIN_URL } from "@/lib/site";
+import { absoluteUrl, CONTACT_EMAIL, CRUNCHBASE_URL, LINKEDIN_URL, SHARE_IMAGE } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "İletişim",
@@ -10,6 +10,7 @@ export const metadata: Metadata = {
     "Takasla destek, hesap, KVKK başvurusu, ilan şikâyeti ve iş birliği talepleri için iletişim kanalları. Sorunu doğru kanala ileterek daha hızlı yanıt al.",
   alternates: { canonical: "/iletisim" },
   openGraph: {
+    images: [SHARE_IMAGE],
     title: "Takasla iletişim",
     description: "Destek, KVKK başvuruları ve iş birliği için Takasla iletişim kanalları.",
     url: absoluteUrl("/iletisim"),

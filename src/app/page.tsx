@@ -19,6 +19,7 @@ import { mutualPairs } from "@/lib/mutual-pairs";
 import { getTopicListings, getWantingCounts } from "@/lib/takas-data";
 import { matchesTopic, TAKAS_TOPICS, topicBySlug } from "@/lib/takas-topics";
 import { getAllListings, getBanners, getFacets, type Listing } from "@/lib/listings";
+import { SHARE_IMAGE } from "@/lib/site";
 import { categorySlug, isOpenToAnyOffer } from "@/lib/taxonomy";
 import { getAllPostsAsync } from "@/data/blog-posts";
 
@@ -47,7 +48,7 @@ export const metadata: Metadata = {
     type: "website",
     siteName: "Takasla",
     locale: "tr_TR",
-    images: [{ url: "/images/takasla-icon.jpg", width: 1024, height: 1024, alt: "Takasla" }],
+    images: [SHARE_IMAGE],
   },
   alternates: { canonical: "/" },
 };
