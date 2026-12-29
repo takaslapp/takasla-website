@@ -10,6 +10,8 @@ const nextConfig: NextConfig = {
   },
   images: {
     formats: ["image/avif", "image/webp"],
+    // 90 yalnızca bannerlarda kullanılır (düz renk ve kalın yazı 75'te bulanıklaşıyor)
+    qualities: [75, 90],
     minimumCacheTTL: 31536000,
     remotePatterns: [
       {
