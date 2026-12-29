@@ -57,10 +57,13 @@ export default function CookieBanner({ gaId }: { gaId?: string }) {
           aria-label="Çerez tercihleri"
           className="fixed inset-x-0 bottom-0 z-50 border-t border-line bg-white pb-[env(safe-area-inset-bottom,0px)]"
         >
-          <div className="mx-auto flex max-w-6xl flex-col gap-3 px-4 py-3 text-sm sm:flex-row sm:items-center sm:justify-between">
+          <div className="mx-auto flex max-w-6xl flex-col gap-2 px-4 py-2.5 text-[13px] sm:gap-3 sm:py-3 sm:text-sm sm:flex-row sm:items-center sm:justify-between">
             <p className="text-muted">
-              Siteyi çalıştırmak için gerekli çerezleri, izin verirsen de ziyaret istatistikleri için analiz çerezlerini
-              kullanıyoruz.{" "}
+              <span className="sm:hidden">İstatistik için analiz çerezi kullanalım mı?</span>
+              <span className="hidden sm:inline">
+                Siteyi çalıştırmak için gerekli çerezleri, izin verirsen de ziyaret istatistikleri için analiz
+                çerezlerini kullanıyoruz.
+              </span>{" "}
               <Link href="/cerez-politikasi" className="text-link underline">
                 Çerez politikası
               </Link>
@@ -69,14 +72,14 @@ export default function CookieBanner({ gaId }: { gaId?: string }) {
               <button
                 type="button"
                 onClick={() => choose("necessary")}
-                className="h-9 rounded-lg border border-line px-3 font-medium hover:border-ink"
+                className="h-9 flex-1 whitespace-nowrap rounded-lg border border-line px-3 font-medium hover:border-ink"
               >
                 Yalnızca gerekli
               </button>
               <button
                 type="button"
                 onClick={() => choose("all")}
-                className="h-9 rounded-lg bg-ink px-3 font-medium text-white hover:bg-black"
+                className="h-9 flex-1 whitespace-nowrap rounded-lg bg-ink px-3 font-medium text-white hover:bg-black"
               >
                 Kabul et
               </button>

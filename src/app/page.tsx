@@ -140,7 +140,7 @@ export default async function Home() {
 
         <NearbyListings cityCounts={cityCounts} />
 
-        <section className="mx-auto max-w-6xl px-4 pt-10">
+        <section className="mx-auto max-w-6xl px-4 pt-7 sm:pt-10">
           <div className="mb-4 flex items-end justify-between gap-4">
             <h2 className="text-lg font-semibold">Son eklenen ilanlar</h2>
             <span className="text-sm text-muted">{facets.total} ilan yayında</span>

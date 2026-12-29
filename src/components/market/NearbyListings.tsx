@@ -69,21 +69,23 @@ function CitySelect({
   onChange,
   counts,
   label,
+  className = "",
 }: {
   value: string;
   onChange: (city: string) => void;
   counts: Record<string, number>;
   label: string;
+  className?: string;
 }) {
   const withListings = SORTED_CITIES.filter((c) => counts[c]);
   const rest = SORTED_CITIES.filter((c) => !counts[c]);
   return (
-    <label className="relative inline-flex h-10 shrink-0 items-center">
+    <label className={`relative inline-flex h-10 shrink-0 items-center ${className}`}>
       <span className="sr-only">{label}</span>
       <select
         value={value}
         onChange={(e) => e.target.value && onChange(e.target.value)}
-        className="h-10 appearance-none rounded-lg border border-line bg-white pl-3 pr-8 text-sm font-medium hover:border-ink focus:border-ink focus:outline-none"
+        className="h-10 w-full appearance-none rounded-lg border border-line bg-white pl-3 pr-8 text-sm font-medium hover:border-ink focus:border-ink focus:outline-none"
       >
         <option value="">{label}</option>
         {withListings.length > 0 && (
@@ -217,16 +219,18 @@ export default function NearbyListings({ cityCounts = {} }: { cityCounts?: Recor
   }, [loadFrom, locate]);
 
   const box = (children: ReactNode) => <div className="rounded-xl bg-surface p-4 text-sm text-muted">{children}</div>;
+  // Telefonda yalnızca iki düğme yan yana durur: ilanlar ilk ekranda görünsün.
+  const panel = "flex flex-col items-start gap-3 sm:flex-row sm:items-center sm:justify-between sm:rounded-xl sm:bg-surface sm:p-4";
   const chooser = (
-    <div className="flex flex-wrap items-center gap-2">
+    <div className="flex w-full shrink-0 items-center gap-2 sm:w-auto">
       <button
         type="button"
         onClick={locate}
-        className="h-10 shrink-0 rounded-lg bg-ink px-4 text-sm font-medium text-white hover:bg-black"
+        className="h-10 flex-1 whitespace-nowrap rounded-lg bg-ink px-3 sm:flex-none sm:px-4 text-sm font-medium text-white hover:bg-black"
       >
         Konumumu kullan
       </button>
-      <CitySelect value="" onChange={pickCity} counts={cityCounts} label="Şehir seç" />
+      <CitySelect value="" onChange={pickCity} counts={cityCounts} label="Şehir seç" className="min-w-0 flex-1 sm:flex-none" />
     </div>
   );
 
@@ -287,11 +291,11 @@ export default function NearbyListings({ cityCounts = {} }: { cityCounts?: Recor
   }
 
   return (
-    <section className="mx-auto max-w-6xl px-4 pt-8">
+    <section className="mx-auto max-w-6xl px-4 pt-5 sm:pt-8">
       <Header title="Yakınındaki ilanlar" />
       {state.kind === "idle" && (
-        <div className="flex flex-col items-start gap-3 rounded-xl bg-surface p-4 sm:flex-row sm:items-center sm:justify-between">
-          <p className="text-sm text-muted">
+        <div className={panel}>
+          <p className="hidden text-sm text-muted sm:block">
             Takas yüz yüze yapılır. Şehrini seç ya da konumunu bir kez paylaş, sana o ildeki ilanları gösterelim.
           </p>
           {chooser}
@@ -309,7 +313,7 @@ export default function NearbyListings({ cityCounts = {} }: { cityCounts?: Recor
         </ul>
       )}
       {(state.kind === "denied" || state.kind === "error") && (
-        <div className="flex flex-col items-start gap-3 rounded-xl bg-surface p-4 sm:flex-row sm:items-center sm:justify-between">
+        <div className={panel}>
           <p className="text-sm text-muted">
             {state.kind === "denied" ? "Konum izni verilmedi." : "Konum alınamadı."} Listeden şehrini seçebilirsin.
           </p>
