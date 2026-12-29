@@ -266,14 +266,6 @@ export const MIN_LISTINGS_TO_INDEX = 3;
  */
 export const MIN_LISTINGS_TO_INDEX_NARROW = 10;
 
-/**
- * Sitemap'e yalnızca kendi açıklaması dolu ilanlar girer: Google'ın tarama ilgisi önce
- * güçlü sayfalara gitsin. Diğer ilanlar noindex değildir; iç bağlantılardan bulunabilir.
- */
-export function isSitemapWorthy(l: Listing): boolean {
-  return isIndexable(l) && l.description.length >= 80;
-}
-
 export interface Facet {
   name: string;
   slug: string;

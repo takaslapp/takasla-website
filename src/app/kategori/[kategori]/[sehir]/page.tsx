@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import ListingsPage from "@/components/market/ListingsPage";
+import { HIDDEN_FROM_GOOGLE } from "@/lib/google-index";
 import { getListings, MIN_LISTINGS_TO_INDEX_NARROW, parseCursor } from "@/lib/listings";
 import { categoryBySlug, cityBySlug, locative } from "@/lib/taxonomy";
 import { CATEGORY_SEO } from "@/lib/category-seo";
@@ -22,7 +23,7 @@ export async function generateMetadata({ params, searchParams }: { params: Param
     description: `${city.name} ilindeki ${cat.name} takas ilanları. Takasla ile ${locative(city.name)} kullanmadığın eşyayı takas et.`,
     alternates: { canonical: `/kategori/${cat.slug}/${city.slug}` },
     // İlan olmayan kombinasyonlar dizine eklenmez (ince içerik oluşmasın).
-    robots: items.length < MIN_LISTINGS_TO_INDEX_NARROW || sp.sonraki ? { index: false, follow: true } : undefined,
+    robots: items.length < MIN_LISTINGS_TO_INDEX_NARROW || sp.sonraki ? { index: false, follow: true } : HIDDEN_FROM_GOOGLE,
   };
 }
 

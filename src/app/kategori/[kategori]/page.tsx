@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import ListingsPage from "@/components/market/ListingsPage";
 import { getAllListings, getListings, parseCursor } from "@/lib/listings";
+import { GOOGLE_CATEGORIES, HIDDEN_FROM_GOOGLE } from "@/lib/google-index";
+import { categorySummary } from "@/lib/swap-summary";
 import { CATEGORY_SEO } from "@/lib/category-seo";
 import { CATEGORY_LIST, categoryBySlug, parseLocation, slugify } from "@/lib/taxonomy";
 import { topicsForCategory } from "@/lib/takas-topics";
@@ -40,7 +42,7 @@ export async function generateMetadata({ params, searchParams }: { params: Param
     description:
       seo?.description ?? `${cat.name} kategorisindeki takas ilanları. Kullanmadığın eşyayı para ödemeden takas et.`,
     alternates: { canonical: `/kategori/${cat.slug}` },
-    robots: items.length === 0 || sp.sonraki ? { index: false, follow: true } : undefined,
+    robots: items.length === 0 || sp.sonraki ? { index: false, follow: true } : GOOGLE_CATEGORIES.has(cat.slug) ? undefined : HIDDEN_FROM_GOOGLE,
   };
 }
 
@@ -83,7 +85,7 @@ export default async function KategoriPage({ params, searchParams }: { params: P
         seo?.intro ??
         `${cat.name} kategorisinde takasa açık ürünler. İlanı aç, beğendiysen uygulamadan kendi ürününle teklif gönder.`
       }
-      seoSections={sp.sonraki ? undefined : seo?.sections}
+      seoSections={sp.sonraki ? undefined : [...categorySummary(all.filter((l) => l.category === cat.name)), ...(seo?.sections ?? [])]}
       crumbs={[
         { name: "İlanlar", href: "/ilanlar" },
         { name: cat.name, href: `/kategori/${cat.slug}` },

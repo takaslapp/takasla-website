@@ -1,20 +1,19 @@
 import type { MetadataRoute } from "next";
 import { getAllPostsAsync } from "@/data/blog-posts";
 import { BLOG_REDIRECTS } from "@/data/blog-redirects";
-import { AUTHORS, authorPath } from "@/data/authors";
 import {
   getAllListings,
   getFacets,
-  isSitemapWorthy,
   MIN_LISTINGS_TO_INDEX,
-  MIN_LISTINGS_TO_INDEX_NARROW,
   type Listing,
 } from "@/lib/listings";
-import { categoryBySlug, listingPath, parseLocation, slugify } from "@/lib/taxonomy";
+import { GOOGLE_CATEGORIES, GOOGLE_CITIES, GOOGLE_TOPICS } from "@/lib/google-index";
+import { parseLocation, slugify } from "@/lib/taxonomy";
 import { TAKAS_TOPICS } from "@/lib/takas-topics";
 import { getTopicListings } from "@/lib/takas-data";
 
-// 60 saniyede bir sitemap'i yeni ilan ve blog yazılarıyla otomatik güncelle (ISR)
+// Yalnızca güçlü sayfalar: ilanlar, ilçeler ve yasal metinler bilerek yok (bkz. lib/google-index.ts).
+// 60 saniyede bir yenilenir (ISR).
 export const revalidate = 60;
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
@@ -75,52 +74,10 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       priority: 0.8,
     },
     {
-      url: `${baseUrl}/kariyer`,
-      lastModified: staticLastModified,
-      changeFrequency: "monthly",
-      priority: 0.7,
-    },
-    {
       url: `${baseUrl}/sss`,
       lastModified: new Date("2026-12-22"),
       changeFrequency: "weekly",
       priority: 0.8,
-    },
-    {
-      url: `${baseUrl}/kullanim-kosullari`,
-      lastModified: new Date("2026-12-22"),
-      changeFrequency: "monthly",
-      priority: 0.6,
-    },
-    {
-      url: `${baseUrl}/gizlilik-politikasi`,
-      lastModified: new Date("2026-12-22"),
-      changeFrequency: "monthly",
-      priority: 0.6,
-    },
-    {
-      url: `${baseUrl}/kvkk-aydinlatma-metni`,
-      lastModified: new Date("2026-12-22"),
-      changeFrequency: "monthly",
-      priority: 0.6,
-    },
-    {
-      url: `${baseUrl}/topluluk-kurallari`,
-      lastModified: new Date("2026-12-22"),
-      changeFrequency: "monthly",
-      priority: 0.5,
-    },
-    {
-      url: `${baseUrl}/hesap-ve-veri-silme`,
-      lastModified: new Date("2026-12-22"),
-      changeFrequency: "monthly",
-      priority: 0.5,
-    },
-    {
-      url: `${baseUrl}/iletisim-ve-ticari-bilgiler`,
-      lastModified: staticLastModified,
-      changeFrequency: "monthly",
-      priority: 0.5,
     },
   ];
 
@@ -134,79 +91,33 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     return times.length ? new Date(Math.max(...times)) : staticLastModified;
   };
   const newest = newestOf(() => true);
-  const inPlace = (l: Listing, citySlug: string, districtSlug?: string): boolean => {
-    const { city, district } = parseLocation(l.location);
-    if (!city || slugify(city) !== citySlug) return false;
-    return !districtSlug || Boolean(district && slugify(district) === districtSlug);
-  };
+  const inPlace = (l: Listing, citySlug: string): boolean => slugify(parseLocation(l.location).city ?? "") === citySlug;
   const inCategory = (l: Listing, slug: string): boolean => Boolean(l.category) && slugify(l.category) === slug;
 
   const marketEntries: MetadataRoute.Sitemap = [
     { url: `${baseUrl}/ilanlar`, lastModified: newest, changeFrequency: "hourly", priority: 0.9 },
     { url: `${baseUrl}/takas`, lastModified: newest, changeFrequency: "daily", priority: 0.8 },
-    { url: `${baseUrl}/eslestir`, lastModified: new Date("2026-12-22"), changeFrequency: "monthly", priority: 0.7 },
-    // Ürün takas sayfaları: yalnızca yayında ilanı olanlar (diğerleri noindex)
-    ...topics.filter((t) => t.own.length > 0).map((t) => ({
+    // Google'a sunulan ürün, kategori ve şehir sayfaları (liste: lib/google-index.ts)
+    ...topics.filter((t) => t.own.length > 0 && GOOGLE_TOPICS.has(t.slug)).map((t) => ({
       url: `${baseUrl}/takas/${t.slug}`,
       lastModified: newestOf((l) => t.listingNos.has(l.listingNo)),
       changeFrequency: "daily" as const,
       priority: 0.8,
     })),
     { url: `${baseUrl}/nasil-calisir`, lastModified: new Date("2026-12-22"), changeFrequency: "monthly", priority: 0.7 },
-    // Yalnızca sitede sayfası olan kategoriler (bilinmeyen kategori 404 verir).
-    ...facets.categories.filter((c) => categoryBySlug(c.slug)).map((c) => ({
+    ...facets.categories.filter((c) => GOOGLE_CATEGORIES.has(c.slug)).map((c) => ({
       url: `${baseUrl}/kategori/${c.slug}`,
       lastModified: newestOf((l) => inCategory(l, c.slug)),
       changeFrequency: "daily" as const,
       priority: 0.8,
     })),
-    ...facets.cities.filter((c) => c.count >= MIN_LISTINGS_TO_INDEX).map((c) => ({
+    ...facets.cities.filter((c) => c.count >= MIN_LISTINGS_TO_INDEX && GOOGLE_CITIES.has(c.slug)).map((c) => ({
       url: `${baseUrl}/sehir/${c.slug}`,
       lastModified: newestOf((l) => inPlace(l, c.slug)),
       changeFrequency: "daily" as const,
       priority: 0.7,
     })),
-    ...facets.districts.filter((d) => d.count >= MIN_LISTINGS_TO_INDEX_NARROW).map((d) => ({
-      url: `${baseUrl}/sehir/${d.citySlug}/${d.slug}`,
-      lastModified: newestOf((l) => inPlace(l, d.citySlug, d.slug)),
-      changeFrequency: "daily" as const,
-      priority: 0.6,
-    })),
   ];
 
-  // Kategori + şehir kombinasyonları (yalnızca ilan olanlar)
-  const comboCounts = new Map<string, number>();
-  for (const l of listings) {
-    const city = parseLocation(l.location).city;
-    if (!l.category || !city) continue;
-    const key = `${slugify(l.category)}/${slugify(city)}`;
-    comboCounts.set(key, (comboCounts.get(key) ?? 0) + 1);
-  }
-  const combos = [...comboCounts]
-    .filter(([k, n]) => n >= MIN_LISTINGS_TO_INDEX_NARROW && categoryBySlug(k.split("/")[0]))
-    .map(([k]) => k.split("/"));
-  const comboEntries: MetadataRoute.Sitemap = combos.map(([cat, city]) => ({
-    url: `${baseUrl}/kategori/${cat}/${city}`,
-    lastModified: newestOf((l) => inCategory(l, cat) && inPlace(l, city)),
-    changeFrequency: "daily",
-    priority: 0.6,
-  }));
-
-  const listingEntries: MetadataRoute.Sitemap = listings.filter(isSitemapWorthy).map((l) => ({
-    url: `${baseUrl}${listingPath(l)}`,
-    lastModified: new Date(l.publishedAt || l.createdAt || staticLastModified),
-    changeFrequency: "weekly",
-    priority: 0.7,
-    images: l.imageUrl ? [l.imageUrl] : undefined,
-  }));
-
-
-  const authorEntries: MetadataRoute.Sitemap = AUTHORS.map((a) => ({
-    url: `${baseUrl}${authorPath(a)}`,
-    lastModified: blogPosts[0]?.publishedAt ? new Date(blogPosts[0].publishedAt) : staticLastModified,
-    changeFrequency: "monthly" as const,
-    priority: 0.4,
-  }));
-
-  return [...staticEntries, ...marketEntries, ...comboEntries, ...listingEntries, ...blogPostEntries, ...authorEntries];
+  return [...staticEntries, ...marketEntries, ...blogPostEntries];
 }

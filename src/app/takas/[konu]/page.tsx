@@ -7,7 +7,10 @@ import Breadcrumbs from "@/components/market/Breadcrumbs";
 import ListingGrid from "@/components/market/ListingGrid";
 import TopicCityFilter from "@/components/market/TopicCityFilter";
 import { Suspense } from "react";
+import InfoSections from "@/components/market/InfoSections";
 import Footer from "@/components/Footer";
+import { GOOGLE_TOPICS, HIDDEN_FROM_GOOGLE } from "@/lib/google-index";
+import { topicSummary } from "@/lib/swap-summary";
 import { getListings } from "@/lib/listings";
 import { absoluteUrl } from "@/lib/site";
 import { listingPath, parseLocation, slugify } from "@/lib/taxonomy";
@@ -48,7 +51,7 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
     description: t.description,
     alternates: { canonical: `/takas/${t.slug}` },
     // Bu ürüne ait yayında ilan yoksa sayfa dizine eklenmez (ince içerik olmasın).
-    robots: own.length === 0 ? { index: false, follow: true } : undefined,
+    robots: own.length === 0 ? { index: false, follow: true } : GOOGLE_TOPICS.has(t.slug) ? undefined : HIDDEN_FROM_GOOGLE,
     openGraph: { title: t.title, description: t.description, url: `/takas/${t.slug}` },
   };
 }
@@ -257,14 +260,7 @@ export default async function TakasKonuPage({ params }: { params: Params }) {
           </section>
         )}
 
-        <section className="mt-14 grid gap-8 border-t border-line pt-8 text-[14px] leading-relaxed text-muted md:grid-cols-2">
-          {t.sections.map((sec) => (
-            <div key={sec.heading}>
-              <h2 className="font-semibold text-ink">{sec.heading}</h2>
-              <p className="mt-2">{sec.text}</p>
-            </div>
-          ))}
-        </section>
+        <InfoSections sections={[...topicSummary(inline(t.name), own, wanting), ...t.sections]} />
 
         <section className="mt-10">
           <h2 className="font-semibold">{t.name} takası hakkında sık sorulanlar</h2>

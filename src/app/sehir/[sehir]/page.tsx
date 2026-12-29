@@ -2,6 +2,9 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import ListingsPage from "@/components/market/ListingsPage";
 import { getAllListings, getFacets, getListings, isInCity, MIN_LISTINGS_TO_INDEX, OPEN_OFFER_PARAM, parseCursor } from "@/lib/listings";
+import { GOOGLE_CITIES, HIDDEN_FROM_GOOGLE } from "@/lib/google-index";
+import { CITY_NOTES } from "@/lib/city-notes";
+import { citySummary } from "@/lib/swap-summary";
 import { cityBySlug, isOpenToAnyOffer, locative, parseLocation, slugify } from "@/lib/taxonomy";
 
 const isOpen = (v: string | string[] | undefined) => (Array.isArray(v) ? v[0] : v) === OPEN_OFFER_PARAM.value;
@@ -28,7 +31,9 @@ export async function generateMetadata({ params, searchParams }: { params: Param
     robots:
       items.length < MIN_LISTINGS_TO_INDEX || sp.sonraki || isOpen(sp[OPEN_OFFER_PARAM.key])
         ? { index: false, follow: true }
-        : undefined,
+        : GOOGLE_CITIES.has(city.slug)
+          ? undefined
+          : HIDDEN_FROM_GOOGLE,
   };
 }
 
@@ -62,6 +67,13 @@ export default async function SehirPage({ params, searchParams }: { params: Para
   }
   const cats = [...counts.values()].sort((a, b) => b.count - a.count);
 
+  const inCity = locative(city.name);
+  const note = CITY_NOTES[city.slug];
+  const info = [
+    ...citySummary(city.name, inCity, all.filter((l) => isInCity(l, city.name))),
+    ...(note ? [{ heading: `${inCity} takas için nerede buluşmalı?`, text: note }] : []),
+  ];
+
   return (
     <ListingsPage
       title={open ? `${locative(city.name)} her teklife açık ilanlar` : `${city.name} takas ilanları`}
@@ -94,6 +106,7 @@ export default async function SehirPage({ params, searchParams }: { params: Para
         { title: "İlçeye göre", links: districts },
         { title: "Kategoriye göre", links: cats.map((c) => ({ ...c, href: `/kategori/${c.slug}/${city.slug}` })) },
       ]}
+      seoSections={open || sp.sonraki ? undefined : info}
       emptyText={`${city.name} için şu an yayında ilan yok.`}
     />
   );

@@ -12,6 +12,7 @@ import OfferBar from "@/components/listing/OfferBar";
 import CopyListingNo from "@/components/listing/CopyListingNo";
 import Footer from "@/components/Footer";
 import { TAKAS_TOPICS, matchesTopic, normalizeText, topicBySlug } from "@/lib/takas-topics";
+import { HIDDEN_FROM_GOOGLE, isStrongListing } from "@/lib/google-index";
 import { placeDistance } from "@/lib/geo";
 import {
   getAllListings,
@@ -62,7 +63,7 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
     title: `${l.title}${city ? ` - ${city}` : ""} takas ilanı`,
     description,
     alternates: { canonical: path },
-    robots: !isIndexable(l) || isExpired(l) ? { index: false, follow: true } : undefined,
+    robots: !isIndexable(l) || isExpired(l) ? { index: false, follow: true } : isStrongListing(l) ? undefined : HIDDEN_FROM_GOOGLE,
     openGraph: {
       type: "website",
       url: absoluteUrl(path),

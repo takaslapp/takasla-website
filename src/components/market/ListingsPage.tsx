@@ -5,9 +5,11 @@ import CategoryBar from "./CategoryBar";
 import ListingGrid from "./ListingGrid";
 import ListingFilters from "./ListingFilters";
 import Breadcrumbs, { type Crumb } from "./Breadcrumbs";
+import InfoSections from "./InfoSections";
 import Footer from "@/components/Footer";
 import type { Facet, Listing, ListingCursor } from "@/lib/listings";
 import type { FilterState } from "@/lib/filter-href";
+import type { InfoSection } from "@/lib/swap-summary";
 import { absoluteUrl } from "@/lib/site";
 import { listingPath } from "@/lib/taxonomy";
 
@@ -40,7 +42,7 @@ interface ListingsPageProps {
   /** Boş sonuçta gösterilen öneriler */
   suggestions?: { title: string; listings: Listing[] };
   /** Liste altındaki bilgilendirici SEO metni (yalnızca ilk sayfada) */
-  seoSections?: { heading: string; text: string }[];
+  seoSections?: InfoSection[];
 }
 
 /** Tüm liste sayfalarının (ilanlar, kategori, şehir) ortak iskeleti. */
@@ -140,16 +142,7 @@ export default function ListingsPage(p: ListingsPageProps) {
             <ListingGrid listings={p.suggestions.listings} />
           </section>
         )}
-        {p.seoSections && p.seoSections.length > 0 && (
-          <section className="mt-14 grid gap-8 border-t border-line pt-8 text-[14px] leading-relaxed text-muted md:grid-cols-2">
-            {p.seoSections.map((sec) => (
-              <div key={sec.heading}>
-                <h2 className="font-semibold text-ink">{sec.heading}</h2>
-                <p className="mt-2">{sec.text}</p>
-              </div>
-            ))}
-          </section>
-        )}
+        {p.seoSections && <InfoSections sections={p.seoSections} />}
       </main>
       <Footer />
     </div>
