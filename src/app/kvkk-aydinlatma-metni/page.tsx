@@ -25,7 +25,7 @@ const TOC: TocItem[] = [
 
 export default function KvkkAydinlatmaMetniPage() {
   return (
-    <InfoLayout path="/kvkk-aydinlatma-metni" title="KVKK Aydınlatma Metni" updated="22 Aralık 2026" toc={TOC}>
+    <InfoLayout path="/kvkk-aydinlatma-metni" title="KVKK Aydınlatma Metni" updated="29 Aralık 2026" toc={TOC}>
       <div className="doc">
         <p>
         6698 sayılı Kişisel Verilerin Korunması Kanunu (“KVKK”) kapsamında, Takasla mobil uygulaması ve takaslapp.com internet sitesi üzerinden gerçekleştirilen kişisel veri işleme faaliyetleri hakkında sizleri bilgilendirmek amacıyla işbu KVKK Aydınlatma Metni hazırlanmıştır.
@@ -143,6 +143,14 @@ export default function KvkkAydinlatmaMetniPage() {
         <li>Sunucu ve güvenlik altyapısı seviyesinde işlenen teknik erişim kayıtları</li>
       </ul>
 
+      <h3 id="bulten">
+        2.8. Bülten Aboneliği Bilgileri
+      </h3>
+
+      <p>
+        İnternet sitesindeki bülten formunu doldurursanız; e-posta adresiniz, onayladığınız metnin sürümü, kaydolduğunuz sayfa ile kayıt, onay ve ayrılma tarihleri işlenir. E-posta adresinize gönderilen bağlantıyla onay vermediğiniz sürece bülten gönderilmez.
+      </p>
+
       <section>
         <h2 id="kisisel-verilerin-islenme-amaclari">3. Kişisel Verilerin İşlenme Amaçları</h2>
       </section>
@@ -162,6 +170,7 @@ export default function KvkkAydinlatmaMetniPage() {
         <li>Platform ve hesap güvenliğinin sağlanması, dolandırıcılığın ve kötüye kullanımın önlenmesi</li>
         <li>Teknik hataların, çökmelerin tespiti ve uygulamanın kararlılığının artırılması</li>
         <li>Kullanıcı deneyiminin iyileştirilmesi ve uygulama performansının ölçülmesi</li>
+        <li>Onay vermeniz halinde öne çıkan ilanları, takas rehberlerini ve Takasla duyurularını içeren bültenin gönderilmesi</li>
         <li>Hukuki hakların tesisi, kullanılması, korunması ve yasal yükümlülüklerin yerine getirilmesi</li>
       </ul>
 
@@ -175,6 +184,7 @@ export default function KvkkAydinlatmaMetniPage() {
 
       <ul>
         <li>Kayıt ve profil düzenleme formları, e-posta doğrulama akışları</li>
+        <li>İnternet sitesindeki bülten formu ve onay e-postası</li>
         <li>İlan oluşturma ve görsel yükleme işlemleri</li>
         <li>Takas teklifleri ve takas tamamlama onayları</li>
         <li>Uygulama içi mesajlaşma ve görsel paylaşım ekranları</li>
@@ -227,6 +237,14 @@ export default function KvkkAydinlatmaMetniPage() {
         Temel hak ve özgürlüklerinize zarar vermemek kaydıyla; platform güvenliğinin sağlanması, dolandırıcılığın önlenmesi, teknik hataların giderilmesi, uygulama kararlılığının ve kullanıcı deneyiminin geliştirilmesi.
       </p>
 
+      <h3>
+        5.5. Açık Rıza (KVKK m.5/1)
+      </h3>
+
+      <p>
+        Bülten aboneliği yalnızca açık rızanıza dayanır. Rızanızı her bülten e-postasındaki ayrılma bağlantısıyla ya da destek@takaslapp.com adresine yazarak dilediğiniz zaman geri alabilirsiniz.
+      </p>
+
       <section>
         <h2 id="kisisel-verilerin-aktarilabilecegi-alici-gruplari">6. Kişisel Verilerin Aktarılabileceği Alıcı Grupları</h2>
       </section>
@@ -237,7 +255,7 @@ export default function KvkkAydinlatmaMetniPage() {
 
       <ul>
         <li>Bulut nesne depolama ve görsel barındırma hizmeti sağlayıcıları (Cloudflare R2)</li>
-        <li>E-posta gönderim ve doğrulama altyapısı sağlayıcıları (Resend)</li>
+        <li>E-posta gönderim, doğrulama ve bülten altyapısı sağlayıcıları (Resend)</li>
         <li>Analitik ve uygulama kullanım ölçüm hizmeti sağlayıcıları (Google / Firebase Analytics)</li>
         <li>Hata ve çökme raporlama hizmeti sağlayıcıları (Google / Firebase Crashlytics)</li>
         <li>Push bildirim hizmeti sağlayıcıları (Google FCM, Apple Push Notification service)</li>
@@ -253,7 +271,7 @@ export default function KvkkAydinlatmaMetniPage() {
       </section>
 
       <p>
-        Uygulamanın sunulması kapsamında bazı kişisel veriler, kullanılan bulut depolama, analitik, hata raporlama, bildirim, mesajlaşma, harita, satın alma doğrulama ve e-posta doğrulama hizmetlerinin teknik niteliğine bağlı olarak yurt dışında bulunan veya yurt dışından hizmet sunan hizmet sağlayıcılar tarafından işlenebilir.<br />Yurt dışına kişisel veri aktarımları, yürürlükteki 6698 sayılı Kanun’un 9. maddesinde öngörülen şartlar ve uygulanabilir aktarım mekanizmaları çerçevesinde gerçekleştirilir.
+        Uygulamanın sunulması kapsamında bazı kişisel veriler, kullanılan bulut depolama, analitik, hata raporlama, bildirim, mesajlaşma, harita, satın alma doğrulama, e-posta doğrulama ve bülten hizmetlerinin teknik niteliğine bağlı olarak yurt dışında bulunan veya yurt dışından hizmet sunan hizmet sağlayıcılar tarafından işlenebilir.<br />Yurt dışına kişisel veri aktarımları, yürürlükteki 6698 sayılı Kanun’un 9. maddesinde öngörülen şartlar ve uygulanabilir aktarım mekanizmaları çerçevesinde gerçekleştirilir.
       </p>
 
       <section>
@@ -262,6 +280,10 @@ export default function KvkkAydinlatmaMetniPage() {
 
       <p>
         Kişisel verileriniz, işlenme amacının gerektirdiği ve yasal düzenlemelerde öngörülen süreler boyunca saklanır.<br />Hesabınızı Ayarlar &gt; Hesabımı Kalıcı Olarak Sil bölümünden sildiğinizde; profiliniz, aktif/tamamlanmamış ilanlarınız, mesajlarınız, sohbet görselleri referanslarınız, bildirim jetonlarınız ve favorileriniz sistemden silinir.<br />Tamamlanmış takaslara ait ilanların kullanıcı tarafından oluşturulan serbest metin ve konum bilgileri nötr sistem değerleriyle temizlenerek kimlik bilgilerinden ayrıştırılır (&quot;Silinmiş İlan&quot;, &quot;Silinmiş Konum&quot;, &quot;Silinmiş Bilgi&quot; vb.) ve ilan fotoğrafları silinir. İlan kaydının kullanıcı kimliğiyle doğrudan bağlantısı kaldırılır.<br />Kullanıcının yazdığı değerlendirme yorum metinleri kaldırılır; tamamlanmış işlemlere ait sayısal değerlendirme puanları platform güvenliği ve puan ortalamasının korunması amacıyla kullanıcı kimliğinden ayrıştırılmış olarak tutulabilir.<br />Hesap silme sırasında silinen medya dosyalarının veritabanı referansları kaldırılır ve ilişkisiz kalan dosyalar otomatik depolama temizliği süreci kapsamında fiziksel olarak silinir.<br />Tamamlanmış işlemlere ve cüzdan/satın alma hareketlerine ilişkin sınırlı işlem kayıtları; hukuki uyuşmazlıkların çözümü, muhasebe/işlem bütünlüğü veya yasal yükümlülüklerin yerine getirilmesi amacıyla ilgili mevzuat ve işleme amacının gerektirdiği süre boyunca saklanabilir.
+      </p>
+
+      <p>
+        Onaylanmayan bülten kayıtları 30 günün ardından silinir. Bültenden ayrıldığınızda size yeniden gönderim yapılmaması için e-posta adresiniz ayrılmış olarak işaretlenir; kaydınızın tamamen silinmesini destek@takaslapp.com adresinden isteyebilirsiniz.
       </p>
 
       <section>
