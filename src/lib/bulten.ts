@@ -78,6 +78,11 @@ export function readToken(kind: LinkKind, token: unknown): string | null {
 /* Resend                                                               */
 /* ------------------------------------------------------------------ */
 
+/** Yayında console kapalıdır (next.config removeConsole); bülten hataları Coolify kayıtlarında görünsün. */
+export function logError(message: string): void {
+  process.stderr.write(`[bulten] ${message}\n`);
+}
+
 async function resend(method: "POST" | "PATCH", path: string, body?: unknown, headers: Record<string, string> = {}): Promise<boolean> {
   try {
     const res = await fetch(`https://api.resend.com${path}`, {
@@ -87,11 +92,15 @@ async function resend(method: "POST" | "PATCH", path: string, body?: unknown, he
       cache: "no-store",
       signal: AbortSignal.timeout(8000),
     });
-    // Kişisel bilgi kayda yazılmaz: yalnızca işlem türü ve durum kodu.
-    if (!res.ok) console.error(`[bulten] Resend ${method} ${path.split("/")[1]} HTTP ${res.status}`);
+    // Kişisel bilgi kayda yazılmaz: yalnızca işlem türü, durum kodu ve Resend'in hata adı (ör. restricted_api_key).
+    if (!res.ok) {
+      const error: { name?: unknown } | null = await res.json().catch(() => null);
+      const name = typeof error?.name === "string" ? error.name.replace(/[^\w-]/g, "").slice(0, 60) : "";
+      logError(`Resend ${method} ${path.split("/")[1]} HTTP ${res.status} ${name}`);
+    }
     return res.ok;
   } catch {
-    console.error(`[bulten] Resend ${method} ${path.split("/")[1]} ulaşılamadı`);
+    logError(`Resend ${method} ${path.split("/")[1]} ulaşılamadı`);
     return false;
   }
 }

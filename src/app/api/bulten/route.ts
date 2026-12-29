@@ -1,5 +1,5 @@
 import { NextResponse, type NextRequest } from "next/server";
-import { isBultenReady, isEmail, subscribe } from "@/lib/bulten";
+import { isBultenReady, isEmail, logError, subscribe } from "@/lib/bulten";
 
 /** Bülten kaydı: POST /api/bulten { eposta, onay, sayfa, web } */
 
@@ -19,6 +19,7 @@ function rateLimited(ip: string): boolean {
   return h.count > MAX_REQUESTS;
 }
 
+// 502 ve 504 kullanılmaz: Cloudflare bu yanıtları kendi hata sayfasıyla değiştirir, mesaj ziyaretçiye ulaşmaz.
 const reply = (status: number, mesaj: string) =>
   NextResponse.json({ ok: status === 200, mesaj }, { status, headers: { "Cache-Control": "no-store" } });
 
@@ -47,9 +48,9 @@ export async function POST(req: NextRequest) {
 
   try {
     const result = await subscribe(email, page);
-    return result === "ok" ? reply(200, SUCCESS) : reply(502, "Onay e-postası gönderilemedi. Biraz sonra tekrar dene.");
+    return result === "ok" ? reply(200, SUCCESS) : reply(500, "Onay e-postası gönderilemedi. Biraz sonra tekrar dene.");
   } catch (e) {
-    console.error("[bulten] kayıt", e instanceof Error ? e.message : "hata");
-    return reply(503, "Bülten kaydı şu an alınamıyor. Biraz sonra tekrar dene.");
+    logError(`kayıt: ${e instanceof Error ? e.message : "hata"}`);
+    return reply(500, "Bülten kaydı şu an alınamıyor. Biraz sonra tekrar dene.");
   }
 }
